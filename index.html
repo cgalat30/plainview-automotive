@@ -1140,7 +1140,35 @@
     .tech-drawer-title { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; }
     .tech-drawer-sub { font-size: 11px; color: var(--accent); font-weight: 700; }
     .tech-drawer-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-        /* Multi-Driver Split Route Banner & Chip */
+        /* Time Cards & Shift Tracking */
+    .tc-kpi-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+    .tc-kpi { background:rgba(15,23,42,0.72); border:1px solid var(--border); border-radius:8px; padding:8px 10px; text-align:center; }
+    .tc-kpi-lbl { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); }
+    .tc-kpi-val { font-size:14px; font-weight:800; color:#F8FAFC; margin-top:2px; }
+    .tc-row { background:rgba(15,23,42,0.58); border:1px solid var(--border); border-radius:9px; padding:9px 11px; margin-bottom:7px; font-size:12px; color:#E2E8F0; }
+    .tc-row-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:3px; }
+    .drawer-shift-pill { font-size:11px; font-weight:700; color:#6EE7B7; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); border-radius:8px; padding:5px 9px; margin:6px 10px 4px; display:none; }
+    /* Dedicated Full-Screen TECHVIEW Login Screen & Password Policy */
+    body.tech-login-open .app-header,
+    body.tech-login-open main,
+    body.tech-login-open .app-footer,
+    body.tech-login-open .bottom-nav { display: none !important; }
+    #view-tech-login { display:none; position:fixed; inset:0; z-index:180; background:#14191F; overflow-y:auto; padding:24px 16px; align-items:center; justify-content:center; }
+    #view-tech-login.open { display:flex; }
+    .tv-login-card { width:100%; max-width:410px; background:#1A222B; border:1px solid rgba(86,152,194,0.35); border-radius:16px; padding:26px 22px; box-shadow:0 24px 60px rgba(0,0,0,0.55); }
+    .tv-login-brand { font-size:26px; font-weight:900; letter-spacing:0.14em; color:#FFFFFF; text-align:center; }
+    .tv-login-rule { width:56px; height:3px; background:#5698C2; margin:8px auto 6px; border-radius:99px; }
+    .tv-login-sub { font-size:12px; color:#94A3B8; text-align:center; margin-bottom:20px; }
+    .pw-wrap { position:relative; display:flex; align-items:center; }
+    .pw-wrap input { width:100%; padding-right:44px; }
+    .pw-eye-btn { position:absolute; right:8px; background:transparent; border:none; color:#94A3B8; cursor:pointer; font-size:12px; font-weight:700; padding:4px 6px; }
+    .pw-eye-btn:hover { color:#FFFFFF; }
+    .pw-checklist { display:grid; grid-template-columns:1fr; gap:4px; margin-top:7px; font-size:11.5px; color:#94A3B8; background:rgba(15,23,42,0.55); border:1px solid var(--border); border-radius:8px; padding:8px 10px; }
+    .pw-chk-item.pass { color:#6EE7B7; }
+    .pw-chk-item.fail { color:#94A3B8; }
+    @keyframes tvShake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+    .tv-login-card.shake { animation: tvShake 0.35s ease; }
+    /* Multi-Driver Split Route Banner & Chip */
     .split-route-banner { display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:linear-gradient(135deg, rgba(46,111,153,0.22), rgba(16,185,129,0.16)); border:1px solid rgba(86,152,194,0.65); border-radius:12px; padding:11px 14px; margin-bottom:12px; color:#F8FAFC; font-size:13px; box-shadow:0 8px 24px rgba(0,0,0,0.32); }
     .split-route-banner strong { color:#FFFFFF; }
     .driver-assign-chip { display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(86,152,194,0.18); border:1px solid rgba(86,152,194,0.45); color:#BAE6FD; margin-left:6px; }
@@ -1438,7 +1466,57 @@
     .admin-item-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .role-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
     .role-chip.owner { background: var(--accent-dim); color: #FFFFFF; border: 1px solid var(--accent); }
+    .role-chip.dispatcher { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.45); }
     .role-chip.tech { background: rgba(16, 185, 129, 0.14); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .dispatch-only-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+    }
+    .dispatch-only-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FBBF24;
+    }
+    .dispatch-only-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #FBBF24;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    .live-drivers-strip {
+      display: none;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .live-drivers-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px;
+    }
+    .live-drivers-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .live-driver-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 10px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 11.5px; color: var(--text); font-weight: 600;
+    }
+    .gps-dot { width: 7px; height: 7px; border-radius: 50%; background: #64748B; display: inline-block; }
+    .gps-dot.live { background: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
     .day-pill-grid { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
     .day-pill { padding: 6px 10px; min-height: 34px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-alt); color: var(--muted); cursor: pointer; }
     .day-pill.active { border-color: var(--emerald); background: var(--emerald-dim); color: var(--emerald); }
@@ -1689,6 +1767,26 @@
         <button type="button" class="filter-chip" data-filter="done">Done</button>
         <button type="button" class="filter-chip" data-filter="mine" id="filterChipMine">My Stops</button>
       </div>
+      <div class="dispatch-only-banner" id="dispatchModeBanner" role="status">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="dispatch-only-badge"><span class="dispatch-only-dot"></span>Dispatch Only · Monitoring</span>
+          <span style="font-size:11.5px; color:var(--muted);">Desktop admin view — not registered as a field driver</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-xs" id="btnDomTimecards">Time Cards</button>
+          <button type="button" class="btn btn-secondary btn-xs" id="btnDomServices">Services</button>
+          <button type="button" class="btn btn-secondary btn-xs" id="btnDomTeam">Team</button>
+          <button type="button" class="btn btn-secondary btn-xs" id="btnDomArea">Service Area</button>
+          <button type="button" class="btn btn-emerald btn-xs" id="btnSwitchToDriverMode">Switch to Driver Mode</button>
+        </div>
+      </div>
+      <div class="live-drivers-strip" id="liveDriversStrip" aria-label="Confirmed online field drivers">
+        <div class="live-drivers-head">
+          <span>Live Online Drivers (3-min heartbeat)</span>
+          <span id="liveDriversCount">0 online</span>
+        </div>
+        <div class="live-drivers-list" id="liveDriversList"></div>
+      </div>
       <div class="split-route-banner" id="splitRouteBanner" role="alert">
         <div id="splitRouteBannerText"><strong>Another driver is available</strong></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1705,7 +1803,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-emerald btn-sm" id="btnOpenEndRoute">End Route</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">Export Jobs &amp; Miles CSV</button>
-          <button type="button" class="btn btn-danger-ghost btn-sm" id="btnResetDemoTech">Clear Local Data</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm strict-owner-only" id="btnResetDemoTech">Clear Local Data</button>
         </div>
       </div>
     </section>
@@ -2036,20 +2134,91 @@
   </nav>
 
   <!-- Tech Login Modal -->
-  <div class="modal-backdrop" id="techLoginModal" role="dialog" aria-modal="true" aria-labelledby="techLoginTitle">
-    <div class="modal-panel" style="max-width:390px;">
+  <section id="view-tech-login" aria-label="Techview Login">
+    <div class="tv-login-card" id="tvLoginCard">
+      <div class="tv-login-brand">TECHVIEW</div>
+      <div class="tv-login-rule"></div>
+      <div class="tv-login-sub">Restricted dispatch access · Plainview Automotive LLC</div>
+      <form id="techLoginForm" autocomplete="on">
+        <label class="field-label" for="techUsernameInput">Username</label>
+        <input type="text" id="techUsernameInput" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="e.g. cam" required style="margin-bottom:10px;">
+        <label class="field-label" for="techPasswordInput">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="techPasswordInput" autocomplete="current-password" placeholder="Enter password" required>
+          <button type="button" class="pw-eye-btn" id="btnToggleLoginPw" aria-label="Show password">Show</button>
+        </div>
+        <div id="techLoginErr" style="font-size:12px; color:#FCA5A5; margin-top:8px; display:none;">Invalid username or password. Please try again.</div>
+        <button type="submit" class="btn btn-primary btn-block" id="btnSignInTechview" style="margin-top:14px; padding:12px;">Sign In to Techview</button>
+      </form>
+      <button type="button" class="btn btn-secondary btn-block btn-sm" id="btnShowPinUpgrade" style="margin-top:10px;">Have an old PIN? Upgrade your login</button>
+
+      <!-- Step 1: Verify Original Legacy PIN -->
+      <form id="pinUpgradeStep1" style="display:none; margin-top:4px;" autocomplete="off">
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.4;">Enter your original 4&ndash;8 digit PIN to upgrade to a username &amp; strong password.</div>
+        <label class="field-label" for="legacyPinVerifyInput">Original PIN</label>
+        <input type="text" id="legacyPinVerifyInput" inputmode="numeric" maxlength="8" pattern="[0-9]{4,8}" placeholder="Enter original PIN" required style="margin-bottom:8px;">
+        <div id="legacyPinErr" style="font-size:12px; color:#FCA5A5; margin-bottom:8px; display:none;">PIN not found or already upgraded.</div>
+        <button type="submit" class="btn btn-primary btn-block" id="btnVerifyLegacyPin" style="padding:11px;">Verify PIN</button>
+        <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnCancelPinUpgrade1" style="margin-top:8px;">&larr; Back to Sign In</button>
+      </form>
+
+      <!-- Step 2: Auto-Generate Username & Set Strong Password -->
+      <form id="pinUpgradeStep2" style="display:none; margin-top:4px;" autocomplete="off">
+        <div style="font-size:12px; color:var(--emerald); font-weight:700; margin-bottom:8px;" id="upgradeVerifiedBanner">PIN verified &mdash; create your new login</div>
+        <div class="form-grid cols-2" style="margin-bottom:8px;">
+          <div>
+            <label class="field-label" for="upgradeFirstName">First Name</label>
+            <input type="text" id="upgradeFirstName" placeholder="e.g. Cameron" required>
+          </div>
+          <div>
+            <label class="field-label" for="upgradeLastName">Last Name</label>
+            <input type="text" id="upgradeLastName" placeholder="e.g. Straley" required>
+          </div>
+        </div>
+        <label class="field-label" for="upgradeUsernameInput">Auto-generated username</label>
+        <input type="text" id="upgradeUsernameInput" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="first.last" required style="margin-bottom:4px;">
+        <div style="font-size:11px; color:var(--muted); margin-bottom:8px;" id="upgradeUsernameHint">Updates automatically as you type your name (you can edit it).</div>
+        <label class="field-label" for="upgradeNewPwInput">New Strong Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="upgradeNewPwInput" autocomplete="new-password" placeholder="Min 12 characters" required>
+          <button type="button" class="pw-eye-btn" id="btnToggleUpgradePw">Show</button>
+        </div>
+        <div class="pw-checklist" id="upgradePwChecklist" style="margin-bottom:8px;"></div>
+        <label class="field-label" for="upgradeConfirmPwInput">Confirm Password</label>
+        <input type="password" id="upgradeConfirmPwInput" autocomplete="new-password" placeholder="Re-enter password" required style="margin-bottom:8px;">
+        <div id="upgradePwErr" style="font-size:12px; color:#FCA5A5; margin-bottom:8px; display:none;"></div>
+        <button type="submit" class="btn btn-emerald btn-block" id="btnFinishPinUpgrade" style="padding:11px;">Upgrade &amp; Enter Techview</button>
+        <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnCancelPinUpgrade2" style="margin-top:8px;">&larr; Back to Sign In</button>
+      </form>
+
+      <button type="button" class="btn btn-ghost btn-block btn-sm" id="btnBackToPlainview" style="margin-top:10px;">&larr; Back to Plainview</button>
+    </div>
+  </section>
+
+  <!-- Mandatory First-Login Password Change Modal -->
+  <div class="modal-backdrop" id="forcePasswordModal" role="dialog" aria-modal="true" aria-labelledby="forcePwTitle" style="z-index:250;">
+    <div class="modal-panel" style="max-width:420px;">
       <div class="modal-header">
-        <div class="modal-title" id="techLoginTitle">Tech Console Login</div>
-        <button type="button" class="icon-close" data-close-modal="techLoginModal" aria-label="Close">&times;</button>
+        <div>
+          <div class="modal-title" id="forcePwTitle">Set Your New Password</div>
+          <div class="modal-sub" id="forcePwSub">A password change is required before continuing.</div>
+        </div>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
-        Restricted dispatch access for Plainview Automotive technicians.
-      </p>
-      <form id="techLoginForm">
-        <label class="field-label" for="techPinInput">Tech Passcode / PIN</label>
-        <input type="password" id="techPinInput" inputmode="numeric" placeholder="Enter PIN" required>
-        <div id="techLoginErr" style="font-size:12px; color:var(--danger); margin-top:6px; display:none;">Incorrect PIN. Please try again.</div>
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top:12px;">Unlock Dispatch Console</button>
+      <form id="forcePasswordForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="field-label" for="forceNewPwInput">New Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="forceNewPwInput" autocomplete="new-password" placeholder="Min 12 characters" required>
+            <button type="button" class="pw-eye-btn" id="btnToggleForcePw">Show</button>
+          </div>
+          <div class="pw-checklist" id="forcePwChecklist"></div>
+        </div>
+        <div>
+          <label class="field-label" for="forceConfirmPwInput">Confirm New Password</label>
+          <input type="password" id="forceConfirmPwInput" autocomplete="new-password" placeholder="Re-enter password" required>
+        </div>
+        <div id="forcePwErr" style="font-size:12px; color:#FCA5A5; display:none;"></div>
+        <button type="submit" class="btn btn-emerald btn-block" id="btnForcePwSave">Update Password &amp; Enter Dispatch</button>
       </form>
     </div>
   </div>
@@ -2100,7 +2269,7 @@
           <button type="button" class="btn btn-primary btn-sm owner-only-el" style="flex:1;" id="btnDownloadPwaHtml">Download PWA HTML</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btnSettingsLock">Lock Tech</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btnOpenOnboarding">Setup Walkthrough</button>
-          <button type="button" class="btn btn-danger-ghost btn-sm owner-only-el" id="btnSettingsReset">Clear Local Data</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm strict-owner-only" id="btnSettingsReset">Clear Local Data</button>
         </div>
         <div class="owner-only-el" style="border-top:1px solid var(--border); padding-top:12px; margin-top:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
@@ -2170,19 +2339,43 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         <div id="adminServicesList"></div>
       </div>
       <div class="admin-pane owner-only-el" id="adminPane-team">
-        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Each account gets its own PIN. <strong>Tech</strong> accounts manage jobs, QC, DVI &amp; invoices; <strong>Owner</strong> unlocks pricing, team, hours &amp; backups.</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Each account gets its own username and SHA-256 password. <strong>Tech</strong> runs field stops; <strong>Dispatcher</strong> monitors live drivers &amp; manages admin settings; <strong>Owner</strong> has full control including Clear Local Data &amp; Owner accounts.</div>
         <form id="adminAccountForm" style="background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; margin-bottom:12px;">
           <input type="hidden" id="acctEditId" value="">
           <div style="font-size:12px; font-weight:800; color:#FFFFFF; margin-bottom:8px;" id="acctFormHeading">+ Add Staff Account</div>
           <div class="form-grid cols-2" style="margin-bottom:8px;">
-            <div><label class="field-label" for="acctNameInput">Name</label><input type="text" id="acctNameInput" placeholder="e.g. Jordan" required></div>
-            <div><label class="field-label" for="acctRoleInput">Role</label><select id="acctRoleInput"><option value="tech">Tech (Jobs &amp; Field)</option><option value="owner">Owner (Full Admin)</option></select></div>
+            <div><label class="field-label" for="acctUsernameInput">Username</label><input type="text" id="acctUsernameInput" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. alex" required></div>
+            <div><label class="field-label" for="acctNameInput">Full Name</label><input type="text" id="acctNameInput" placeholder="e.g. Alex Rivera" required></div>
           </div>
-          <div class="form-grid cols-3" style="margin-bottom:8px;">
-            <div><label class="field-label" for="acctPinInput">PIN (4–8 digits)</label><input type="text" id="acctPinInput" inputmode="numeric" minlength="4" maxlength="8" placeholder="4821" required></div>
-            <div><label class="field-label" for="acctPhoneInput">Phone (optional)</label><input type="tel" id="acctPhoneInput" placeholder="(303) 555-0100"></div>
-            <div><label class="field-label" for="acctColorInput">Badge Color</label><input type="color" id="acctColorInput" value="#10B981" style="height:40px; padding:4px;"></div>
+          <div class="form-grid cols-2" style="margin-bottom:8px;">
+            <div><label class="field-label" for="acctRoleInput">Role</label><select id="acctRoleInput"><option value="tech">Tech (Jobs &amp; Field)</option><option value="dispatcher">Dispatcher (Admin Monitor)</option><option value="owner">Owner (Full Admin)</option></select></div>
+            <div><label class="field-label" for="acctPhoneInput">Phone (optional)</label><input type="tel" id="acctPhoneInput" placeholder="(303) 555-0199"></div>
           </div>
+          <div class="form-grid cols-2" style="margin-bottom:6px;">
+            <div>
+              <label class="field-label" for="acctPasswordInput">Password</label>
+              <div class="pw-wrap">
+                <input type="password" id="acctPasswordInput" autocomplete="new-password" placeholder="Min 12 chars">
+                <button type="button" class="pw-eye-btn" id="btnToggleAcctPw">Show</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="acctPasswordConfirmInput">Confirm Password</label>
+              <input type="password" id="acctPasswordConfirmInput" autocomplete="new-password" placeholder="Re-enter password">
+            </div>
+          </div>
+          <div class="pw-checklist" id="acctPwChecklist" style="margin-bottom:8px;"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:#CBD5E1; cursor:pointer;">
+              <input type="checkbox" id="acctMustChangePw" style="width:15px; height:15px; accent-color:#5698C2;">
+              <span>Force password change on next login</span>
+            </label>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <label class="field-label" for="acctColorInput" style="margin:0;">Badge</label>
+              <input type="color" id="acctColorInput" value="#10B981" style="height:32px; width:44px; padding:2px;">
+            </div>
+          </div>
+          <div id="acctFormErr" style="font-size:11.5px; color:#FCA5A5; margin-bottom:6px; display:none;"></div>
           <div style="display:flex; gap:8px;">
             <button type="submit" class="btn btn-primary btn-sm" id="btnSaveAccount">Add Account</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btnCancelAccountEdit" style="display:none;">Cancel</button>
@@ -2542,7 +2735,31 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
     </div>
   </div>
 
-    <!-- Start-of-Day Route Overview & Pre-Trip DVIR Modal -->
+    <!-- Time Cards / Shift Tracking Modal -->
+  <div class="modal-backdrop" id="timecardsModal" role="dialog" aria-modal="true" aria-labelledby="tcModalTitle" style="z-index:225;">
+    <div class="modal-panel" style="max-width:560px; max-height:92vh; overflow-y:auto;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="tcModalTitle">Time Cards &amp; Shift Tracking</div>
+          <div class="modal-sub" id="tcModalSub">Automatic clock-in on login · clock-out on Lock Tech</div>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="timecardsModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="tc-kpi-grid">
+        <div class="tc-kpi"><div class="tc-kpi-lbl">Today</div><div class="tc-kpi-val" id="tcKpiToday">0h 00m</div></div>
+        <div class="tc-kpi"><div class="tc-kpi-lbl">This Week</div><div class="tc-kpi-val" id="tcKpiWeek">0h 00m</div></div>
+        <div class="tc-kpi"><div class="tc-kpi-lbl">All Time</div><div class="tc-kpi-val" id="tcKpiAll">0h 00m</div></div>
+      </div>
+      <div id="tcOwnerControls" class="owner-only-el" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <select id="tcFilterTech" style="max-width:200px;"><option value="all">All Staff</option></select>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnExportTimecardsCsv">Export Time Cards CSV</button>
+      </div>
+      <div id="tcTotalsByTech" class="owner-only-el" style="font-size:11.5px; color:#BAE6FD; margin-bottom:8px;"></div>
+      <div id="tcList" style="max-height:360px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Start-of-Day Route Overview & Pre-Trip DVIR Modal -->
   <div class="modal-backdrop" id="dvirModal" role="dialog" aria-modal="true" aria-labelledby="dvirModalTitle" style="z-index:220;">
     <div class="modal-panel" style="max-width:520px; max-height:92vh; overflow-y:auto;">
       <div class="modal-header">
@@ -2666,10 +2883,13 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         <button type="button" class="tech-drawer-item owner-only-el" data-drawer-act="admin-services">Services &amp; Pricing</button>
         <button type="button" class="tech-drawer-item owner-only-el" data-drawer-act="admin-team">Team &amp; Accounts</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="admin-customers">Customers Directory</button>
+        <div class="drawer-shift-pill" id="drawerShiftStatus">On Shift · 0h 00m</div>
+        <button type="button" class="tech-drawer-item" data-drawer-act="timecards">Time Cards</button>
+        <button type="button" class="tech-drawer-item owner-only-el" id="btnDrawerDispatchToggle" data-drawer-act="toggle-dispatch-mode">Dispatch Console</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="dvir">Route Overview / DVIR</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="settings">Settings</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="onboarding">Setup Walkthrough</button>
-        <button type="button" class="tech-drawer-item danger owner-only-el" data-drawer-act="clear-data">Clear Local Data</button>
+        <button type="button" class="tech-drawer-item danger strict-owner-only" data-drawer-act="clear-data">Clear Local Data</button>
         <button type="button" class="tech-drawer-item danger" data-drawer-act="lock">Lock Tech</button>
       </div>
     </div>
@@ -2993,7 +3213,9 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         { id: 'oil', name: 'Oil Change (Labor Only)', rate: 65, unit: 'labor', durationMins: 60, category: 'Maintenance', note: 'Customer oil & filter on will-call', active: true },
         { id: 'alternator', name: 'Alternator Swap (Labor Only)', rate: 230, unit: 'labor', durationMins: 120, category: 'Electrical', note: 'Charging system re-test included', active: true }
       ];
-      function defaultAccounts() { return [{ id: 'acct-owner-1', name: 'Cam', role: 'owner', pin: '2500', active: true, color: '#5698C2', phone: '(512) 981-7147' }]; }
+      var DEFAULT_STARTER_LEGACY_PIN_SALT = 'pv2026legacy2500salt';
+      var DEFAULT_STARTER_LEGACY_PIN_HASH = '912d3f38e7bf722af16fabb183a88649faf1ce4341149191fc2e652b0666c307';
+      function defaultAccounts() { return [{ id: 'acct-owner-1', username: 'cam', name: 'Cameron Chitra Straley', role: 'owner', active: true, color: '#5698C2', phone: '(512) 981-7147', passwordSalt: 'pv2026cam0a1b2c3d4e5f6', passwordHash: '0510cf88e2d51782cd300de98c8c96f0fc87683ade99ec6082d39a793e1b60ed', legacyPinSalt: DEFAULT_STARTER_LEGACY_PIN_SALT, legacyPinHash: DEFAULT_STARTER_LEGACY_PIN_HASH, legacyPinCleared: false, mustChangePassword: true }]; }
       function defaultHours() { return { startHour: 8, endHour: 18, days: [1, 2, 3, 4, 5, 6] }; }
       function cloneDefaults(arr) { return JSON.parse(JSON.stringify(arr)); }
 
@@ -3154,6 +3376,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
 
       var state = {
         isTech: false,
+        dispatchOnly: false,
         techPin: '2500',
         accounts: defaultAccounts(),
         currentUser: null,
@@ -3163,6 +3386,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         dvirLog: null,
         serviceArea: null,
         activeDrivers: [],
+        timecards: [],
         activeAdminTab: 'general',
         activeTab: 'home',
         stops: [],
@@ -3231,12 +3455,70 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       }
       function getAllServices() { return (Array.isArray(state.services) && state.services.length) ? state.services : cloneDefaults(DEFAULT_SERVICES); }
       function getActiveServices() { return getAllServices().filter(function (s) { return s.active !== false; }); }
-      function isOwner() { return !!(state.isTech && state.currentUser && state.currentUser.role === 'owner'); }
-      function getCurrentUserLabel() { return !state.currentUser ? 'Tech Console' : (state.currentUser.name + ' · ' + (state.currentUser.role === 'owner' ? 'Owner' : 'Tech')); }
+      var DESKTOP_DISPATCH_MIN_WIDTH = 1024;
+      function normalizeRole(role) {
+        var r = String(role || '').trim().toLowerCase();
+        if (r === 'owner') return 'owner';
+        if (r === 'dispatcher') return 'dispatcher';
+        return 'tech';
+      }
+      function formatRoleLabel(role) {
+        var r = normalizeRole(role);
+        if (r === 'owner') return 'Owner';
+        if (r === 'dispatcher') return 'Dispatcher';
+        return 'Tech';
+      }
+      function isAdminRole(role) {
+        var r = normalizeRole(role);
+        return r === 'owner' || r === 'dispatcher';
+      }
+      function isOwner() { return !!(state.isTech && state.currentUser && normalizeRole(state.currentUser.role) === 'owner'); }
+      function isDispatcher() { return !!(state.isTech && state.currentUser && normalizeRole(state.currentUser.role) === 'dispatcher'); }
+      function isAdmin() { return !!(state.isTech && state.currentUser && isAdminRole(state.currentUser.role)); }
+      function shouldAutoDispatchOnly(role, width) {
+        var w = (typeof width === 'number' && isFinite(width)) ? width : ((typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 0);
+        return isAdminRole(role) && w >= DESKTOP_DISPATCH_MIN_WIDTH;
+      }
+      function getCurrentUserLabel() {
+        if (!state.currentUser) return 'Tech Console';
+        var lbl = state.currentUser.name + ' · ' + formatRoleLabel(state.currentUser.role);
+        if (state.dispatchOnly && isAdmin()) lbl += ' (Dispatch)';
+        return lbl;
+      }
+      function setDispatchOnlyMode(enabled) {
+        if (!state.isTech || !isAdmin()) { state.dispatchOnly = false; return; }
+        state.dispatchOnly = !!enabled;
+        var acct = getActiveAccount();
+        var devId = getDeviceId();
+        if (Array.isArray(state.timecards)) {
+          state.timecards.forEach(function (tc) {
+            if (tc && tc.status === 'active' && tc.accountId === acct.id && tc.deviceId === devId) {
+              tc.note = state.dispatchOnly ? 'Dispatch' : '';
+            }
+          });
+        }
+        if (state.dispatchOnly) {
+          unregisterActiveDriver();
+          if (typeof closeNavHud === 'function') closeNavHud();
+        } else {
+          registerActiveDriver();
+        }
+        applyRoleVisibility();
+        saveState();
+        renderAll();
+        toast(state.dispatchOnly ? 'Dispatch-Only Mode active — monitoring live drivers' : 'Driver Mode active — registered on route');
+      }
       function applyRoleVisibility() {
+        var adminMode = isAdmin();
         var ownerMode = isOwner();
         var els = document.querySelectorAll('.owner-only-el');
-        for (var i = 0; i < els.length; i++) els[i].style.display = ownerMode ? '' : 'none';
+        for (var i = 0; i < els.length; i++) els[i].style.display = adminMode ? '' : 'none';
+        var sEls = document.querySelectorAll('.strict-owner-only');
+        for (var j = 0; j < sEls.length; j++) sEls[j].style.display = ownerMode ? '' : 'none';
+        var domBanner = document.getElementById('dispatchModeBanner');
+        if (domBanner) domBanner.style.display = (state.isTech && state.dispatchOnly && adminMode) ? 'flex' : 'none';
+        var dToggle = document.getElementById('btnDrawerDispatchToggle');
+        if (dToggle) dToggle.textContent = state.dispatchOnly ? 'Switch to Driver Mode' : 'Dispatch Console';
         var hdrPill = document.getElementById('headerStatusText');
         if (hdrPill && state.isTech) hdrPill.textContent = getCurrentUserLabel();
         var dSub = document.getElementById('techDrawerUserSub');
@@ -3256,14 +3538,15 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
                 state.selectedTrackerStopId = parsed.selectedTrackerStopId || (state.stops[0] ? state.stops[0].id : null);
                 state.selectedMapStopId = parsed.selectedMapStopId || (state.stops[0] ? state.stops[0].id : null);
               }
-              if (Array.isArray(parsed.accounts) && parsed.accounts.length > 0) state.accounts = parsed.accounts;
-              else if (parsed.techPin) state.accounts = [{ id: 'acct-owner-1', name: 'Cam', role: 'owner', pin: String(parsed.techPin), active: true, color: '#5698C2', phone: '(512) 981-7147' }];
+              if (Array.isArray(parsed.accounts) && parsed.accounts.length > 0) state.accounts = parsed.accounts.map(migrateAccount).filter(Boolean);
+              else if (parsed.techPin) state.accounts = [{ id: 'acct-owner-1', name: 'Cameron Chitra Straley', role: 'owner', pin: String(parsed.techPin), active: true, color: '#5698C2', phone: '(512) 981-7147' }];
               if (Array.isArray(parsed.services) && parsed.services.length > 0) state.services = parsed.services;
               if (parsed.hours && Array.isArray(parsed.hours.days)) state.hours = parsed.hours;
               if (Array.isArray(parsed.blockedDates)) state.blockedDates = parsed.blockedDates;
               if (parsed.dvirLog && typeof parsed.dvirLog === 'object') state.dvirLog = parsed.dvirLog;
               if (parsed.serviceArea && typeof parsed.serviceArea === 'object' && Array.isArray(parsed.serviceArea.zones)) state.serviceArea = parsed.serviceArea;
               if (Array.isArray(parsed.activeDrivers)) state.activeDrivers = getConfirmedOnlineDrivers(parsed.activeDrivers);
+              if (Array.isArray(parsed.timecards)) state.timecards = parsed.timecards;
               state.earningsIncludeActive = !!parsed.earningsIncludeActive;
               if (typeof parsed.autoRoute === 'boolean') state.autoRoute = parsed.autoRoute;
               state.alertsEnabled = !!parsed.alertsEnabled;
@@ -3305,6 +3588,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             dvirLog: state.dvirLog || null,
             serviceArea: state.serviceArea || defaultServiceArea(),
             activeDrivers: getConfirmedOnlineDrivers(state.activeDrivers || []),
+            timecards: state.timecards || [],
             stops: state.stops,
             selectedTrackerStopId: state.selectedTrackerStopId,
             selectedMapStopId: state.selectedMapStopId,
@@ -3377,6 +3661,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           dvirLog: state.dvirLog || null,
           serviceArea: state.serviceArea || defaultServiceArea(),
           activeDrivers: getConfirmedOnlineDrivers(state.activeDrivers || []),
+          timecards: state.timecards || [],
           autoRoute: state.autoRoute,
           gbpReviewUrl: state.gbpReviewUrl,
           selectedTrackerStopId: state.selectedTrackerStopId,
@@ -3400,6 +3685,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (payload.dvirLog && typeof payload.dvirLog === 'object') state.dvirLog = payload.dvirLog;
         if (payload.serviceArea && typeof payload.serviceArea === 'object' && Array.isArray(payload.serviceArea.zones)) state.serviceArea = payload.serviceArea;
         if (Array.isArray(payload.activeDrivers)) state.activeDrivers = getConfirmedOnlineDrivers(payload.activeDrivers);
+        if (Array.isArray(payload.timecards)) state.timecards = payload.timecards;
         if (typeof payload.autoRoute === 'boolean') state.autoRoute = payload.autoRoute;
         if (typeof payload.gbpReviewUrl === 'string') state.gbpReviewUrl = payload.gbpReviewUrl;
         if (payload.selectedTrackerStopId) state.selectedTrackerStopId = payload.selectedTrackerStopId;
@@ -5223,22 +5509,29 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         closeTechDrawer();
         if (state.isTech) {
           hideTechviewSplash();
+          var loggedDur = clockOutCurrentDriver();
           unregisterActiveDriver();
-          setPwaLaunchMode('client');
+          var stayInTechview = isTechviewLaunchMode();
           state.isTech = false;
+          state.dispatchOnly = false;
           state.currentUser = null;
           state.activeTab = 'home';
           document.body.classList.remove('tech-split-active');
           closeNavHud();
           saveState();
           renderAll();
-          switchTab('home');
-          toast('Tech Console locked — Client View active');
+          if (stayInTechview) {
+            openTechLoginView();
+            toast(loggedDur ? ('Clocked out — logged ' + loggedDur) : 'Signed out of Techview');
+          } else {
+            setPwaLaunchMode('client');
+            closeTechLoginView();
+            switchTab('home');
+            toast(loggedDur ? ('Clocked out — logged ' + loggedDur) : 'Tech Console locked — Client View active');
+          }
         } else {
           showTechviewSplash('Initializing console…', 1450, function () {
-            document.getElementById('techPinInput').value = '';
-            document.getElementById('techLoginErr').style.display = 'none';
-            openModal('techLoginModal');
+            openTechLoginView();
           });
         }
       }
@@ -5497,7 +5790,41 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         return state.stops.filter(function (s) { return s.approvalStatus === 'Pending'; }).length;
       }
 
+      function renderLiveDriversStrip() {
+        var strip = document.getElementById('liveDriversStrip');
+        var listEl = document.getElementById('liveDriversList');
+        var countEl = document.getElementById('liveDriversCount');
+        if (!strip || !listEl || !countEl) return;
+        if (!state.isTech || !isAdmin()) {
+          strip.style.display = 'none';
+          return;
+        }
+        var online = getConfirmedOnlineDrivers(state.activeDrivers || []);
+        strip.style.display = 'block';
+        countEl.textContent = online.length + ' online';
+        if (!online.length) {
+          listEl.innerHTML = '<span style="font-size:11.5px; color:var(--muted);">No field drivers confirmed online right now.</span>';
+          return;
+        }
+        listEl.innerHTML = online.map(function (drv) {
+          var assignedCnt = (state.stops || []).filter(function (s) {
+            return s && s.approvalStatus !== 'Declined' && s.statusIndex < 6 && (s.assignedTechId === drv.id || (drv.name && s.assignedTechName === drv.name));
+          }).length;
+          var tc = Array.isArray(state.timecards) ? state.timecards.find(function (t) {
+            return t && t.status === 'active' && (t.deviceId === drv.deviceId || t.accountId === drv.id);
+          }) : null;
+          var shiftStr = tc ? (' · ' + fmtShiftDuration(computeShiftMins(tc))) : '';
+          var gpsLbl = drv.gpsLive ? 'GPS live' : 'No GPS';
+          return '<span class="live-driver-chip">' +
+            '<span class="gps-dot' + (drv.gpsLive ? ' live' : '') + '" title="' + gpsLbl + '"></span>' +
+            '<span>' + esc(drv.name || 'Driver') + '</span>' +
+            '<span style="color:var(--muted); font-size:10.5px;">' + assignedCnt + ' stop' + (assignedCnt === 1 ? '' : 's') + shiftStr + '</span>' +
+            '</span>';
+        }).join('');
+      }
+
       function renderDispatch() {
+        renderLiveDriversStrip();
         var pendingCnt = getPendingCount();
         var pChip = document.getElementById('filterChipPending');
         if (pChip) {
@@ -5674,7 +6001,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             html += '      <option value="">Unassigned</option>';
             state.accounts.filter(function (a) { return a.active !== false; }).forEach(function (a) {
               var sel = stop.assignedTechId === a.id ? ' selected' : '';
-              html += '      <option value="' + esc(a.id) + '"' + sel + '>' + esc(a.name) + ' (' + (a.role === 'owner' ? 'Owner' : 'Tech') + ')</option>';
+              html += '      <option value="' + esc(a.id) + '"' + sel + '>' + esc(a.name) + ' (' + formatRoleLabel(a.role) + ')</option>';
             });
             html += '    </select>';
             html += '  </div>';
@@ -6195,6 +6522,422 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
 
 
 
+
+
+      function fmtShiftDuration(mins) {
+        var m = Math.max(0, Math.round(Number(mins) || 0));
+        var h = Math.floor(m / 60);
+        var r = m % 60;
+        return h + 'h ' + (r < 10 ? '0' : '') + r + 'm';
+      }
+
+      function computeShiftMins(tc, nowMs) {
+        if (!tc) return 0;
+        if (tc.status === 'closed' && typeof tc.durationMins === 'number' && isFinite(tc.durationMins)) {
+          return tc.durationMins;
+        }
+        var inMs = Date.parse(tc.clockInAt || '');
+        if (!isFinite(inMs)) return Number(tc.durationMins || 0);
+        var endMs = tc.clockOutAt ? Date.parse(tc.clockOutAt) : (typeof nowMs === 'number' ? nowMs : Date.now());
+        if (!isFinite(endMs) || endMs < inMs) return 0;
+        return Math.max(1, Math.round((endMs - inMs) / 60000));
+      }
+
+      function clockInCurrentDriver() {
+        if (!state.isTech) return null;
+        if (!Array.isArray(state.timecards)) state.timecards = [];
+        var acct = getActiveAccount();
+        var devId = getDeviceId();
+        var existing = state.timecards.find(function (tc) {
+          return tc && tc.status === 'active' && tc.accountId === acct.id && tc.deviceId === devId;
+        });
+        if (existing) {
+          updateDrawerShiftPill();
+          return existing;
+        }
+        var nowIso = new Date().toISOString();
+        var entry = {
+          id: 'tc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          accountId: acct.id,
+          username: (state.currentUser && state.currentUser.username) ? state.currentUser.username : (acct.name || '').toLowerCase(),
+          name: acct.name,
+          role: acct.role,
+          deviceId: devId,
+          date: todayISO(),
+          clockInAt: nowIso,
+          clockOutAt: null,
+          durationMins: 0,
+          status: 'active',
+          note: state.dispatchOnly ? 'Dispatch' : ''
+        };
+        state.timecards.unshift(entry);
+        updateDrawerShiftPill();
+        return entry;
+      }
+
+      function clockOutCurrentDriver() {
+        if (!Array.isArray(state.timecards)) return '';
+        var acct = getActiveAccount();
+        var devId = getDeviceId();
+        var nowIso = new Date().toISOString();
+        var nowMs = Date.now();
+        var lastDurText = '';
+        state.timecards.forEach(function (tc) {
+          if (tc && tc.status === 'active' && tc.accountId === acct.id && (tc.deviceId === devId || !tc.deviceId)) {
+            tc.clockOutAt = nowIso;
+            tc.durationMins = computeShiftMins(tc, nowMs);
+            tc.status = 'closed';
+            lastDurText = fmtShiftDuration(tc.durationMins);
+          }
+        });
+        updateDrawerShiftPill();
+        return lastDurText;
+      }
+
+      function updateDrawerShiftPill() {
+        var el = document.getElementById('drawerShiftStatus');
+        if (!el) return;
+        if (!state.isTech || !Array.isArray(state.timecards)) {
+          el.style.display = 'none';
+          return;
+        }
+        var acct = getActiveAccount();
+        var devId = getDeviceId();
+        var active = state.timecards.find(function (tc) {
+          return tc && tc.status === 'active' && tc.accountId === acct.id && tc.deviceId === devId;
+        });
+        if (!active) { el.style.display = 'none'; return; }
+        el.style.display = 'block';
+        el.textContent = 'On Shift' + (active.note ? ' (' + active.note + ')' : '') + ' · ' + fmtShiftDuration(computeShiftMins(active));
+      }
+
+      function getVisibleTimecards(filterAccountId) {
+        var list = Array.isArray(state.timecards) ? state.timecards : [];
+        var owner = isAdmin();
+        var me = getActiveAccount();
+        if (!owner) {
+          return list.filter(function (tc) { return tc && (tc.accountId === me.id || tc.name === me.name); });
+        }
+        if (filterAccountId && filterAccountId !== 'all') {
+          return list.filter(function (tc) { return tc && tc.accountId === filterAccountId; });
+        }
+        return list;
+      }
+
+      function renderTimecardsModal() {
+        var owner = isAdmin();
+        var sel = document.getElementById('tcFilterTech');
+        if (sel && owner) {
+          var prevVal = sel.value || 'all';
+          var seen = {};
+          var opts = '<option value="all">All Staff</option>';
+          (state.timecards || []).forEach(function (tc) {
+            if (!tc || seen[tc.accountId]) return;
+            seen[tc.accountId] = true;
+            opts += '<option value="' + esc(tc.accountId) + '">' + esc(tc.name) + '</option>';
+          });
+          sel.innerHTML = opts;
+          sel.value = seen[prevVal] ? prevVal : 'all';
+        }
+        var filterId = (owner && sel) ? sel.value : 'all';
+        var rows = getVisibleTimecards(filterId);
+        var today = todayISO();
+        var weekAgoMs = Date.now() - (7 * 24 * 60 * 60 * 1000);
+        var todayMins = 0, weekMins = 0, allMins = 0;
+        var byTech = {};
+        rows.forEach(function (tc) {
+          var mins = computeShiftMins(tc);
+          allMins += mins;
+          if (tc.date === today) todayMins += mins;
+          var inMs = Date.parse(tc.clockInAt || '');
+          if (isFinite(inMs) && inMs >= weekAgoMs) weekMins += mins;
+          if (!byTech[tc.name]) byTech[tc.name] = 0;
+          byTech[tc.name] += mins;
+        });
+        document.getElementById('tcKpiToday').textContent = fmtShiftDuration(todayMins);
+        document.getElementById('tcKpiWeek').textContent = fmtShiftDuration(weekMins);
+        document.getElementById('tcKpiAll').textContent = fmtShiftDuration(allMins);
+
+        var totEl = document.getElementById('tcTotalsByTech');
+        if (totEl && owner) {
+          var pairs = Object.keys(byTech).map(function (k) { return esc(k) + ': ' + fmtShiftDuration(byTech[k]); });
+          totEl.textContent = pairs.length ? ('Totals — ' + pairs.join(' · ')) : '';
+        }
+
+        var listEl = document.getElementById('tcList');
+        if (!listEl) return;
+        if (!rows.length) {
+          listEl.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:18px;">No shifts recorded yet.</div>';
+          return;
+        }
+        listEl.innerHTML = rows.map(function (tc) {
+          var mins = computeShiftMins(tc);
+          var isOpen = tc.status === 'active';
+          var inStr = tc.clockInAt ? new Date(tc.clockInAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '--';
+          var outStr = tc.clockOutAt ? new Date(tc.clockOutAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'On Shift';
+          return '<div class="tc-row">' +
+            '<div class="tc-row-head">' +
+              '<span><strong>' + esc(tc.name) + '</strong> (' + esc(formatRoleLabel(tc.role)) + ') · ' + esc(tc.date) + '</span>' +
+              '<span class="badge ' + (isOpen ? 'badge-emerald' : 'badge-slate') + '">' + (isOpen ? 'Active · ' : '') + fmtShiftDuration(mins) + '</span>' +
+            '</div>' +
+            '<div style="color:var(--text-muted); font-size:11.5px;">In: ' + esc(inStr) + ' → Out: ' + esc(outStr) + (tc.note ? (' · ' + esc(tc.note)) : '') + '</div>' +
+            (owner && isOpen ? ('<button type="button" class="btn btn-amber btn-xs" style="margin-top:6px;" data-tc-close="' + esc(tc.id) + '">Close Shift</button>') : '') +
+          '</div>';
+        }).join('');
+      }
+
+      function buildTimecardsCsv() {
+        var rows = getVisibleTimecards('all');
+        var header = 'Date,Name,Username,Role,ClockIn,ClockOut,DurationMins,Status,Note';
+        var lines = rows.map(function (tc) {
+          var cols = [tc.date, tc.name, tc.username || '', tc.role || '', tc.clockInAt || '', tc.clockOutAt || '', computeShiftMins(tc), tc.status, (tc.note || '').replace(/"/g, '""')];
+          return cols.map(function (c) { return '"' + String(c) + '"'; }).join(',');
+        });
+        return [header].concat(lines).join('\n');
+      }
+
+      function openTimecardsModal() {
+        applyRoleVisibility();
+        renderTimecardsModal();
+        openModal('timecardsModal');
+      }
+
+      function sha256HexSync(ascii) {
+        function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+        var maxWord = Math.pow(2, 32), result = '', words = [], asciiBitLength = ascii.length * 8;
+        var hash = [], k = [], primeCounter = 0, isComposite = {};
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        ascii += '\x80';
+        while (ascii.length % 64 - 56) ascii += '\x00';
+        for (var i2 = 0; i2 < ascii.length; i2++) {
+          var j = ascii.charCodeAt(i2);
+          words[i2 >> 2] |= j << ((3 - i2) % 4) * 8;
+        }
+        words[words.length] = ((asciiBitLength / maxWord) | 0);
+        words[words.length] = (asciiBitLength);
+        for (var j2 = 0; j2 < words.length;) {
+          var w = words.slice(j2, j2 += 16), oldHash = hash.slice(0);
+          for (var i3 = 0; i3 < 64; i3++) {
+            var w15 = w[i3 - 15], w2 = w[i3 - 2];
+            var a = hash[0], e = hash[4];
+            var temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i3] + (w[i3] = (i3 < 16) ? w[i3] : (w[i3 - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i3 - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+            var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.length = 8;
+          }
+          for (var i4 = 0; i4 < 8; i4++) hash[i4] = (hash[i4] + oldHash[i4]) | 0;
+        }
+        for (var i5 = 0; i5 < 8; i5++) {
+          for (var i6 = 3; i6 + 1; i6--) {
+            var b = (hash[i5] >> (i6 * 8)) & 255;
+            result += ((b < 16) ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      function generatePasswordSalt() {
+        try {
+          if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+            var arr = new Uint8Array(12);
+            crypto.getRandomValues(arr);
+            return Array.prototype.map.call(arr, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+          }
+        } catch (e) {}
+        return 's' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      }
+
+      function hashPasswordSync(pw, salt) {
+        return sha256HexSync(String(salt || '') + ':' + String(pw || ''));
+      }
+
+      function hashPasswordAsync(pw, salt) {
+        var input = String(salt || '') + ':' + String(pw || '');
+        try {
+          if (typeof crypto !== 'undefined' && crypto.subtle && crypto.subtle.digest && typeof TextEncoder !== 'undefined') {
+            return crypto.subtle.digest('SHA-256', new TextEncoder().encode(input)).then(function (buf) {
+              var bytes = new Uint8Array(buf);
+              return Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+            }).catch(function () { return sha256HexSync(input); });
+          }
+        } catch (e) {}
+        return Promise.resolve(sha256HexSync(input));
+      }
+
+      function validatePasswordPolicy(pw) {
+        var s = String(pw || '');
+        var checks = {
+          len: s.length >= 12,
+          upper: /[A-Z]/.test(s),
+          lower: /[a-z]/.test(s),
+          num: /[0-9]/.test(s),
+          special: /[!@#$%^&*()_+\-=\[\]{}|;:'",.<>?\/]/.test(s)
+        };
+        return {
+          valid: checks.len && checks.upper && checks.lower && checks.num && checks.special,
+          checks: checks
+        };
+      }
+
+      function renderPwChecklist(el, pw) {
+        if (!el) return;
+        var res = validatePasswordPolicy(pw);
+        var items = [
+          ['len', 'At least 12 characters'],
+          ['upper', '1 uppercase letter (A–Z)'],
+          ['lower', '1 lowercase letter (a–z)'],
+          ['num', '1 number (0–9)'],
+          ['special', '1 special character (!@#$%…)']
+        ];
+        el.innerHTML = items.map(function (it) {
+          var ok = res.checks[it[0]];
+          return '<div class="pw-chk-item ' + (ok ? 'pass' : 'fail') + '">' + (ok ? '✓ ' : '○ ') + it[1] + '</div>';
+        }).join('');
+      }
+
+      function migrateAccount(a, idx) {
+        if (!a || typeof a !== 'object') return null;
+        var uname = String(a.username || a.name || ('tech' + (idx + 1))).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+        if (!uname) uname = 'tech' + (idx + 1);
+        var salt = a.passwordSalt || '';
+        var hash = a.passwordHash || '';
+        var mustChange = Boolean(a.mustChangePassword);
+        var legacyPinSalt = a.legacyPinSalt || '';
+        var legacyPinHash = a.legacyPinHash || '';
+        var legacyPinCleared = Boolean(a.legacyPinCleared);
+        if (a.pin && !legacyPinCleared && !legacyPinHash) {
+          legacyPinSalt = generatePasswordSalt();
+          legacyPinHash = hashPasswordSync(String(a.pin), legacyPinSalt);
+        }
+        if (!hash) {
+          var legacy = a.pin ? String(a.pin) : 'Plainview!2026';
+          salt = generatePasswordSalt();
+          hash = hashPasswordSync(legacy, salt);
+          mustChange = true;
+        }
+        if ((a.id === 'acct-owner-1') && !legacyPinCleared && !legacyPinHash && mustChange) {
+          legacyPinSalt = DEFAULT_STARTER_LEGACY_PIN_SALT;
+          legacyPinHash = DEFAULT_STARTER_LEGACY_PIN_HASH;
+        }
+        var displayName = a.name || uname;
+        if ((a.id === 'acct-owner-1' || a.id === 'owner-1' || normalizeRole(a.role) === 'owner') && String(displayName).trim() === 'Cam') {
+          displayName = 'Cameron Chitra Straley';
+        }
+        var out = {
+          id: a.id || ('acct-' + (idx + 1)),
+          username: uname,
+          name: displayName,
+          role: normalizeRole(a.role),
+          active: a.active !== false,
+          color: a.color || '#5698C2',
+          phone: a.phone || '',
+          passwordSalt: salt,
+          passwordHash: hash,
+          mustChangePassword: mustChange,
+          legacyPinCleared: legacyPinCleared
+        };
+        if (!legacyPinCleared && legacyPinSalt && legacyPinHash) {
+          out.legacyPinSalt = legacyPinSalt;
+          out.legacyPinHash = legacyPinHash;
+        }
+        return out;
+      }
+
+      function generateUniqueUsername(firstName, lastName, excludeAcctId) {
+        var f = String(firstName || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        var l = String(lastName || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        var base = [f, l].filter(Boolean).join('.') || 'tech';
+        var taken = {};
+        (state.accounts || []).forEach(function (a) {
+          if (!a || a.id === excludeAcctId) return;
+          var u = String(a.username || '').trim().toLowerCase();
+          if (u) taken[u] = true;
+        });
+        if (!taken[base]) return base;
+        var n = 2;
+        while (taken[base + n]) n++;
+        return base + n;
+      }
+
+      function findAccountByLegacyPin(pin) {
+        var p = String(pin || '').trim();
+        if (!/^\d{4,8}$/.test(p)) return Promise.resolve(null);
+        ensureAccountsMigrated();
+        var candidates = (state.accounts || []).filter(function (a) {
+          return a && a.active !== false && !a.legacyPinCleared && a.legacyPinSalt && a.legacyPinHash;
+        });
+        var chain = Promise.resolve(null);
+        candidates.forEach(function (acct) {
+          chain = chain.then(function (found) {
+            if (found) return found;
+            return hashPasswordAsync(p, acct.legacyPinSalt).then(function (h) {
+              return h === acct.legacyPinHash ? acct : null;
+            });
+          });
+        });
+        return chain;
+      }
+
+      function ensureAccountsMigrated() {
+        if (!Array.isArray(state.accounts) || !state.accounts.length) {
+          state.accounts = defaultAccounts();
+        } else {
+          state.accounts = state.accounts.map(migrateAccount).filter(Boolean);
+        }
+        return state.accounts;
+      }
+
+      function openTechLoginView() {
+        if (typeof setLoginFlowView === 'function') setLoginFlowView('login');
+        document.body.classList.add('tech-login-open');
+        var v = document.getElementById('view-tech-login');
+        if (v) v.classList.add('open');
+        var err = document.getElementById('techLoginErr');
+        if (err) err.style.display = 'none';
+        var u = document.getElementById('techUsernameInput');
+        var p = document.getElementById('techPasswordInput');
+        if (u) u.value = '';
+        if (p) { p.value = ''; p.type = 'password'; }
+        var eye = document.getElementById('btnToggleLoginPw');
+        if (eye) eye.textContent = 'Show';
+      }
+
+      function closeTechLoginView() {
+        document.body.classList.remove('tech-login-open');
+        var v = document.getElementById('view-tech-login');
+        if (v) v.classList.remove('open');
+      }
+
+      function authenticateAccount(usernameRaw, passwordRaw) {
+        ensureAccountsMigrated();
+        var uname = String(usernameRaw || '').trim().toLowerCase();
+        var pw = String(passwordRaw || '');
+        if (!uname || !pw) return Promise.resolve(null);
+        var acct = state.accounts.find(function (a) { return a && a.active !== false && String(a.username || '').toLowerCase() === uname; });
+        if (!acct) return Promise.resolve(null);
+        return hashPasswordAsync(pw, acct.passwordSalt).then(function (computed) {
+          return computed === acct.passwordHash ? acct : null;
+        });
+      }
+
+      function openForcePasswordChange(acct) {
+        state._pendingPwChangeAcctId = acct.id;
+        var sub = document.getElementById('forcePwSub');
+        if (sub) sub.textContent = 'Hi ' + acct.name + ' (@' + acct.username + ') — choose a strong new password to continue.';
+        document.getElementById('forceNewPwInput').value = '';
+        document.getElementById('forceConfirmPwInput').value = '';
+        document.getElementById('forcePwErr').style.display = 'none';
+        renderPwChecklist(document.getElementById('forcePwChecklist'), '');
+        openModal('forcePasswordModal');
+      }
+
       var DEFAULT_APP_TITLE = 'Plainview Automotive LLC — Mobile Auto Repair | West Metro & Denver';
       var DEFAULT_APPLE_TITLE = 'Plainview';
       var ORIGINAL_MANIFEST_HREF = '';
@@ -6269,7 +7012,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             return 'dispatch';
           } else {
             showTechviewSplash('Opening Techview…', 900, function () {
-              openModal('techLoginModal');
+              openTechLoginView();
             });
             return 'login';
           }
@@ -6314,6 +7057,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var now = (typeof nowTs === 'number' && isFinite(nowTs)) ? nowTs : Date.now();
         return (Array.isArray(list) ? list : []).filter(function (d) {
           if (!d || typeof d !== 'object' || !d.deviceId) return false;
+          if (d.isDispatchOnly) return false;
           var seen = Number(d.lastSeenAt || 0);
           if (!seen || !isFinite(seen)) return false;
           return (now - seen) <= ACTIVE_DRIVER_WINDOW_MS && (now - seen) >= -60000;
@@ -6329,6 +7073,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
 
       function registerActiveDriver() {
         if (!state.isTech) return;
+        if (state.dispatchOnly) { unregisterActiveDriver(); return; }
         var acct = getActiveAccount();
         var devId = getDeviceId();
         var now = Date.now();
@@ -6724,7 +7469,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         }
         var owner = (state.accounts || []).find(function (a) { return a && a.role === 'owner' && a.active !== false; });
         if (owner) return { id: owner.id, name: owner.name, role: owner.role, phone: owner.phone || '(512) 981-7147' };
-        return { id: 'acct-owner-1', name: 'Cam', role: 'owner', phone: '(512) 981-7147' };
+        return { id: 'acct-owner-1', name: 'Cameron Chitra Straley', role: 'owner', phone: '(512) 981-7147' };
       }
 
       function resolveStopTech(stop) {
@@ -7487,6 +8232,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         }
         else if (act === 'optimize') optimizeRoute();
         else if (act === 'end-route') openEndRouteModal(false);
+        else if (act === 'timecards') openTimecardsModal();
+        else if (act === 'toggle-dispatch-mode') setDispatchOnlyMode(!state.dispatchOnly);
         else if (act === 'dvir') openDvirModal();
         else if (act === 'settings') openSettingsTab('general');
         else if (act === 'admin-services') openSettingsTab('services');
@@ -7580,6 +8327,39 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (state.isTech) { try { unregisterActiveDriver(); } catch (e) {} }
       });
 
+      var tcFilterEl = document.getElementById('tcFilterTech');
+      if (tcFilterEl) tcFilterEl.addEventListener('change', renderTimecardsModal);
+      var tcCsvBtn = document.getElementById('btnExportTimecardsCsv');
+      if (tcCsvBtn) {
+        tcCsvBtn.addEventListener('click', function () {
+          var csv = buildTimecardsCsv();
+          var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = 'Plainview_Timecards_' + todayISO() + '.csv';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+          toast('Time Cards CSV exported');
+        });
+      }
+      var tcListContainer = document.getElementById('tcList');
+      if (tcListContainer) {
+        tcListContainer.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-tc-close]');
+          if (!btn || !isAdmin()) return;
+          var tcId = btn.getAttribute('data-tc-close');
+          var tc = (state.timecards || []).find(function (x) { return x && x.id === tcId; });
+          if (tc && tc.status === 'active') {
+            tc.clockOutAt = new Date().toISOString();
+            tc.durationMins = computeShiftMins(tc);
+            tc.status = 'closed';
+            saveState(); renderTimecardsModal(); updateDrawerShiftPill();
+            toast('Shift closed — logged ' + fmtShiftDuration(tc.durationMins));
+          }
+        });
+      }
+      setInterval(function () { if (state.isTech) updateDrawerShiftPill(); }, 60000);
+
       document.getElementById('btnDvirComplete').addEventListener('click', function () {
         recordDvirAndClose('complete');
       });
@@ -7592,6 +8372,17 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       document.getElementById('btnDvirSkipAnyway').addEventListener('click', function () {
         recordDvirAndClose('skipped');
       });
+      var btnDomTc = document.getElementById('btnDomTimecards');
+      if (btnDomTc) btnDomTc.addEventListener('click', function () { openTimecardsModal(); });
+      var btnDomSvc = document.getElementById('btnDomServices');
+      if (btnDomSvc) btnDomSvc.addEventListener('click', function () { openSettingsTab('services'); });
+      var btnDomTm = document.getElementById('btnDomTeam');
+      if (btnDomTm) btnDomTm.addEventListener('click', function () { openSettingsTab('team'); });
+      var btnDomAr = document.getElementById('btnDomArea');
+      if (btnDomAr) btnDomAr.addEventListener('click', function () { openSettingsTab('servicearea'); });
+      var btnSwDrv = document.getElementById('btnSwitchToDriverMode');
+      if (btnSwDrv) btnSwDrv.addEventListener('click', function () { setDispatchOnlyMode(false); });
+
       document.getElementById('btnHudWcPickedUp').addEventListener('click', function () {
         var sk = this.getAttribute('data-store-key');
         if (sk) completeWillCallPickupByStoreKey(sk);
@@ -7599,31 +8390,225 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
 
       document.getElementById('techLoginForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        var entered = document.getElementById('techPinInput').value.trim();
-        var acct = (state.accounts || []).find(function (a) { return a && a.active !== false && String(a.pin) === entered; });
-        if (!acct && (!state.accounts || !state.accounts.length) && entered === state.techPin) acct = defaultAccounts()[0];
-        if (acct) {
-          state.isTech = true;
-          state.currentUser = { id: acct.id, name: acct.name, role: acct.role, color: acct.color || '#5698C2' };
-          closeModal('techLoginModal');
-          var roleLbl = acct.role === 'owner' ? 'Owner Console' : 'Tech Console';
-          showTechviewSplash('Welcome, ' + acct.name + ' — ' + roleLbl + '…', 1050, function () {
-            setPwaLaunchMode('techview'); registerActiveDriver(); saveState(); renderAll(); switchTab('dispatch');
-            if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
-              flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
-            }
-            toast('Signed in as ' + acct.name + ' (' + (acct.role === 'owner' ? 'Owner' : 'Tech') + ')');
-            try {
-              if (acct.role === 'owner' && !localStorage.getItem('pv_onboarded')) {
-                openModal('techOnboardingModal');
-              } else if (!state.dvirLog || state.dvirLog.date !== todayISO()) {
-                openDvirModal();
+        var uname = document.getElementById('techUsernameInput').value.trim().toLowerCase();
+        var pw = document.getElementById('techPasswordInput').value;
+        var errEl = document.getElementById('techLoginErr');
+        var card = document.getElementById('tvLoginCard');
+        authenticateAccount(uname, pw).then(function (acct) {
+          if (acct) {
+            errEl.style.display = 'none';
+            state.isTech = true;
+            state.currentUser = { id: acct.id, username: acct.username, name: acct.name, role: normalizeRole(acct.role), color: acct.color || '#5698C2' };
+            state.dispatchOnly = shouldAutoDispatchOnly(acct.role, window.innerWidth);
+            closeTechLoginView();
+            var roleLbl = state.dispatchOnly ? (formatRoleLabel(acct.role) + ' · Dispatch Monitor') : (formatRoleLabel(acct.role) + ' Console');
+            showTechviewSplash('Welcome, ' + acct.name + ' — ' + roleLbl + '…', 1050, function () {
+              setPwaLaunchMode('techview'); clockInCurrentDriver(); registerActiveDriver(); saveState(); renderAll(); switchTab('dispatch');
+              if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
+                flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
               }
-            } catch (ignore) {}
-          });
-        } else {
-          document.getElementById('techLoginErr').style.display = 'block';
+              toast('Signed in as ' + acct.name + ' (' + formatRoleLabel(acct.role) + (state.dispatchOnly ? ' · Dispatch Only' : '') + ')');
+              if (acct.mustChangePassword) {
+                openForcePasswordChange(acct);
+              } else {
+                try {
+                  if (normalizeRole(acct.role) === 'owner' && !localStorage.getItem('pv_onboarded')) {
+                    openModal('techOnboardingModal');
+                  } else if (!state.dispatchOnly && (!state.dvirLog || state.dvirLog.date !== todayISO())) {
+                    openDvirModal();
+                  }
+                } catch (ignore) {}
+              }
+            });
+          } else {
+            errEl.style.display = 'block';
+            if (card) {
+              card.classList.remove('shake');
+              void card.offsetWidth;
+              card.classList.add('shake');
+            }
+          }
+        });
+      });
+
+      document.getElementById('btnToggleLoginPw').addEventListener('click', function () {
+        var inp = document.getElementById('techPasswordInput');
+        var show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        this.textContent = show ? 'Hide' : 'Show';
+      });
+      document.getElementById('btnBackToPlainview').addEventListener('click', function () {
+        closeTechLoginView();
+        setPwaLaunchMode('client');
+        switchTab('home');
+      });
+
+      var pendingUpgradeAcctId = null;
+      var upgradeUsernameManuallyEdited = false;
+      function setLoginFlowView(mode) {
+        var fLogin = document.getElementById('techLoginForm');
+        var btnShow = document.getElementById('btnShowPinUpgrade');
+        var s1 = document.getElementById('pinUpgradeStep1');
+        var s2 = document.getElementById('pinUpgradeStep2');
+        if (fLogin) fLogin.style.display = mode === 'login' ? '' : 'none';
+        if (btnShow) btnShow.style.display = mode === 'login' ? '' : 'none';
+        if (s1) s1.style.display = mode === 'step1' ? '' : 'none';
+        if (s2) s2.style.display = mode === 'step2' ? '' : 'none';
+        if (mode === 'login') {
+          pendingUpgradeAcctId = null;
+          upgradeUsernameManuallyEdited = false;
+          var e1 = document.getElementById('legacyPinErr'); if (e1) e1.style.display = 'none';
+          var e2 = document.getElementById('upgradePwErr'); if (e2) e2.style.display = 'none';
         }
+      }
+      function refreshAutoUsernamePreview() {
+        if (upgradeUsernameManuallyEdited) return;
+        var fn = document.getElementById('upgradeFirstName').value;
+        var ln = document.getElementById('upgradeLastName').value;
+        document.getElementById('upgradeUsernameInput').value = generateUniqueUsername(fn, ln, pendingUpgradeAcctId);
+      }
+      document.getElementById('btnShowPinUpgrade').addEventListener('click', function () {
+        document.getElementById('legacyPinVerifyInput').value = '';
+        setLoginFlowView('step1');
+        document.getElementById('legacyPinVerifyInput').focus();
+      });
+      document.getElementById('btnCancelPinUpgrade1').addEventListener('click', function () { setLoginFlowView('login'); });
+      document.getElementById('btnCancelPinUpgrade2').addEventListener('click', function () { setLoginFlowView('login'); });
+      document.getElementById('upgradeFirstName').addEventListener('input', refreshAutoUsernamePreview);
+      document.getElementById('upgradeLastName').addEventListener('input', refreshAutoUsernamePreview);
+      document.getElementById('upgradeUsernameInput').addEventListener('input', function () {
+        upgradeUsernameManuallyEdited = true;
+      });
+      document.getElementById('btnToggleUpgradePw').addEventListener('click', function () {
+        var inp = document.getElementById('upgradeNewPwInput');
+        var show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        this.textContent = show ? 'Hide' : 'Show';
+      });
+      document.getElementById('upgradeNewPwInput').addEventListener('input', function () {
+        renderPwChecklist(document.getElementById('upgradePwChecklist'), this.value);
+      });
+      document.getElementById('pinUpgradeStep1').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pinVal = document.getElementById('legacyPinVerifyInput').value.trim();
+        var errEl = document.getElementById('legacyPinErr');
+        var card = document.getElementById('tvLoginCard');
+        findAccountByLegacyPin(pinVal).then(function (acct) {
+          if (!acct) {
+            errEl.style.display = 'block';
+            if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+            return;
+          }
+          errEl.style.display = 'none';
+          pendingUpgradeAcctId = acct.id;
+          upgradeUsernameManuallyEdited = false;
+          var parts = String(acct.name || '').trim().split(/\s+/);
+          document.getElementById('upgradeFirstName').value = parts[0] || '';
+          document.getElementById('upgradeLastName').value = parts.slice(1).join(' ') || '';
+          refreshAutoUsernamePreview();
+          document.getElementById('upgradeNewPwInput').value = '';
+          document.getElementById('upgradeConfirmPwInput').value = '';
+          document.getElementById('upgradePwErr').style.display = 'none';
+          renderPwChecklist(document.getElementById('upgradePwChecklist'), '');
+          var banner = document.getElementById('upgradeVerifiedBanner');
+          if (banner) banner.textContent = 'PIN verified (' + formatRoleLabel(acct.role) + ') — create your new login';
+          setLoginFlowView('step2');
+        });
+      });
+      document.getElementById('pinUpgradeStep2').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var errEl = document.getElementById('upgradePwErr');
+        errEl.style.display = 'none';
+        var acct = (state.accounts || []).find(function (a) { return a.id === pendingUpgradeAcctId; });
+        if (!acct) { errEl.textContent = 'Session expired. Please verify your PIN again.'; errEl.style.display = 'block'; return; }
+        var fn = document.getElementById('upgradeFirstName').value.trim();
+        var ln = document.getElementById('upgradeLastName').value.trim();
+        var rawUname = document.getElementById('upgradeUsernameInput').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+        var np = document.getElementById('upgradeNewPwInput').value;
+        var cp = document.getElementById('upgradeConfirmPwInput').value;
+        if (!fn || !ln) { errEl.textContent = 'Please enter both first and last name.'; errEl.style.display = 'block'; return; }
+        if (!rawUname) { errEl.textContent = 'Please enter a valid username.'; errEl.style.display = 'block'; return; }
+        if ((state.accounts || []).some(function (a) { return a.id !== acct.id && String(a.username || '').toLowerCase() === rawUname; })) {
+          errEl.textContent = 'That username is already taken. Try adding a number.';
+          errEl.style.display = 'block';
+          return;
+        }
+        var pol = validatePasswordPolicy(np);
+        if (!pol.valid) { errEl.textContent = 'Password does not meet all 5 requirements.'; errEl.style.display = 'block'; return; }
+        if (np !== cp) { errEl.textContent = 'Passwords do not match.'; errEl.style.display = 'block'; return; }
+        var salt = generatePasswordSalt();
+        hashPasswordAsync(np, salt).then(function (hash) {
+          acct.name = fn + ' ' + ln;
+          acct.username = rawUname;
+          acct.passwordSalt = salt;
+          acct.passwordHash = hash;
+          acct.mustChangePassword = false;
+          delete acct.pin;
+          delete acct.legacyPinSalt;
+          delete acct.legacyPinHash;
+          acct.legacyPinCleared = true;
+          state.isTech = true;
+          state.currentUser = { id: acct.id, username: acct.username, name: acct.name, role: normalizeRole(acct.role), color: acct.color || '#5698C2' };
+          state.dispatchOnly = shouldAutoDispatchOnly(acct.role, window.innerWidth);
+          setLoginFlowView('login');
+          closeTechLoginView();
+          setPwaLaunchMode('techview');
+          clockInCurrentDriver();
+          registerActiveDriver();
+          saveState();
+          renderAll();
+          switchTab('dispatch');
+          if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
+            flushPendingSyncQueue();
+          }
+          toast('Account upgraded! Signed in as @' + acct.username + (state.dispatchOnly ? ' (Dispatch Only)' : ''));
+          if (!state.dispatchOnly && (!state.dvirLog || state.dvirLog.date !== todayISO())) {
+            openDvirModal();
+          }
+        });
+      });
+      document.getElementById('btnToggleForcePw').addEventListener('click', function () {
+        var inp = document.getElementById('forceNewPwInput');
+        var show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        this.textContent = show ? 'Hide' : 'Show';
+      });
+      document.getElementById('forceNewPwInput').addEventListener('input', function () {
+        renderPwChecklist(document.getElementById('forcePwChecklist'), this.value);
+      });
+      document.getElementById('forcePasswordForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var np = document.getElementById('forceNewPwInput').value;
+        var cp = document.getElementById('forceConfirmPwInput').value;
+        var err = document.getElementById('forcePwErr');
+        var pol = validatePasswordPolicy(np);
+        if (!pol.valid) { err.textContent = 'Password does not meet all 5 requirements.'; err.style.display = 'block'; return; }
+        if (np !== cp) { err.textContent = 'Passwords do not match.'; err.style.display = 'block'; return; }
+        var acct = (state.accounts || []).find(function (a) { return a.id === state._pendingPwChangeAcctId; });
+        if (!acct) { closeModal('forcePasswordModal'); return; }
+        var salt = generatePasswordSalt();
+        hashPasswordAsync(np, salt).then(function (hash) {
+          acct.passwordSalt = salt;
+          acct.passwordHash = hash;
+          acct.mustChangePassword = false;
+          delete acct.pin;
+          delete acct.legacyPinSalt;
+          delete acct.legacyPinHash;
+          acct.legacyPinCleared = true;
+          saveState();
+          closeModal('forcePasswordModal');
+          toast('Password updated successfully');
+          if (!state.dvirLog || state.dvirLog.date !== todayISO()) openDvirModal();
+        });
+      });
+      document.getElementById('btnToggleAcctPw').addEventListener('click', function () {
+        var inp = document.getElementById('acctPasswordInput');
+        var show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        this.textContent = show ? 'Hide' : 'Show';
+      });
+      document.getElementById('acctPasswordInput').addEventListener('input', function () {
+        renderPwChecklist(document.getElementById('acctPwChecklist'), this.value);
       });
 
       function refreshAlertsButton() {
@@ -7637,8 +8622,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           : 'In-app toasts active; opt in for browser notifications.';
       }
       function switchAdminTab(tabKey) {
-        var ownerOnlyTabs = ['services', 'team', 'hours', 'servicearea', 'backup'];
-        if (!isOwner() && ownerOnlyTabs.indexOf(tabKey) !== -1) tabKey = 'general';
+        var adminOnlyTabs = ['services', 'team', 'hours', 'servicearea', 'backup'];
+        if (!isAdmin() && adminOnlyTabs.indexOf(tabKey) !== -1) tabKey = 'general';
         state.activeAdminTab = tabKey;
         var btns = document.querySelectorAll('#adminTabsBar .admin-tab-btn');
         for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-admin-tab') === tabKey);
@@ -7646,7 +8631,10 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         for (var j = 0; j < panes.length; j++) panes[j].classList.toggle('active', panes[j].id === 'adminPane-' + tabKey);
         if (tabKey === 'services') renderAdminServices();
         if (tabKey === 'servicearea') renderAdminServiceArea();
-        else if (tabKey === 'team') renderAdminAccounts();
+        if (tabKey === 'team') {
+          renderPwChecklist(document.getElementById('acctPwChecklist'), document.getElementById('acctPasswordInput').value || '');
+          renderAdminAccounts();
+        }
         else if (tabKey === 'hours') renderAdminHours();
         else if (tabKey === 'customers') renderAdminCustomers();
       }
@@ -7687,7 +8675,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         }).join('');
       }
       document.getElementById('adminServiceForm').addEventListener('submit', function (e) {
-        e.preventDefault(); if (!isOwner()) return;
+        e.preventDefault(); if (!isAdmin()) return;
         var editId = document.getElementById('svcEditId').value.trim();
         var name = document.getElementById('svcNameInput').value.trim();
         var rate = Number(document.getElementById('svcRateInput').value) || 0;
@@ -7720,7 +8708,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         this.style.display = 'none';
       });
       document.getElementById('adminServicesList').addEventListener('click', function (e) {
-        if (!isOwner()) return;
+        if (!isAdmin()) return;
         var btn = e.target.closest('button[data-svc-act]'); if (!btn) return;
         var act = btn.getAttribute('data-svc-act'), id = btn.getAttribute('data-id');
         var idx = state.services.findIndex(function (s) { return s.id === id; }); if (idx === -1) return;
@@ -7747,43 +8735,82 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             '<div class="admin-item-top"><div style="display:flex; align-items:center; gap:8px;">' +
             '<span style="width:12px; height:12px; border-radius:50%; background:' + esc(a.color || '#5698C2') + '; display:inline-block;"></span>' +
             '<div><div class="admin-item-title">' + esc(a.name) + (isMe ? ' (You)' : '') + '</div>' +
-            '<div class="admin-item-meta">PIN: ' + esc(String(a.pin).replace(/./g, '•')) + (a.phone ? ' · ' + esc(a.phone) : '') + '</div></div></div>' +
-            '<span class="role-chip ' + (a.role === 'owner' ? 'owner' : 'tech') + '">' + (a.role === 'owner' ? 'Owner' : 'Tech') + '</span></div>' +
+            '<div class="admin-item-meta">@' + esc(a.username || a.name.toLowerCase()) + ' · ' + (a.mustChangePassword ? 'Password reset required' : 'Password set (SHA-256)') + (a.phone ? ' · ' + esc(a.phone) : '') + '</div></div></div>' +
+            '<span class="role-chip ' + normalizeRole(a.role) + '">' + formatRoleLabel(a.role) + '</span></div>' +
             '<div class="admin-item-actions">' +
-              '<button type="button" class="btn btn-secondary btn-xs" data-acct-act="edit" data-id="' + esc(a.id) + '">Edit / Reset PIN</button>' +
+              '<button type="button" class="btn btn-secondary btn-xs" data-acct-act="edit" data-id="' + esc(a.id) + '">Edit / Reset Password</button>' +
               '<button type="button" class="btn btn-ghost btn-xs" data-acct-act="toggle" data-id="' + esc(a.id) + '">' + (isOn ? 'Disable' : 'Enable') + '</button>' +
               '<button type="button" class="btn btn-danger-ghost btn-xs" data-acct-act="delete" data-id="' + esc(a.id) + '">Delete</button>' +
             '</div></div>';
         }).join('');
       }
       document.getElementById('adminAccountForm').addEventListener('submit', function (e) {
-        e.preventDefault(); if (!isOwner()) return;
+        e.preventDefault(); if (!isAdmin()) return;
         var editId = document.getElementById('acctEditId').value.trim();
+        var username = document.getElementById('acctUsernameInput').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
         var name = document.getElementById('acctNameInput').value.trim();
-        var role = document.getElementById('acctRoleInput').value === 'owner' ? 'owner' : 'tech';
-        var pin = document.getElementById('acctPinInput').value.trim();
+        var role = normalizeRole(document.getElementById('acctRoleInput').value);
+        if (role === 'owner' && !isOwner()) { toast('Only an Owner can create or assign Owner accounts'); return; }
+        var pw = document.getElementById('acctPasswordInput').value;
+        var cpw = document.getElementById('acctPasswordConfirmInput').value;
+        var mustChange = Boolean(document.getElementById('acctMustChangePw').checked);
         var phone = document.getElementById('acctPhoneInput').value.trim();
         var color = document.getElementById('acctColorInput').value || '#10B981';
-        if (!name || pin.length < 4) { toast('Name and 4–8 digit PIN required'); return; }
-        if ((state.accounts || []).some(function (a) { return a.id !== editId && String(a.pin) === pin && a.active !== false; })) { toast('PIN already used'); return; }
-        if (editId) {
-          var idx = state.accounts.findIndex(function (a) { return a.id === editId; });
-          if (idx !== -1) {
-            if (state.accounts[idx].role === 'owner' && role !== 'owner' && countActiveOwners() <= 1) { toast('Cannot demote last Owner'); return; }
-            state.accounts[idx] = Object.assign({}, state.accounts[idx], { name: name, role: role, pin: pin, phone: phone, color: color });
-            if (state.currentUser && state.currentUser.id === editId) state.currentUser = { id: editId, name: name, role: role, color: color };
-          }
-          toast('Account updated');
-        } else {
-          state.accounts.push({ id: 'acct-' + Date.now(), name: name, role: role, pin: pin, active: true, phone: phone, color: color });
-          toast('Added ' + name);
+        var errEl = document.getElementById('acctFormErr');
+        errEl.style.display = 'none';
+        if (!username || !name) { errEl.textContent = 'Username and full name are required.'; errEl.style.display = 'block'; return; }
+        if ((state.accounts || []).some(function (a) { return a.id !== editId && String(a.username || '').toLowerCase() === username; })) {
+          errEl.textContent = 'That username is already in use.'; errEl.style.display = 'block'; return;
         }
-        document.getElementById('acctEditId').value = '';
-        document.getElementById('acctFormHeading').textContent = '+ Add Staff Account';
-        document.getElementById('btnSaveAccount').textContent = 'Add Account';
-        document.getElementById('btnCancelAccountEdit').style.display = 'none';
-        this.reset(); document.getElementById('acctColorInput').value = '#10B981';
-        saveState(); applyRoleVisibility(); renderDispatch(); renderAdminAccounts();
+        var requirePw = !editId || Boolean(pw);
+        if (requirePw) {
+          var pol = validatePasswordPolicy(pw);
+          if (!pol.valid) { errEl.textContent = 'Password does not meet all 5 requirements.'; errEl.style.display = 'block'; return; }
+          if (pw !== cpw) { errEl.textContent = 'Passwords do not match.'; errEl.style.display = 'block'; return; }
+        }
+        var finalize = function (salt, hash) {
+          if (editId) {
+            var idx = state.accounts.findIndex(function (a) { return a.id === editId; });
+            if (idx !== -1) {
+              if (normalizeRole(state.accounts[idx].role) === 'owner' && !isOwner()) { toast('Only an Owner can edit Owner accounts'); return; }
+              if (normalizeRole(state.accounts[idx].role) === 'owner' && role !== 'owner' && countActiveOwners() <= 1) { toast('Cannot demote the last Owner'); return; }
+              state.accounts[idx].username = username;
+              state.accounts[idx].name = name;
+              state.accounts[idx].role = role;
+              state.accounts[idx].phone = phone;
+              state.accounts[idx].color = color;
+              state.accounts[idx].mustChangePassword = mustChange;
+              if (hash) { state.accounts[idx].passwordSalt = salt; state.accounts[idx].passwordHash = hash; }
+              delete state.accounts[idx].pin;
+            }
+          } else {
+            state.accounts.push({
+              id: 'acct-' + Date.now(),
+              username: username,
+              name: name,
+              role: role,
+              active: true,
+              color: color,
+              phone: phone,
+              passwordSalt: salt,
+              passwordHash: hash,
+              mustChangePassword: mustChange
+            });
+          }
+          document.getElementById('acctEditId').value = '';
+          document.getElementById('adminAccountForm').reset();
+          renderPwChecklist(document.getElementById('acctPwChecklist'), '');
+          document.getElementById('acctFormHeading').textContent = '+ Add Staff Account';
+          document.getElementById('btnSaveAccount').textContent = 'Add Account';
+          document.getElementById('btnCancelAccountEdit').style.display = 'none';
+          saveState(); renderAdminAccounts(); toast('Staff account saved (@' + username + ')');
+        };
+        if (requirePw) {
+          var s = generatePasswordSalt();
+          hashPasswordAsync(pw, s).then(function (h) { finalize(s, h); });
+        } else {
+          finalize('', '');
+        }
       });
       document.getElementById('btnCancelAccountEdit').addEventListener('click', function () {
         document.getElementById('adminAccountForm').reset(); document.getElementById('acctEditId').value = '';
@@ -7792,24 +8819,32 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         this.style.display = 'none';
       });
       document.getElementById('adminAccountsList').addEventListener('click', function (e) {
-        if (!isOwner()) return;
+        if (!isAdmin()) return;
         var btn = e.target.closest('button[data-acct-act]'); if (!btn) return;
         var act = btn.getAttribute('data-acct-act'), id = btn.getAttribute('data-id');
         var idx = state.accounts.findIndex(function (a) { return a.id === id; }); if (idx === -1) return;
         var target = state.accounts[idx];
+        if (normalizeRole(target.role) === 'owner' && !isOwner()) { toast('Only an Owner can manage Owner accounts'); return; }
         if (act === 'toggle') {
-          if (target.role === 'owner' && target.active !== false && countActiveOwners() <= 1) { toast('Cannot disable last Owner'); return; }
+          if (normalizeRole(target.role) === 'owner' && target.active !== false && countActiveOwners() <= 1) { toast('Cannot disable last Owner'); return; }
           target.active = (target.active === false); saveState(); renderAdminAccounts(); renderDispatch();
         } else if (act === 'delete') {
-          if (target.role === 'owner' && countActiveOwners() <= 1) { toast('Cannot delete last Owner'); return; }
+          if (normalizeRole(target.role) === 'owner' && countActiveOwners() <= 1) { toast('Cannot delete last Owner'); return; }
           state.accounts.splice(idx, 1); saveState(); renderAdminAccounts(); renderDispatch(); toast('Account removed');
         } else if (act === 'edit') {
-          document.getElementById('acctEditId').value = target.id; document.getElementById('acctNameInput').value = target.name;
-          document.getElementById('acctRoleInput').value = target.role; document.getElementById('acctPinInput').value = target.pin;
-          document.getElementById('acctPhoneInput').value = target.phone || ''; document.getElementById('acctColorInput').value = target.color || '#5698C2';
+          document.getElementById('acctEditId').value = target.id;
+          document.getElementById('acctUsernameInput').value = target.username || '';
+          document.getElementById('acctNameInput').value = target.name || '';
+          document.getElementById('acctRoleInput').value = normalizeRole(target.role);
+          document.getElementById('acctPasswordInput').value = '';
+          document.getElementById('acctPasswordConfirmInput').value = '';
+          document.getElementById('acctMustChangePw').checked = !!target.mustChangePassword;
+          document.getElementById('acctPhoneInput').value = target.phone || '';
+          document.getElementById('acctColorInput').value = target.color || '#5698C2';
           document.getElementById('acctFormHeading').textContent = 'Edit Account';
           document.getElementById('btnSaveAccount').textContent = 'Save Account';
           document.getElementById('btnCancelAccountEdit').style.display = 'inline-flex';
+          renderPwChecklist(document.getElementById('acctPwChecklist'), '');
         }
       });
 
@@ -7836,14 +8871,14 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var btn = e.target.closest('button[data-day]'); if (btn) btn.classList.toggle('active');
       });
       document.getElementById('adminHoursForm').addEventListener('submit', function (e) {
-        e.preventDefault(); if (!isOwner()) return;
+        e.preventDefault(); if (!isAdmin()) return;
         var days = [], pills = document.querySelectorAll('#adminDaysGrid .day-pill.active');
         for (var i = 0; i < pills.length; i++) days.push(Number(pills[i].getAttribute('data-day')));
         state.hours = { startHour: Number(document.getElementById('hoursStartInput').value) || 8, endHour: Number(document.getElementById('hoursEndInput').value) || 18, days: days };
         saveState(); renderBookConflictBanner(); toast('Business hours saved');
       });
       document.getElementById('adminBlockDateForm').addEventListener('submit', function (e) {
-        e.preventDefault(); if (!isOwner()) return;
+        e.preventDefault(); if (!isAdmin()) return;
         var dt = document.getElementById('blockDateInput').value.trim();
         var rsn = document.getElementById('blockReasonInput').value.trim() || 'Time Off';
         if (!dt) return;
@@ -7852,7 +8887,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         this.reset(); saveState(); renderAdminHours(); renderBookConflictBanner(); toast('Blocked ' + dt);
       });
       document.getElementById('adminBlockedDatesList').addEventListener('click', function (e) {
-        if (!isOwner()) return;
+        if (!isAdmin()) return;
         var btn = e.target.closest('button[data-unblock-idx]'); if (!btn) return;
         state.blockedDates.splice(Number(btn.getAttribute('data-unblock-idx')), 1);
         saveState(); renderAdminHours(); renderBookConflictBanner(); toast('Date unblocked');
@@ -7893,7 +8928,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         return JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), stops: state.stops, services: state.services, accounts: state.accounts, hours: state.hours, blockedDates: state.blockedDates, gbpReviewUrl: state.gbpReviewUrl }, null, 2);
       }
       document.getElementById('btnExportBackupJson').addEventListener('click', function () {
-        if (!isOwner()) return;
+        if (!isAdmin()) return;
         var blob = new Blob([buildBackupPayload()], { type: 'application/json' });
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a'); a.href = url; a.download = 'plainview-backup-' + todayISO() + '.json';
@@ -7902,7 +8937,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         toast('Backup JSON downloaded');
       });
       document.getElementById('btnCopyBackupJson').addEventListener('click', function () {
-        if (!isOwner()) return;
+        if (!isAdmin()) return;
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(buildBackupPayload()).then(function () { toast('Backup JSON copied'); });
       });
       document.getElementById('restoreBackupInput').addEventListener('change', function (e) {
@@ -7912,7 +8947,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         reader.readAsText(file);
       });
       document.getElementById('btnRestoreBackupJson').addEventListener('click', function () {
-        if (!isOwner()) return;
+        if (!isAdmin()) return;
         var raw = document.getElementById('restoreBackupTextarea').value.trim();
         if (!raw) { toast('Select a JSON file or paste backup JSON'); return; }
         try {
@@ -8684,11 +9719,11 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
     })();
   </script>
 <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
-    }
-  </script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
