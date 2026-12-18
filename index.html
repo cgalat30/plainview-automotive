@@ -1588,6 +1588,41 @@
       border: 1px solid rgba(86, 152, 194, 0.35);
     }
     body.dispatch-only-mode .wc-readonly-badge { display: inline-flex; align-items: center; }
+    .addr-ac-wrap { position: relative; }
+    .addr-ac-list {
+      position: absolute;
+      left: 0; right: 0; top: calc(100% + 2px);
+      z-index: 260;
+      background: #14191F;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      max-height: 210px;
+      overflow-y: auto;
+      display: none;
+    }
+    .addr-ac-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #E8EEF4;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .addr-ac-item:last-child { border-bottom: 0; }
+    .addr-ac-item:hover, .addr-ac-item:focus { background: rgba(86, 152, 194, 0.22); outline: none; }
+    .addr-unverified-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px;
+      font-size: 10px; font-weight: 800;
+      background: rgba(245, 158, 11, 0.16);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
     .day-pill-grid { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
     .day-pill { padding: 6px 10px; min-height: 34px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-alt); color: var(--muted); cursor: pointer; }
     .day-pill.active { border-color: var(--emerald); background: var(--emerald-dim); color: var(--emerald); }
@@ -2080,8 +2115,16 @@
           <div style="margin-top:16px; background:rgba(86,152,194,0.08); border:1px solid rgba(86,152,194,0.28); border-radius:4px; padding:10px 12px;">
             <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:12.5px; color:var(--text); line-height:1.4;">
               <input type="checkbox" id="bookNeedsWillCall" style="margin-top:2px; width:16px; height:16px; accent-color:#5698C2;">
-              <span><strong>Need parts staged on will-call?</strong><br><span style="color:var(--muted); font-size:11.5px;">We pick the closest store along the route and text you the order under your name &mdash; $0 markup.</span></span>
+              <span><strong>Yes, help me order parts for pickup (no markup)</strong><br><span style="color:var(--muted); font-size:11.5px;">Don't know which part you need? No problem &mdash; we pick the closest store along our route and send you a simple checkout/pickup link.</span></span>
             </label>
+            <details style="margin-top:10px; background:rgba(86,152,194,0.08); border:1px solid rgba(86,152,194,0.28); border-radius:6px; padding:8px 11px;">
+              <summary style="cursor:pointer; font-size:12px; font-weight:700; color:#9CC4E0; list-style:none;">How Parts Work (No Markup) &#9662;</summary>
+              <ol style="margin:8px 0 2px 18px; padding:0; font-size:11.5px; color:var(--text); line-height:1.5;">
+                <li><strong>We match the right parts:</strong> We call the closest auto parts store along your tech's route so you don't have to guess part numbers.</li>
+                <li><strong>You pay the store directly:</strong> The order goes under your name with <strong>$0 markup</strong> &mdash; you get the real store receipt and warranty.</li>
+                <li><strong>We pick up &amp; install:</strong> Once confirmed, your tech grabs the parts on the way and brings them straight to your car. <em style="color:var(--muted);">Already have your own parts? Just leave the box unchecked.</em></li>
+              </ol>
+            </details>
           </div>
 
           <div style="margin-top:12px;" class="form-grid cols-2">
@@ -2120,7 +2163,7 @@
             </div>
             <div>
               <label class="field-label" for="bookCrossStreet">Full Service Street Address</label>
-              <input type="text" id="bookCrossStreet" placeholder="e.g. 1234 Wadsworth Blvd, Wheat Ridge, CO 80033" required>
+              <div class="addr-ac-wrap"><input type="text" id="bookCrossStreet" autocomplete="off" placeholder="e.g. 1420 Wadsworth Blvd, Lakewood" required><div class="addr-ac-list" id="bookAddrAcList" role="listbox"></div></div>
               <div style="font-size:11px; color:var(--muted); margin-top:4px;">Private — never displayed publicly, only used so your tech can navigate to you.</div>
               <div id="bookServiceAreaStatus"></div>
               <div class="sa-out-card" id="bookOutOfAreaCard">
@@ -2593,7 +2636,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           <div><label class="field-label" for="qsPhone">Phone</label><input type="tel" id="qsPhone" placeholder="(303) 555-0188" required></div>
         </div>
         <div class="form-grid cols-2" style="margin-top:10px;">
-          <div><label class="field-label" for="qsCity">City</label><input type="text" id="qsCity" value="Wheat Ridge" required></div>
+          <div><label class="field-label" for="qsCity">City (auto-fills from address)</label><input type="text" id="qsCity" placeholder="Auto-detected (e.g. Lakewood)"></div>
           <div>
             <label class="field-label" for="qsZone">Zone</label>
             <select id="qsZone">
@@ -2603,7 +2646,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             </select>
           </div>
         </div>
-        <div style="margin-top:10px;"><label class="field-label" for="qsArea">Full Service Street Address</label><input type="text" id="qsArea" placeholder="e.g. 1234 Wadsworth Blvd, Wheat Ridge, CO 80033" required></div>
+        <div style="margin-top:10px;" class="addr-ac-wrap"><label class="field-label" for="qsArea">Service Street Address (start typing for suggestions)</label><input type="text" id="qsArea" autocomplete="off" placeholder="e.g. 1420 Wadsworth Blvd, Lakewood" required><div class="addr-ac-list" id="qsAreaAcList" role="listbox"></div></div>
 
         <div class="vin-box">
           <label class="field-label" for="qsVinInput">Scan / Decode VIN (NHTSA vPIC API)</label>
@@ -4552,6 +4595,18 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         };
       }
 
+      var KNOWN_METRO_CITIES = ['wheat ridge', 'arvada', 'lakewood', 'golden', 'denver', 'westminster', 'thornton', 'evergreen', 'littleton', 'aurora', 'boulder', 'broomfield', 'englewood', 'edgewater', 'mountain view', 'conifer', 'morrison', 'idaho springs', 'sheridan', 'northglenn', 'commerce city'];
+
+      function extractCityFromText(text) {
+        var low = String(text || '').toLowerCase();
+        for (var i = 0; i < KNOWN_METRO_CITIES.length; i++) {
+          if (low.indexOf(KNOWN_METRO_CITIES[i]) !== -1) {
+            return KNOWN_METRO_CITIES[i].replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+          }
+        }
+        return '';
+      }
+
       function buildFullAddress(stop) {
         if (!stop) return '';
         var area = String(stop.area || stop.address || stop.street || stop.location || '').trim();
@@ -4559,31 +4614,52 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (!area) return city ? (city + ', CO') : '';
         var low = area.toLowerCase();
         var parts = [area];
-        if (city && low.indexOf(city.toLowerCase()) === -1) parts.push(city);
-        if (!/\bco\b|colorado/i.test(area)) parts.push('CO');
+        var areaHasKnownCity = Boolean(extractCityFromText(area));
+        var areaLooksComplete = area.indexOf(',') !== -1 || /\b80\d{3}\b/.test(area) || areaHasKnownCity;
+        if (city && !areaLooksComplete && low.indexOf(city.toLowerCase()) === -1) {
+          parts.push(city);
+        }
+        if (!/\bco\b|colorado/i.test(parts.join(', '))) parts.push('CO');
         return parts.join(', ');
       }
 
-      function geocodeAddress(addressStr) {
-        var query = String(addressStr || '').trim();
-        if (!query) return Promise.resolve(null);
-        var arcgisUrl = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&maxLocations=1&singleLine=' + encodeURIComponent(query);
+      function normalizeGeocodeQuery(addressStr) {
+        var q = String(addressStr || '').trim();
+        if (!q) return '';
+        if (!/\bco\b|colorado/i.test(q) && !/\b[a-z]{2}\s+\d{5}\b/i.test(q)) {
+          q += ', CO, USA';
+        }
+        return q;
+      }
+
+      function geocodeAddress(addressStr, magicKey) {
+        var raw = String(addressStr || '').trim();
+        if (!raw) return Promise.resolve(null);
+        var query = normalizeGeocodeQuery(raw);
+        var arcgisUrl = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json' +
+          '&maxLocations=3&countryCode=USA&location=-105.1135,39.7795' +
+          '&outFields=City,Postal,RegionAbbr,StAddr' +
+          '&singleLine=' + encodeURIComponent(query) +
+          (magicKey ? ('&magicKey=' + encodeURIComponent(magicKey)) : '');
         return fetch(arcgisUrl).then(function (r) {
           if (!r || !r.ok) throw new Error('arcgis-http');
           return r.json();
         }).then(function (data) {
           var cand = data && Array.isArray(data.candidates) && data.candidates[0];
           if (cand && cand.location && typeof cand.location.y === 'number' && typeof cand.location.x === 'number') {
+            var attrs = cand.attributes || {};
             return {
               lat: cand.location.y,
               lng: cand.location.x,
-              normalizedAddress: String(cand.address || query),
+              city: String(attrs.City || extractCityFromText(cand.address || raw) || ''),
+              zip: String(attrs.Postal || ''),
+              normalizedAddress: String(cand.address || raw),
               source: 'arcgis'
             };
           }
           throw new Error('arcgis-empty');
         }).catch(function () {
-          var nomUrl = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(query);
+          var nomUrl = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&viewbox=-105.6,40.2,-104.5,39.3&bounded=0&q=' + encodeURIComponent(query);
           return fetch(nomUrl).then(function (r) {
             if (!r || !r.ok) return null;
             return r.json();
@@ -4596,17 +4672,35 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             return {
               lat: lat,
               lng: lng,
-              normalizedAddress: String(hit.display_name || query),
+              city: extractCityFromText(hit.display_name || raw),
+              zip: '',
+              normalizedAddress: String(hit.display_name || raw),
               source: 'nominatim'
             };
           }).catch(function () { return null; });
         });
       }
 
+      function suggestAddress(text) {
+        var q = String(text || '').trim();
+        if (q.length < 3) return Promise.resolve([]);
+        var url = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/suggest?f=json' +
+          '&location=-105.1135,39.7795&countryCode=USA&maxSuggestions=5' +
+          '&searchExtent=-105.6,39.3,-104.5,40.2&text=' + encodeURIComponent(q);
+        return fetch(url).then(function (r) {
+          if (!r || !r.ok) return [];
+          return r.json();
+        }).then(function (data) {
+          return (data && Array.isArray(data.suggestions)) ? data.suggestions : [];
+        }).catch(function () { return []; });
+      }
+
       function ensureStopGeocoded(stop) {
         if (!stop) return Promise.resolve(false);
         var addr = buildFullAddress(stop);
         if (!addr) {
+          stop.lat = null;
+          stop.lng = null;
           stop.coordsVerified = false;
           stop.geocodeFailed = true;
           return Promise.resolve(false);
@@ -4615,16 +4709,59 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           if (res && typeof res.lat === 'number' && typeof res.lng === 'number' && !isNaN(res.lat) && !isNaN(res.lng)) {
             stop.lat = res.lat;
             stop.lng = res.lng;
+            if (res.city) stop.city = res.city;
             stop.coordsVerified = true;
             stop.geocodeFailed = false;
             stop.normalizedAddress = res.normalizedAddress || addr;
             saveState();
             return true;
           }
+          stop.lat = null;
+          stop.lng = null;
           stop.coordsVerified = false;
           stop.geocodeFailed = true;
           saveState();
           return false;
+        });
+      }
+
+      function attachAddressAutocomplete(inputEl, listEl, onPick, onClear) {
+        if (!inputEl || !listEl) return;
+        var timer = null;
+        var seq = 0;
+        inputEl.addEventListener('input', function () {
+          if (typeof onClear === 'function') onClear();
+          clearTimeout(timer);
+          var val = inputEl.value.trim();
+          if (val.length < 3) { listEl.style.display = 'none'; listEl.innerHTML = ''; return; }
+          var mySeq = ++seq;
+          timer = setTimeout(function () {
+            suggestAddress(val).then(function (items) {
+              if (mySeq !== seq) return;
+              if (!items.length) { listEl.style.display = 'none'; listEl.innerHTML = ''; return; }
+              listEl.innerHTML = items.map(function (it, idx) {
+                return '<button type="button" class="addr-ac-item" data-ac-idx="' + idx + '">' + esc(it.text || '') + '</button>';
+              }).join('');
+              listEl.style.display = 'block';
+              listEl._acItems = items;
+            });
+          }, 250);
+        });
+        listEl.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-ac-idx]');
+          if (!btn || !listEl._acItems) return;
+          var item = listEl._acItems[parseInt(btn.getAttribute('data-ac-idx'), 10)];
+          if (!item) return;
+          inputEl.value = item.text || '';
+          listEl.style.display = 'none';
+          geocodeAddress(item.text || '', item.magicKey || '').then(function (geo) {
+            if (geo && typeof onPick === 'function') onPick(geo, item.text || '');
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (e.target !== inputEl && !listEl.contains(e.target)) {
+            listEl.style.display = 'none';
+          }
         });
       }
 
@@ -4974,7 +5111,9 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         });
         state.stops.forEach(function (s, idx) {
           if (state.dispatchOnly && state.dispatchDriverFilter && state.dispatchDriverFilter !== 'all' && s.assignedTechId !== state.dispatchDriverFilter) return;
-          var cKey = (s.city || 'Wheat Ridge').toLowerCase();
+          var hasVerifiedCoords = (s.coordsVerified === true && typeof s.lat === 'number' && typeof s.lng === 'number' && isFinite(s.lat) && isFinite(s.lng));
+          if (!hasVerifiedCoords) return;
+          var cKey = (s.city || 'metro').toLowerCase();
           var occ = cityCounts[cKey] || 0;
           cityCounts[cKey] = occ + 1;
           var ll = getCoordsForStop(s, occ);
@@ -6124,7 +6263,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           html += '  <div class="stop-top">';
           html += '    <div class="stop-meta-row">' + assignChipHtml;
           html += '      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">';
-          html += '        <span class="stop-num">Stop ' + (idx + 1) + ' · ' + esc(stop.city) + ' (' + esc(stop.zone) + ')</span>';
+          var unvBadge = (stop.coordsVerified === false || stop.lat == null || stop.lng == null) ? ' <span class="addr-unverified-badge">Address Unverified</span>' : '';
+          html += '        <span class="stop-num">Stop ' + (idx + 1) + ' · ' + esc(stop.city || 'Metro') + ' (' + esc(stop.zone) + ')</span>' + unvBadge;
           html += '        <span class="reorder-btns">';
           html += '          <button type="button" class="reorder-btn" data-action="move-up" data-id="' + esc(stop.id) + '"' + (idx === 0 ? ' disabled' : '') + ' title="Move Up">↑</button>';
           html += '          <button type="button" class="reorder-btn" data-action="move-down" data-id="' + esc(stop.id) + '"' + (idx === state.stops.length - 1 ? ' disabled' : '') + ' title="Move Down">↓</button>';
@@ -9879,6 +10019,33 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         openModal('newStopModal');
       });
 
+      var selectedQsGeo = null;
+      attachAddressAutocomplete(
+        document.getElementById('qsArea'),
+        document.getElementById('qsAreaAcList'),
+        function (geo) {
+          selectedQsGeo = geo;
+          if (geo.city && document.getElementById('qsCity')) {
+            document.getElementById('qsCity').value = geo.city;
+          }
+        },
+        function () { selectedQsGeo = null; }
+      );
+      attachAddressAutocomplete(
+        document.getElementById('bookCrossStreet'),
+        document.getElementById('bookAddrAcList'),
+        function (geo, text) {
+          lastBookGeoCoords = { lat: geo.lat, lng: geo.lng };
+          if (geo.city && document.getElementById('bookCity')) {
+            document.getElementById('bookCity').value = geo.city;
+          }
+          if (typeof applyServiceAreaUiToBook === 'function' && typeof checkServiceArea === 'function') {
+            applyServiceAreaUiToBook(checkServiceArea(text, geo.lat, geo.lng));
+          }
+        },
+        function () { lastBookGeoCoords = null; }
+      );
+
       document.getElementById('quickStopForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var zoneParts = document.getElementById('qsZone').value.split('|');
@@ -9887,15 +10054,22 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var wcStore = document.getElementById('qsWillCallStore').value || NO_STORE_LABEL;
         var wcConf = document.getElementById('qsWillCallConf').value.trim();
         var date = todayISO();
+        var qsAreaVal = document.getElementById('qsArea').value.trim();
+        var qsCityVal = document.getElementById('qsCity').value.trim() || (selectedQsGeo && selectedQsGeo.city) || extractCityFromText(qsAreaVal) || '';
+        var qsGeo = selectedQsGeo;
+        selectedQsGeo = null;
 
         state.stops.push({
           id: 'stop-' + Date.now(),
           invoiceNum: 'PV-' + date.replace(/-/g, '').slice(0, 4) + '-' + String(101 + state.stops.length),
           customerName: document.getElementById('qsName').value.trim(),
           phone: document.getElementById('qsPhone').value.trim(),
-          city: document.getElementById('qsCity').value.trim(),
+          city: qsCityVal,
           zone: zoneParts[0],
-          area: document.getElementById('qsArea').value.trim(),
+          area: qsAreaVal,
+          lat: qsGeo ? qsGeo.lat : null,
+          lng: qsGeo ? qsGeo.lng : null,
+          coordsVerified: Boolean(qsGeo && typeof qsGeo.lat === 'number' && typeof qsGeo.lng === 'number'),
           vehicle: document.getElementById('qsVehicle').value.trim(),
           vin: document.getElementById('qsVinInput').value.trim().toUpperCase(),
           serviceLabel: svc.name.split(' (')[0],
@@ -9921,7 +10095,16 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (state.autoRoute) autoSequencePendingStops();
         saveState();
         var addedStop = state.stops[state.stops.length - 1];
-        if (addedStop) { ensureStopGeocoded(addedStop).then(function () { if (state.activeTab === 'map') renderTechMap(); }); } this.reset(); closeModal('newStopModal'); renderAll();
+        if (addedStop && !addedStop.coordsVerified) {
+          ensureStopGeocoded(addedStop).then(function () {
+            renderDispatch();
+            renderTechMap();
+          });
+        }
+        selectedQsGeo = null;
+        this.reset();
+        closeModal('newStopModal');
+        renderAll();
         toast('Walk-in stop added to route');
       });
 
