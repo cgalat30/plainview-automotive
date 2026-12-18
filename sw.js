@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plainview-auto-v9';
+const CACHE_NAME = 'plainview-auto-v11';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon.svg'];
 const API_HOSTS = ['router.project-osrm.org', 'api.open-meteo.com', 'vpic.nhtsa.dot.gov', 'supabase.co', 'geocode.arcgis.com', 'nominatim.openstreetmap.org'];
 
