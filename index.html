@@ -1140,7 +1140,27 @@
     .tech-drawer-title { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; }
     .tech-drawer-sub { font-size: 11px; color: var(--accent); font-weight: 700; }
     .tech-drawer-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .tech-drawer-item {
+        /* Service Area Zones & Out-of-Area Notice */
+    .sa-badge { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:999px; margin-top:7px; }
+    .sa-badge.ok { background:rgba(16,185,129,0.14); color:#6EE7B7; border:1px solid rgba(16,185,129,0.45); }
+    .sa-badge.blocked { background:rgba(245,158,11,0.14); color:#FDE68A; border:1px solid rgba(245,158,11,0.45); }
+    .sa-out-card { display:none; margin-top:10px; padding:13px 14px; border-radius:10px; background:rgba(245,158,11,0.10); border:1px solid rgba(245,158,11,0.45); color:#FEF3C7; font-size:12.5px; line-height:1.5; }
+    .sa-out-card strong { color:#FFFFFF; display:block; margin-bottom:4px; }
+    .sa-admin-zone { background:rgba(15,23,42,0.62); border:1px solid var(--border); border-radius:10px; padding:11px 12px; margin-bottom:10px; }
+    .sa-admin-zone-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .sa-admin-zone textarea { width:100%; min-height:46px; font-size:11.5px; margin-top:3px; resize:vertical; }
+    /* DVIR & Route Overview Modal */
+    .dvir-kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+    .dvir-kpi { background:rgba(15,23,42,0.72); border:1px solid var(--border); border-radius:8px; padding:9px 10px; }
+    .dvir-kpi-lbl { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); }
+    .dvir-kpi-val { font-size:15px; font-weight:800; color:#F8FAFC; margin-top:2px; }
+    .dvir-check-row { display:flex; align-items:flex-start; gap:10px; padding:9px 10px; background:rgba(15,23,42,0.55); border:1px solid var(--border); border-radius:8px; font-size:12.5px; color:#E2E8F0; cursor:pointer; }
+    .dvir-check-row input[type="checkbox"] { width:17px; height:17px; margin-top:1px; accent-color:#10B981; flex-shrink:0; }
+    .dvir-skip-warn { background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.55); color:#FDE68A; border-radius:10px; padding:11px 12px; font-size:12.5px; margin-top:10px; display:none; }
+    .ro-tech-banner { background:rgba(46,111,153,0.12); border:1px solid rgba(86,152,194,0.38); border-radius:8px; padding:8px 10px; font-size:12px; color:#E2E8F0; margin-bottom:10px; line-height:1.45; }
+    .ro-tech-banner strong { color:#FFFFFF; }
+    #btnHudWcPickedUp { font-size:10.5px; padding:4px 8px; white-space:nowrap; }
+.tech-drawer-item {
       width: 100%; text-align: left; display: flex; align-items: center; gap: 10px;
       padding: 11px 12px; min-height: 44px; border-radius: var(--radius-sm);
       background: var(--surface); border: 1px solid var(--border);
@@ -1418,6 +1438,22 @@
     .day-pill-grid { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
     .day-pill { padding: 6px 10px; min-height: 34px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-alt); color: var(--muted); cursor: pointer; }
     .day-pill.active { border-color: var(--emerald); background: var(--emerald-dim); color: var(--emerald); }
+
+    .wc-pickup-card {
+      background: linear-gradient(135deg, rgba(217,142,35,0.12), rgba(20,25,31,0.96));
+      border: 1px solid rgba(217,142,35,0.45);
+      border-left: 4px solid #D98E23;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wc-pickup-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .wc-pickup-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #F5C26B; }
+    .wc-pickup-p { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #D98E23; color: #14191F; font-weight: 900; font-size: 11px; }
+    .gc-pin.parts { background: #D98E23; color: #14191F; border: 2px solid #5698C2; font-weight: 900; }
   </style>
 </head>
 <body>
@@ -1797,6 +1833,7 @@
           <span>Request return of replaced parts (where applicable / safe to transport).</span>
         </label>
 
+        <div class="ro-tech-banner" id="roTechLine"><strong>Technician:</strong> Plainview Automotive LLC · (512) 981-7147 · cstraley.pvautomotive@gmail.com</div>
         <div id="sigPadSection">
           <label class="field-label">Customer Signature (Touch or Mouse)</label>
           <div class="sig-wrap">
@@ -1856,15 +1893,11 @@
             </div>
           </div>
 
-          <div style="margin-top:16px;" class="form-grid cols-2">
-            <div>
-              <label class="field-label" for="bookWillCallStore">Optional: Parts Will-Call Store</label>
-              <select id="bookWillCallStore"></select>
-            </div>
-            <div>
-              <label class="field-label" for="bookWillCallConf">Will-Call Conf # (Optional)</label>
-              <input type="text" id="bookWillCallConf" placeholder="e.g. WC-4819">
-            </div>
+          <div style="margin-top:16px; background:rgba(86,152,194,0.08); border:1px solid rgba(86,152,194,0.28); border-radius:4px; padding:10px 12px;">
+            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:12.5px; color:var(--text); line-height:1.4;">
+              <input type="checkbox" id="bookNeedsWillCall" style="margin-top:2px; width:16px; height:16px; accent-color:#5698C2;">
+              <span><strong>Need parts staged on will-call?</strong><br><span style="color:var(--muted); font-size:11.5px;">We pick the closest store along the route and text you the order under your name &mdash; $0 markup.</span></span>
+            </label>
           </div>
 
           <div style="margin-top:12px;" class="form-grid cols-2">
@@ -1905,6 +1938,15 @@
               <label class="field-label" for="bookCrossStreet">Full Service Street Address</label>
               <input type="text" id="bookCrossStreet" placeholder="e.g. 1234 Wadsworth Blvd, Wheat Ridge, CO 80033" required>
               <div style="font-size:11px; color:var(--muted); margin-top:4px;">Private — never displayed publicly, only used so your tech can navigate to you.</div>
+              <div id="bookServiceAreaStatus"></div>
+              <div class="sa-out-card" id="bookOutOfAreaCard">
+                <strong>Outside Current Mobile Service Area</strong>
+                <div id="bookOutOfAreaMsg">Thanks for reaching out to Plainview Automotive! That address is currently outside our mobile service area. Call or text (512) 981-7147 if you'd like to check custom availability.</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                  <a class="btn btn-secondary btn-sm" href="tel:5129817147">Call (512) 981-7147</a>
+                  <a class="btn btn-primary btn-sm" href="sms:5129817147">Text Tech</a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1953,7 +1995,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px; padding:13px;">Request Stop &amp; Open Live Tracker</button>
+          <button type="submit" id="btnBookSubmit" class="btn btn-primary btn-block" style="margin-top:14px; padding:13px;">Request Stop &amp; Open Live Tracker</button>
         </form>
       </div>
     </section>
@@ -2015,6 +2057,7 @@
         <button type="button" class="admin-tab-btn owner-only-el" data-admin-tab="services">Services &amp; Pricing</button>
         <button type="button" class="admin-tab-btn owner-only-el" data-admin-tab="team">Team &amp; Accounts</button>
         <button type="button" class="admin-tab-btn owner-only-el" data-admin-tab="hours">Hours &amp; Time Off</button>
+        <button type="button" class="admin-tab-btn owner-only-el" data-admin-tab="servicearea">Service Area</button>
         <button type="button" class="admin-tab-btn" data-admin-tab="customers">Customers</button>
         <button type="button" class="admin-tab-btn owner-only-el" data-admin-tab="backup">Backup &amp; Restore</button>
       </div>
@@ -2160,6 +2203,27 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         <input type="search" id="customerSearchInput" placeholder="Search name, phone, or vehicle…" style="margin-bottom:10px;">
         <div id="adminCustomersList"></div>
       </div>
+      <div class="admin-pane owner-only-el" id="adminPane-servicearea">
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.45;">
+          Configure your active mobile service zones, dispatch fees, max radius from <strong>W 44th Ave Hub</strong>, and the polite out-of-area message shown on the public Book form.
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 2fr; gap:8px; margin-bottom:10px;">
+          <div>
+            <label class="field-label" for="saMaxRadiusInput">Max Radius (mi)</label>
+            <input type="number" id="saMaxRadiusInput" min="1" max="150" step="1" value="30">
+          </div>
+          <div>
+            <label class="field-label" for="saOutMsgInput">Polite Out-of-Area Message</label>
+            <input type="text" id="saOutMsgInput" placeholder="Outside current service area message...">
+          </div>
+        </div>
+        <div id="saZonesList"></div>
+        <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; margin-top:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnResetServiceArea">Reset Defaults</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveServiceArea">Save Service Area &amp; Sync</button>
+        </div>
+      </div>
+
       <div class="admin-pane owner-only-el" id="adminPane-backup">
         <div style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.45;">Export a complete JSON backup containing all <strong>jobs</strong>, <strong>services &amp; pricing</strong>, <strong>team accounts</strong>, <strong>business hours</strong>, and <strong>blocked dates</strong>.</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
@@ -2336,6 +2400,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       </div>
       <div class="hud-turn-headline" id="hudHeadline" style="font-size:15px;">Head toward Stop 1 — Wheat Ridge</div>
       <div id="hudGeocodeWarn" style="display:none; font-size:11.5px; color:#F5C26B; background:rgba(217,142,35,0.12); border:1px solid rgba(217,142,35,0.35); border-radius:4px; padding:6px 9px; margin:6px 0;"></div>
+      <div id="hudNavDiag" style="font-size:11px; color:var(--muted); margin:4px 0 6px; padding:4px 8px; background:rgba(20,25,31,0.7); border:1px solid var(--border); border-radius:4px;"></div>
       <div class="hud-turn-banner" id="hudTurnBanner">
         <div class="hud-turn-arrow" id="hudTurnArrow">↑</div>
         <div class="hud-turn-body">
@@ -2369,7 +2434,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           <div class="hud-sheet-title" id="hudStopTitle">Stop 1 · 2014 Honda Accord EX</div>
           <div class="hud-sheet-sub" id="hudStopSub">Alex Rivera · W 38th Ave &amp; Kipling St area</div>
         </div>
-        <span class="badge badge-amber" id="hudWillCallPill" style="display:none;">Will-Call</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;"><span class="badge badge-amber" id="hudWillCallPill" style="display:none;">Will-Call</span><button type="button" class="btn btn-emerald btn-xs" id="btnHudWcPickedUp" style="display:none;">Picked Up &checkmark;</button></div>
       </div>
       <div class="hud-notes-preview" id="hudNotesPreview"></div>
       <div class="hud-btn-grid">
@@ -2465,6 +2530,62 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
     </div>
   </div>
 
+    <!-- Start-of-Day Route Overview & Pre-Trip DVIR Modal -->
+  <div class="modal-backdrop" id="dvirModal" role="dialog" aria-modal="true" aria-labelledby="dvirModalTitle" style="z-index:220;">
+    <div class="modal-panel" style="max-width:520px; max-height:92vh; overflow-y:auto;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="dvirModalTitle">Start-of-Day Route Overview &amp; Pre-Trip DVIR</div>
+          <div class="modal-sub" id="dvirModalSub">W 44th Ave Hub · Today's shift readiness check</div>
+        </div>
+        <button type="button" class="modal-close" data-close="dvirModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+        <div id="dvirTodayStatus" style="font-size:12px; color:var(--text-muted);"></div>
+        <div>
+          <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#7DD3FC; margin-bottom:6px;">Route Overview</div>
+          <div class="dvir-kpi-grid">
+            <div class="dvir-kpi"><div class="dvir-kpi-lbl">Active Jobs</div><div class="dvir-kpi-val" id="dvirKpiJobs">0</div></div>
+            <div class="dvir-kpi"><div class="dvir-kpi-lbl">Pending Approvals</div><div class="dvir-kpi-val" id="dvirKpiPending">0</div></div>
+            <div class="dvir-kpi"><div class="dvir-kpi-lbl">Est. Total Route</div><div class="dvir-kpi-val" id="dvirKpiMiles">0.0 mi</div></div>
+            <div class="dvir-kpi"><div class="dvir-kpi-lbl">Earliest Window</div><div class="dvir-kpi-val" id="dvirKpiEarliest">--</div></div>
+          </div>
+          <div id="dvirWillCallSummary" style="font-size:12px; color:#FDE68A; background:rgba(245,158,11,0.10); border:1px solid rgba(245,158,11,0.32); border-radius:8px; padding:8px 10px; margin-bottom:8px;"></div>
+          <div id="dvirStopPreview" style="display:flex; flex-direction:column; gap:5px; max-height:140px; overflow-y:auto;"></div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#6EE7B7;">6-Point Pre-Trip DVIR</span>
+            <span class="badge badge-slate" id="dvirCheckCount">0 / 6 checked</span>
+          </div>
+          <div id="dvirChecklist" style="display:flex; flex-direction:column; gap:6px;">
+            <label class="dvir-check-row"><input type="checkbox" class="dvir-chk" data-dvir-key="tires"><span><strong>Tires &amp; Leaks:</strong> Tire pressure/tread, lug nuts, and no fluid leaks underneath.</span></label>
+            <label class="dvir-check-row"><input type="checkbox" class="dvir-chk" data-dvir-key="lights"><span><strong>Lights &amp; Wipers:</strong> Headlights, turn signals, brake lights, and wipers working.</span></label>
+            <label class="dvir-check-row"><input type="checkbox" class="dvir-chk" data-dvir-key="fluids"><span><strong>Fluids:</strong> Engine oil, coolant, brake fluid, and washer fluid topped off.</span></label>
+            <label class="dvir-check-row"><input type="checkbox" class="dvir-chk" data-dvir-key="lifting"><span><strong>Lifting Gear:</strong> Floor jack, jack stands, wheel chocks, and torque wrench secured.</span></label>
+            <label class="dvir-check-row"><input type="checkbox" class="dvir-chk" data-dvir-key="tools"><span><strong>Diag &amp; Tools:</strong> Diagnostic scanner, jump pack, and hand tools loaded.</span></label>
+            <label class="dvir-check-row"><input type="checkbox" class="dvir-chk" data-dvir-key="safety"><span><strong>Safety Kit:</strong> Fire extinguisher, safety vest/triangles, and first-aid kit ready.</span></label>
+          </div>
+        </div>
+
+        <div class="dvir-skip-warn" id="dvirSkipWarn">
+          <div style="font-weight:800; margin-bottom:4px;">&#9888; Skip Pre-Trip DVIR?</div>
+          <div style="margin-bottom:8px;">Skipping today's pre-trip inspection will be logged under your account and displayed on shift records. Are you sure?</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnDvirGoBack">Go Back to DVIR</button>
+            <button type="button" class="btn btn-amber btn-sm" id="btnDvirSkipAnyway">Skip Anyway</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; padding-top:4px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnDvirSkip">Skip DVIR</button>
+          <button type="button" class="btn btn-emerald" id="btnDvirComplete" disabled>Complete DVIR &amp; Start Route</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- First-Login Tech Setup Walkthrough Modal -->
   <div class="modal-backdrop" id="techOnboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
     <div class="modal-panel" style="max-width:480px;">
@@ -2533,6 +2654,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         <button type="button" class="tech-drawer-item owner-only-el" data-drawer-act="admin-services">Services &amp; Pricing</button>
         <button type="button" class="tech-drawer-item owner-only-el" data-drawer-act="admin-team">Team &amp; Accounts</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="admin-customers">Customers Directory</button>
+        <button type="button" class="tech-drawer-item" data-drawer-act="dvir">Route Overview / DVIR</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="settings">Settings</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="onboarding">Setup Walkthrough</button>
         <button type="button" class="tech-drawer-item danger owner-only-el" data-drawer-act="clear-data">Clear Local Data</button>
@@ -2729,7 +2851,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       // Real West Metro geographic coordinates (verified from topographic/Wikipedia sources)
       var HUB_COORDS = {
         'Arvada': { lat: 39.8028, lng: -105.0875, zone: 'Zone A' },
-        'Wheat Ridge': { lat: 39.7661, lng: -105.0772, zone: 'Zone A' },
+        'Wheat Ridge': { lat: 39.7795, lng: -105.1135, zone: 'Zone A' },
         'Lakewood': { lat: 39.7047, lng: -105.0814, zone: 'Zone B' },
         'Golden': { lat: 39.7555, lng: -105.2211, zone: 'Zone B' },
         'Evergreen': { lat: 39.6381, lng: -105.3150, zone: 'Zone C' }
@@ -2744,6 +2866,101 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         'Schomp MINI Parts (303-872-5752)',
         NO_STORE_LABEL
       ];
+
+      var WILL_CALL_STORE_META = {
+        napa: { storeKey: 'napa', name: 'NAPA DEN010', address: '10100 W 49th Ave, Wheat Ridge, CO', phone: '(303) 420-5003', lat: 39.7859, lng: -105.1101 },
+        oreilly: { storeKey: 'oreilly', name: "O'Reilly #6940", address: '4990 Kipling St Ste B-7, Wheat Ridge, CO', phone: '(720) 709-5983', lat: 39.7876, lng: -105.1104 },
+        autozone: { storeKey: 'autozone', name: 'AutoZone #826', address: '3701 N Kipling St, Wheat Ridge, CO', phone: '(303) 456-0811', lat: 39.7681, lng: -105.1095 },
+        advance: { storeKey: 'advance', name: 'Advance Auto Parts #6947', address: '5400 W 38th Ave, Wheat Ridge, CO', phone: '(303) 403-0934', lat: 39.7692, lng: -105.0561 },
+        bmw: { storeKey: 'bmw', name: 'BMW of Denver Downtown', address: '1040 S Colorado Blvd, Denver, CO', phone: '(303) 759-2060', lat: 39.6976, lng: -104.9410 },
+        schomp: { storeKey: 'schomp', name: 'Schomp MINI', address: '1001 Plum Valley Ln, Highlands Ranch, CO', phone: '(303) 872-5752', lat: 39.5553, lng: -104.9949 }
+      };
+
+      function getWillCallStoreMeta(storeStr) {
+        var s = String(storeStr || '').toLowerCase();
+        if (!s || s === String(NO_STORE_LABEL).toLowerCase()) return null;
+        if (s.indexOf('napa') !== -1) return WILL_CALL_STORE_META.napa;
+        if (s.indexOf('reilly') !== -1) return WILL_CALL_STORE_META.oreilly;
+        if (s.indexOf('autozone') !== -1) return WILL_CALL_STORE_META.autozone;
+        if (s.indexOf('advance') !== -1) return WILL_CALL_STORE_META.advance;
+        if (s.indexOf('bmw') !== -1) return WILL_CALL_STORE_META.bmw;
+        if (s.indexOf('schomp') !== -1) return WILL_CALL_STORE_META.schomp;
+        return { storeKey: s.replace(/[^a-z0-9]+/g, '-').slice(0, 24), name: String(storeStr), address: String(storeStr), phone: '', lat: null, lng: null };
+      }
+
+      function getCanonicalStoreLabel(storeKey) {
+        if (storeKey === 'napa') return WILL_CALL_STORES[0];
+        if (storeKey === 'oreilly') return WILL_CALL_STORES[1];
+        if (storeKey === 'autozone') return WILL_CALL_STORES[2];
+        if (storeKey === 'advance') return WILL_CALL_STORES[3];
+        if (storeKey === 'bmw') return WILL_CALL_STORES[4];
+        if (storeKey === 'schomp') return WILL_CALL_STORES[5];
+        return NO_STORE_LABEL;
+      }
+
+      function autoSelectBestWillCallStore(stop, existingKeys) {
+        var origin = getOriginLatLng();
+        var dest = getCoordsForStop(stop, 0);
+        var direct = haversineMiles(origin.lat, origin.lng, dest.lat, dest.lng);
+        var existingSet = {};
+        if (Array.isArray(existingKeys)) {
+          existingKeys.forEach(function (k) { existingSet[k] = true; });
+        } else {
+          state.stops.forEach(function (other) {
+            if (other === stop || other.statusIndex >= 6 || other.approvalStatus === 'Declined' || other.approvalStatus === 'Cancelled' || other.willCallPickedUp) return;
+            var om = getWillCallStoreMeta(other.willCallStore);
+            if (om && om.storeKey) existingSet[om.storeKey] = true;
+          });
+        }
+        var generalKeys = ['napa', 'oreilly', 'autozone', 'advance'];
+        var bestKey = 'napa';
+        var bestScore = Infinity;
+        generalKeys.forEach(function (k) {
+          var meta = WILL_CALL_STORE_META[k];
+          var detour = haversineMiles(origin.lat, origin.lng, meta.lat, meta.lng) +
+            haversineMiles(meta.lat, meta.lng, dest.lat, dest.lng) - direct;
+          var score = detour - (existingSet[k] ? 2.0 : 0);
+          if (score < bestScore) {
+            bestScore = score;
+            bestKey = k;
+          }
+        });
+        return getCanonicalStoreLabel(bestKey);
+      }
+
+      function buildBundledRouteLegs() {
+        var legsByStore = {};
+        var orderedKeys = [];
+        if (!state.autoBundleWillCalls) return [];
+        state.stops.forEach(function (s) {
+          if (s.statusIndex >= 6 || s.approvalStatus === 'Declined' || s.approvalStatus === 'Cancelled') return;
+          if (s.willCallPickedUp) return;
+          if (s.needsWillCall && !s.willCallStoreManual && (!s.willCallStore || s.willCallStore === NO_STORE_LABEL)) {
+            s.willCallStore = autoSelectBestWillCallStore(s, orderedKeys);
+          }
+          var meta = getWillCallStoreMeta(s.willCallStore);
+          if (!meta) return;
+          if (!legsByStore[meta.storeKey]) {
+            legsByStore[meta.storeKey] = {
+              type: 'willcall',
+              storeKey: meta.storeKey,
+              name: meta.name,
+              address: meta.address,
+              phone: meta.phone,
+              lat: meta.lat,
+              lng: meta.lng,
+              stopIds: [],
+              jobLabels: [],
+              customerNames: []
+            };
+            orderedKeys.push(meta.storeKey);
+          }
+          legsByStore[meta.storeKey].stopIds.push(s.id);
+          legsByStore[meta.storeKey].jobLabels.push(s.invoiceNum || s.id);
+          legsByStore[meta.storeKey].customerNames.push(s.customerName || 'Client');
+        });
+        return orderedKeys.map(function (k) { return legsByStore[k]; });
+      }
 
       var STATUSES = [
         { key: 'booked', label: 'Booked', desc: 'Stop confirmed in Cam’s West Metro route queue.' },
@@ -2931,6 +3148,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         services: cloneDefaults(DEFAULT_SERVICES),
         hours: defaultHours(),
         blockedDates: [],
+        dvirLog: null,
+        serviceArea: null,
         activeAdminTab: 'general',
         activeTab: 'home',
         stops: [],
@@ -2947,6 +3166,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         earningsIncludeActive: false,
         dispatchFilter: 'all',
         autoRoute: true,
+        autoBundleWillCalls: true,
         alertsEnabled: false,
         gbpReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJSVPOOtpHdK0RL4r3hzRKs6g',
         supabaseUrl: 'https://foizvzxumgnkikxkzbcy.supabase.co',
@@ -2962,7 +3182,14 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (!s.invoiceNum) s.invoiceNum = 'PV-2026-' + String(101 + idx);
         if (typeof s.willCallStore !== 'string' || !s.willCallStore) s.willCallStore = NO_STORE_LABEL;
         if (typeof s.willCallConf !== 'string') s.willCallConf = '';
+        if (typeof s.willCallPickedUp !== 'boolean') s.willCallPickedUp = false;
+        if (typeof s.needsWillCall !== 'boolean') s.needsWillCall = false;
+        if (typeof s.willCallStoreManual !== 'boolean') s.willCallStoreManual = false;
         if (typeof s.vin !== 'string') s.vin = '';
+        if (typeof s.techName !== 'string') s.techName = '';
+        if (typeof s.techRole !== 'string') s.techRole = '';
+        if (typeof s.techPhone !== 'string') s.techPhone = '';
+        if (typeof s.techUpdatedAt !== 'string') s.techUpdatedAt = '';
         if (!s.paymentStatus) s.paymentStatus = 'Unpaid';
         if (!s.paymentMethod) s.paymentMethod = s.paymentStatus === 'Paid' ? 'Square Card' : (s.paymentStatus === 'Square Invoice Sent' ? 'Square Invoice' : 'Unpaid');
         if (typeof s.squareUrl !== 'string') s.squareUrl = '';
@@ -3019,6 +3246,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
               if (Array.isArray(parsed.services) && parsed.services.length > 0) state.services = parsed.services;
               if (parsed.hours && Array.isArray(parsed.hours.days)) state.hours = parsed.hours;
               if (Array.isArray(parsed.blockedDates)) state.blockedDates = parsed.blockedDates;
+              if (parsed.dvirLog && typeof parsed.dvirLog === 'object') state.dvirLog = parsed.dvirLog;
+              if (parsed.serviceArea && typeof parsed.serviceArea === 'object' && Array.isArray(parsed.serviceArea.zones)) state.serviceArea = parsed.serviceArea;
               state.earningsIncludeActive = !!parsed.earningsIncludeActive;
               if (typeof parsed.autoRoute === 'boolean') state.autoRoute = parsed.autoRoute;
               state.alertsEnabled = !!parsed.alertsEnabled;
@@ -3057,6 +3286,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             services: state.services,
             hours: state.hours,
             blockedDates: state.blockedDates,
+            dvirLog: state.dvirLog || null,
+            serviceArea: state.serviceArea || defaultServiceArea(),
             stops: state.stops,
             selectedTrackerStopId: state.selectedTrackerStopId,
             selectedMapStopId: state.selectedMapStopId,
@@ -3126,6 +3357,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           accounts: state.accounts,
           hours: state.hours,
           blockedDates: state.blockedDates,
+          dvirLog: state.dvirLog || null,
+          serviceArea: state.serviceArea || defaultServiceArea(),
           autoRoute: state.autoRoute,
           gbpReviewUrl: state.gbpReviewUrl,
           selectedTrackerStopId: state.selectedTrackerStopId,
@@ -3146,6 +3379,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (Array.isArray(payload.accounts) && payload.accounts.length) state.accounts = payload.accounts;
         if (payload.hours && typeof payload.hours === 'object') state.hours = payload.hours;
         if (Array.isArray(payload.blockedDates)) state.blockedDates = payload.blockedDates;
+        if (payload.dvirLog && typeof payload.dvirLog === 'object') state.dvirLog = payload.dvirLog;
+        if (payload.serviceArea && typeof payload.serviceArea === 'object' && Array.isArray(payload.serviceArea.zones)) state.serviceArea = payload.serviceArea;
         if (typeof payload.autoRoute === 'boolean') state.autoRoute = payload.autoRoute;
         if (typeof payload.gbpReviewUrl === 'string') state.gbpReviewUrl = payload.gbpReviewUrl;
         if (payload.selectedTrackerStopId) state.selectedTrackerStopId = payload.selectedTrackerStopId;
@@ -3477,6 +3712,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var docType = isInvoice ? 'CO-COMPLIANT LABOR-ONLY INVOICE' : 'SIGNED REPAIR ORDER RECEIPT (C.R.S. § 42-9-101)';
         var meta = [
           ['Job / Invoice ID', stop.invoiceNum || stop.id],
+          ['Technician', resolveStopTech(stop).name + ' (' + formatRoleLabel(resolveStopTech(stop).role) + ')'],
           ['Date', stop.date || todayStr()],
           ['Customer', stop.customerName + '  |  ' + stop.phone],
           ['Vehicle', stop.vehicle + (stop.vin ? '  (VIN: ' + stop.vin + ')' : '')],
@@ -3491,6 +3727,9 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         ];
         if (stop.postQc && stop.postQc.signedAt) {
           notes.push('Post-Service QC: Passed (' + stop.postQc.initials + ', Torque: ' + (stop.postQc.torque || 'N/A') + ' ft-lbs)');
+        }
+        var pdfDvirNote = getTodayDvirNote();
+        if (pdfDvirNote) { notes.push(pdfDvirNote);
         }
         var pdfStr = buildPlainviewPdfBytes({
           docType: docType,
@@ -3657,8 +3896,13 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         activeOsrmRoute = buildFallbackRoute(origin, dest, stop);
         osrmStepIdx = 0;
         osrmLastSpokenStep = -1;
+        var wcMeta = (state.autoBundleWillCalls && stop && !stop.willCallPickedUp) ? getWillCallStoreMeta(stop.willCallStore) : null;
+        var wpPart = (wcMeta && typeof wcMeta.lat === 'number' && typeof wcMeta.lng === 'number')
+          ? (wcMeta.lng.toFixed(5) + ',' + wcMeta.lat.toFixed(5) + ';')
+          : '';
         var url = 'https://router.project-osrm.org/route/v1/driving/' +
           origin.lng.toFixed(5) + ',' + origin.lat.toFixed(5) + ';' +
+          wpPart +
           dest.lng.toFixed(5) + ',' + dest.lat.toFixed(5) +
           '?overview=full&geometries=geojson&steps=true';
         if (typeof fetch !== 'function') return;
@@ -3922,7 +4166,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
 
       function buildFullAddress(stop) {
         if (!stop) return '';
-        var area = String(stop.area || '').trim();
+        var area = String(stop.area || stop.address || stop.street || stop.location || '').trim();
         var city = String(stop.city || '').trim();
         if (!area) return city ? (city + ', CO') : '';
         var low = area.toLowerCase();
@@ -4013,15 +4257,23 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       }
 
       function buildGoogleMapsMultiStopUrl() {
-        if (!state.stops.length) return 'https://www.google.com/maps';
-        var locs = state.stops.map(function (s) {
-          return encodeURIComponent(buildFullAddress(s));
+        var wcLegs = buildBundledRouteLegs();
+        var activeStops = state.stops.filter(function (s) { return s.statusIndex < 6 && s.approvalStatus !== 'Declined' && s.approvalStatus !== 'Cancelled'; });
+        if (!activeStops.length && !wcLegs.length) return 'https://www.google.com/maps';
+        var hub = HUB_COORDS['Wheat Ridge'];
+        var origin = encodeURIComponent(hub.lat.toFixed(5) + ',' + hub.lng.toFixed(5));
+        var locs = [];
+        wcLegs.forEach(function (leg) {
+          locs.push(encodeURIComponent(leg.address));
         });
-        var origin = locs[0];
+        activeStops.forEach(function (s) {
+          locs.push(encodeURIComponent(buildFullAddress(s)));
+        });
+        if (!locs.length) return 'https://www.google.com/maps';
         var dest = locs[locs.length - 1];
         var url = 'https://www.google.com/maps/dir/?api=1&origin=' + origin + '&destination=' + dest;
-        if (locs.length > 2) {
-          url += '&waypoints=' + locs.slice(1, -1).join('|');
+        if (locs.length > 1) {
+          url += '&waypoints=' + locs.slice(0, -1).join('|');
         }
         return url;
       }
@@ -4121,14 +4373,17 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           state.gpsActive = true;
           state.useSimHub = false;
           simMoveProgress = 0;
-          setHudGpsStatus('Requesting GPS…', 'steel');
-          toast('Requesting live GPS location…');
+          setHudGpsStatus('Locating GPS…', 'steel');
           try {
             if (gpsWatchId !== null) navigator.geolocation.clearWatch(gpsWatchId);
             gpsWatchId = navigator.geolocation.watchPosition(function (pos) {
               if (!pos || !pos.coords) return;
+              var hadFix = !!state.gpsPos;
               state.gpsPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-              setHudGpsStatus('GPS live (±' + Math.round(pos.coords.accuracy || 0) + 'm)', 'emerald');
+              setHudGpsStatus('GPS Live (±' + Math.round(pos.coords.accuracy || 0) + 'm)', 'emerald');
+              if (!hadFix) {
+                osrmFetchCacheKey = '';
+              }
               if (state.activeTab === 'map' || (state.isTech && state.activeTab === 'dispatch' && window.innerWidth >= 860)) {
                 renderTechMap();
               }
@@ -4136,15 +4391,15 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             }, function (err) {
               var code = err && typeof err.code === 'number' ? err.code : 0;
               if (code === 1) {
-                fallbackToSimulated('GPS blocked or denied in preview — switched to Simulated', 'GPS unavailable in preview — Simulated');
+                fallbackToSimulated('Location permission denied (HTTPS required) — using hub fallback', 'GPS denied (check HTTPS/permissions)');
               } else if (code === 2) {
-                fallbackToSimulated('GPS position unavailable — switched to Simulated Hub', 'GPS unavailable — Simulated');
+                fallbackToSimulated('GPS position unavailable — using hub fallback', 'GPS unavailable — Simulated');
               } else if (code === 3) {
-                fallbackToSimulated('GPS request timed out — switched to Simulated Hub', 'GPS timed out — Simulated');
+                fallbackToSimulated('GPS timed out — using hub fallback', 'GPS timed out — Simulated');
               } else {
-                fallbackToSimulated('GPS unavailable in preview — switched to Simulated', 'GPS unavailable in preview — Simulated');
+                fallbackToSimulated('GPS unavailable — using hub fallback', 'GPS unavailable — Simulated');
               }
-            }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 8000 });
+            }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
           } catch (e) {
             fallbackToSimulated('GPS blocked by preview policy — switched to Simulated', 'GPS unavailable in preview — Simulated');
             return;
@@ -4303,8 +4558,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var bounds = [];
         var hub = HUB_COORDS['Wheat Ridge'];
         var hubMarker = L.marker([hub.lat, hub.lng], {
-          icon: L.divIcon({ className: 'gc-pin-wrap', html: '<div class="gc-hub-pin" title="Wheat Ridge Hub"></div>', iconSize: [16, 16], iconAnchor: [8, 8] })
-        }).bindPopup('<strong>Wheat Ridge Hub</strong><br>Dispatch Base');
+          icon: L.divIcon({ className: 'gc-pin-wrap', html: '<div class="gc-hub-pin" title="W 44th Ave Hub"></div>', iconSize: [16, 16], iconAnchor: [8, 8] })
+        }).bindPopup('<strong>W 44th Ave Hub</strong><br>Dispatch Base');
         techLeafletLayer.addLayer(hubMarker);
         bounds.push([hub.lat, hub.lng]);
 
@@ -4318,6 +4573,17 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
 
         var cityCounts = {};
         var linePts = [[hub.lat, hub.lng]];
+        var wcMapLegs = buildBundledRouteLegs();
+        wcMapLegs.forEach(function (leg) {
+          if (typeof leg.lat === 'number' && typeof leg.lng === 'number') {
+            linePts.push([leg.lat, leg.lng]);
+            bounds.push([leg.lat, leg.lng]);
+            var pm = L.marker([leg.lat, leg.lng], {
+              icon: L.divIcon({ className: 'gc-pin-wrap', html: '<div class="gc-pin parts" title="Will-Call Pickup">P</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
+            }).bindPopup('<strong>WILL-CALL PICKUP: ' + esc(leg.name) + '</strong><br>' + esc(leg.address) + '<br>' + leg.stopIds.length + ' job(s): ' + esc(leg.jobLabels.join(', ')));
+            techLeafletLayer.addLayer(pm);
+          }
+        });
         state.stops.forEach(function (s, idx) {
           var cKey = (s.city || 'Wheat Ridge').toLowerCase();
           var occ = cityCounts[cKey] || 0;
@@ -4356,9 +4622,15 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var stop = state.stops.find(function (s) { return s.id === stopId; }) || state.stops[0];
         if (!stop) return;
         state.navStopId = stop.id;
+        osrmFetchCacheKey = '';
+        activeOsrmRoute = null;
         document.getElementById('navHud').classList.add('open');
-        updateGpsButtons();
-        renderHud();
+        if (!state.gpsActive) {
+          toggleGps(true);
+        } else {
+          updateGpsButtons();
+          renderHud();
+        }
         if (!stop.coordsVerified) {
           var warnEl = document.getElementById('hudGeocodeWarn');
           if (warnEl) {
@@ -4367,6 +4639,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           }
           ensureStopGeocoded(stop).then(function (ok) {
             if (state.navStopId !== stop.id) return;
+            osrmFetchCacheKey = '';
+            activeOsrmRoute = null;
             renderHud();
             if (state.activeTab === 'map') renderTechMap();
             if (!ok) {
@@ -4431,11 +4705,25 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         document.getElementById('hudStopTitle').textContent = 'Stop ' + (idx + 1) + ' · ' + stop.vehicle;
         document.getElementById('hudStopSub').textContent = stop.customerName + ' · ' + stop.area + ' (' + stop.zone + ')';
         var wcPill = document.getElementById('hudWillCallPill');
+        var wcHudBtn = document.getElementById('btnHudWcPickedUp');
+        var wcHudMeta = getWillCallStoreMeta(stop.willCallStore);
         if (stop.willCallStore && stop.willCallStore !== NO_STORE_LABEL) {
           wcPill.style.display = 'inline-flex';
-          wcPill.textContent = 'WC: ' + (stop.willCallConf ? '#' + stop.willCallConf : stop.willCallStatus);
+          wcPill.textContent = stop.willCallPickedUp
+            ? 'WC: Picked Up'
+            : ('WC: ' + (stop.willCallConf ? '#' + stop.willCallConf : stop.willCallStatus));
+          if (wcHudBtn) {
+            if (wcHudMeta && !stop.willCallPickedUp) {
+              wcHudBtn.style.display = 'inline-flex';
+              wcHudBtn.setAttribute('data-store-key', wcHudMeta.storeKey);
+            } else {
+              wcHudBtn.style.display = 'none';
+              wcHudBtn.removeAttribute('data-store-key');
+            }
+          }
         } else {
           wcPill.style.display = 'none';
+          if (wcHudBtn) { wcHudBtn.style.display = 'none'; wcHudBtn.removeAttribute('data-store-key'); }
         }
         document.getElementById('hudNotesPreview').textContent = stop.notes || 'No stop notes.';
         document.getElementById('hudBtnCall').href = 'tel:' + stop.phone.replace(/\D/g, '');
@@ -4444,8 +4732,9 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         document.getElementById('hudBtnArrived').textContent = stop.statusIndex >= 3 ? 'Arrived ✓' : "I've Arrived";
         document.getElementById('btnHudVoice').textContent = 'Voice: ' + (state.voiceEnabled ? 'ON' : 'MUTED');
 
-        // Fetch / update real OSRM road route & turn-by-turn steps
-        if (!activeOsrmRoute || activeOsrmRoute.stopId !== stop.id) {
+        // Fetch / update real OSRM road route whenever stop, live GPS origin, OR geocoded dest changes
+        var curOsrmKey = (stop ? stop.id : '') + '|' + origin.lat.toFixed(3) + ',' + origin.lng.toFixed(3) + '|' + dest.lat.toFixed(3) + ',' + dest.lng.toFixed(3);
+        if (!activeOsrmRoute || activeOsrmRoute.stopId !== stop.id || osrmFetchCacheKey !== curOsrmKey) {
           fetchOsrmRoute(origin, dest, stop);
         }
         var route = activeOsrmRoute || buildFallbackRoute(origin, dest, stop);
@@ -4482,6 +4771,14 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           }).join('');
         }
 
+        var diagEl = document.getElementById('hudNavDiag');
+        if (diagEl) {
+          var dAddr = buildFullAddress(stop) || stop.city || 'Unknown destination';
+          var dRoute = !dest.verified
+            ? (stop.geocodeFailed ? 'Geocoding failed — tap Google/Apple/Waze' : 'Locating street address…')
+            : (route.source === 'osrm' ? 'OSRM live' : 'Offline straight-line fallback');
+          diagEl.textContent = 'Destination: ' + dAddr + ' · Route: ' + dRoute;
+        }
         var warnEl = document.getElementById('hudGeocodeWarn');
         if (warnEl) {
           if (dest.verified) {
@@ -5215,6 +5512,26 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           list.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">No jobs match the "' + esc(activeFilter) + '" filter.</div>';
           return;
         }
+        var wcLegs = buildBundledRouteLegs();
+        if (wcLegs.length && activeFilter !== 'done' && activeFilter !== 'pending') {
+          wcLegs.forEach(function (leg) {
+            var navUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(leg.address) + '&travelmode=driving&dir_action=navigate';
+            var phoneHtml = leg.phone ? (' &middot; <a href="tel:' + esc(leg.phone.replace(/\D/g, '')) + '" style="color:#9CC4E0;">' + esc(leg.phone) + '</a>') : '';
+            html += '<div class="wc-pickup-card" data-wc-store="' + esc(leg.storeKey) + '">' +
+              '<div class="wc-pickup-head">' +
+                '<div class="wc-pickup-badge"><span class="wc-pickup-p">P</span> Will-Call Pickup</div>' +
+                '<span class="badge badge-amber" style="font-size:10px;">' + leg.stopIds.length + ' Job' + (leg.stopIds.length === 1 ? '' : 's') + '</span>' +
+              '</div>' +
+              '<div style="font-size:14px; font-weight:800; color:#FFFFFF;">' + esc(leg.name) + '</div>' +
+              '<div style="font-size:12px; color:var(--muted);">' + esc(leg.address) + phoneHtml + '</div>' +
+              '<div style="font-size:11.5px; color:#E8EEF4;">Linked: ' + esc(leg.jobLabels.join(', ')) + ' (' + esc(leg.customerNames.join(', ')) + ')</div>' +
+              '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                '<a class="btn btn-secondary btn-xs" href="' + navUrl + '" target="_blank" rel="noopener">Navigate</a>' +
+                '<button type="button" class="btn btn-emerald btn-xs" data-action="wc-picked-up" data-store-key="' + esc(leg.storeKey) + '">Picked Up &checkmark;</button>' +
+              '</div>' +
+            '</div>';
+          });
+        }
         visibleStops.forEach(function (stop, idx) {
           var st = STATUSES[stop.statusIndex];
           var isComplete = stop.statusIndex === 6;
@@ -5647,6 +5964,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           stop.postQc.torque = document.getElementById('modalPostQcTorque').value.trim() || 'N/A';
           stop.postQc.initials = init;
           stop.postQc.signedAt = nowLabel();
+          stampStopTech(stop, false);
           stop.postQc.overrideReason = '';
           saveState(); renderAll(); openStopDetails(stop.id);
           notifyEvent('QC Passed', stop.vehicle + ' signed clean by ' + init);
@@ -5845,6 +6163,384 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         return lines.join('\n');
       }
 
+
+
+      function defaultServiceArea() {
+        return {
+          maxRadiusMiles: 30,
+          outOfAreaMessage: "Thanks for reaching out to Plainview Automotive! That address is currently outside our mobile service area. Call or text (512) 981-7147 if you'd like to check custom availability.",
+          zones: [
+            {
+              id: 'zone-1',
+              name: 'West Metro Core',
+              label: 'Zone 1 · West Metro Core',
+              fee: 35,
+              enabled: true,
+              cities: ['Wheat Ridge', 'Arvada', 'Lakewood', 'Golden', 'Edgewater', 'Mountain View'],
+              zips: ['80033', '80034', '80002', '80003', '80004', '80005', '80006', '80007', '80212', '80214', '80215', '80226', '80227', '80228', '80232', '80401', '80403']
+            },
+            {
+              id: 'zone-2',
+              name: 'Denver Metro',
+              label: 'Zone 2 · Denver Metro',
+              fee: 35,
+              enabled: true,
+              cities: ['Denver', 'Westminster', 'Thornton', 'Northglenn', 'Englewood', 'Littleton', 'Aurora', 'Broomfield', 'Sheridan', 'Commerce City'],
+              zips: ['80202', '80203', '80204', '80205', '80206', '80207', '80209', '80210', '80211', '80216', '80218', '80219', '80220', '80221', '80222', '80223', '80224', '80229', '80230', '80231', '80233', '80234', '80235', '80236', '80237', '80238', '80239', '80241', '80246', '80247', '80249', '80030', '80031', '80020', '80021', '80022', '80023', '80010', '80011', '80012', '80013', '80014', '80110', '80111', '80112', '80113', '80120', '80121', '80122', '80123', '80127', '80128']
+            },
+            {
+              id: 'zone-3',
+              name: 'Mountain / I-70 Corridor',
+              label: 'Zone 3 · Mountain / I-70 Corridor',
+              fee: 75,
+              enabled: true,
+              cities: ['Evergreen', 'Morrison', 'Genesee', 'Idaho Springs', 'Conifer', 'Kittredge', 'Indian Hills', 'Golden Gate Canyon'],
+              zips: ['80439', '80437', '80465', '80452', '80433', '80457', '80454']
+            }
+          ]
+        };
+      }
+
+      function ensureServiceArea() {
+        if (!state.serviceArea || typeof state.serviceArea !== 'object' || !Array.isArray(state.serviceArea.zones) || !state.serviceArea.zones.length) {
+          state.serviceArea = defaultServiceArea();
+        }
+        return state.serviceArea;
+      }
+
+      function checkServiceArea(addressStr, lat, lng) {
+        var sa = ensureServiceArea();
+        var msg = sa.outOfAreaMessage || defaultServiceArea().outOfAreaMessage;
+        var maxR = Number(sa.maxRadiusMiles);
+        if (!isFinite(maxR) || maxR <= 0) maxR = 30;
+        var raw = String(addressStr || '').trim();
+        var lower = raw.toLowerCase();
+        var hub = (typeof HUB_COORDS === 'object' && HUB_COORDS['Wheat Ridge']) ? HUB_COORDS['Wheat Ridge'] : { lat: 39.7795, lng: -105.1135 };
+        var distMiles = null;
+        if (typeof lat === 'number' && typeof lng === 'number' && isFinite(lat) && isFinite(lng)) {
+          distMiles = haversineMiles(hub.lat, hub.lng, lat, lng);
+          if (distMiles > maxR) {
+            return { allowed: false, reason: 'radius', distanceMiles: distMiles, maxRadiusMiles: maxR, zone: null, message: msg };
+          }
+        }
+        var zipMatches = raw.match(/\b(\d{5})\b/g) || [];
+        var zones = sa.zones || [];
+        var disabledMatch = null;
+        for (var i = 0; i < zones.length; i++) {
+          var z = zones[i];
+          var zZips = Array.isArray(z.zips) ? z.zips.map(function (x) { return String(x).trim(); }) : [];
+          var zCities = Array.isArray(z.cities) ? z.cities.map(function (x) { return String(x).trim().toLowerCase(); }).filter(Boolean) : [];
+          var zipHit = zipMatches.some(function (zm) { return zZips.indexOf(zm) !== -1; });
+          var cityHit = zCities.some(function (c) { return c && lower.indexOf(c) !== -1; });
+          if (zipHit || cityHit) {
+            if (z.enabled !== false) {
+              var feeNum = Number(z.fee);
+              if (!isFinite(feeNum) || feeNum < 0) feeNum = 35;
+              return {
+                allowed: true,
+                reason: 'matched',
+                matchedBy: zipHit ? 'zip' : 'city',
+                distanceMiles: distMiles,
+                maxRadiusMiles: maxR,
+                zone: {
+                  id: z.id,
+                  name: z.name,
+                  label: z.label || z.name,
+                  fee: feeNum,
+                  enabled: true
+                },
+                badgeText: '✓ ' + (z.label || z.name) + ' ($' + feeNum + ' dispatch)',
+                message: ''
+              };
+            } else if (!disabledMatch) {
+              disabledMatch = z;
+            }
+          }
+        }
+        return {
+          allowed: false,
+          reason: disabledMatch ? 'disabled-zone' : 'outside-zones',
+          distanceMiles: distMiles,
+          maxRadiusMiles: maxR,
+          zone: disabledMatch,
+          message: msg
+        };
+      }
+
+      var lastBookGeoCoords = null;
+      var lastBookSaResult = null;
+
+      function applyServiceAreaUiToBook(res) {
+        lastBookSaResult = res;
+        var badgeEl = document.getElementById('bookServiceAreaStatus');
+        var cardEl = document.getElementById('bookOutOfAreaCard');
+        var msgEl = document.getElementById('bookOutOfAreaMsg');
+        var submitBtn = document.getElementById('btnBookSubmit');
+        if (!res) {
+          if (badgeEl) badgeEl.innerHTML = '';
+          if (cardEl) cardEl.style.display = 'none';
+          if (submitBtn) submitBtn.disabled = false;
+          return;
+        }
+        if (res.allowed) {
+          if (badgeEl) badgeEl.innerHTML = '<span class="sa-badge ok">' + esc(res.badgeText) + '</span>';
+          if (cardEl) cardEl.style.display = 'none';
+          if (submitBtn) submitBtn.disabled = false;
+        } else {
+          if (badgeEl) badgeEl.innerHTML = '<span class="sa-badge blocked">&#9888; Outside Service Area</span>';
+          if (msgEl) msgEl.textContent = res.message || ensureServiceArea().outOfAreaMessage;
+          if (cardEl) cardEl.style.display = 'block';
+          if (submitBtn) submitBtn.disabled = true;
+        }
+      }
+
+      function evaluateBookingServiceArea(silentWhenEmpty) {
+        var cityEl = document.getElementById('bookCity');
+        var addrEl = document.getElementById('bookCrossStreet');
+        var city = cityEl ? cityEl.value.trim() : '';
+        var addr = addrEl ? addrEl.value.trim() : '';
+        var combined = [addr, city].filter(Boolean).join(', ');
+        if (!combined) {
+          if (silentWhenEmpty) applyServiceAreaUiToBook(null);
+          return null;
+        }
+        var lat = lastBookGeoCoords ? lastBookGeoCoords.lat : undefined;
+        var lng = lastBookGeoCoords ? lastBookGeoCoords.lng : undefined;
+        var res = checkServiceArea(combined, lat, lng);
+        applyServiceAreaUiToBook(res);
+        return res;
+      }
+
+      function renderAdminServiceArea() {
+        var sa = ensureServiceArea();
+        var rEl = document.getElementById('saMaxRadiusInput');
+        var mEl = document.getElementById('saOutMsgInput');
+        var listEl = document.getElementById('saZonesList');
+        if (rEl) rEl.value = String(sa.maxRadiusMiles || 30);
+        if (mEl) mEl.value = sa.outOfAreaMessage || '';
+        if (!listEl) return;
+        listEl.innerHTML = (sa.zones || []).map(function (z, idx) {
+          return '<div class="sa-admin-zone" data-sa-idx="' + idx + '">' +
+            '<div class="sa-admin-zone-head">' +
+              '<label style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#F8FAFC;cursor:pointer;">' +
+                '<input type="checkbox" class="sa-zone-enabled" data-sa-idx="' + idx + '"' + (z.enabled !== false ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#10B981;">' +
+                '<span>' + esc(z.label || z.name) + '</span>' +
+              '</label>' +
+              '<label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#CBD5E1;">' +
+                '<span>Dispatch $</span>' +
+                '<input type="number" class="sa-zone-fee" data-sa-idx="' + idx + '" min="0" max="500" step="1" value="' + esc(String(z.fee)) + '" style="width:72px;padding:4px 6px;">' +
+              '</label>' +
+            '</div>' +
+            '<label class="field-label" style="font-size:10.5px;">Cities (comma-separated)</label>' +
+            '<textarea class="sa-zone-cities" data-sa-idx="' + idx + '">' + esc((z.cities || []).join(', ')) + '</textarea>' +
+            '<label class="field-label" style="font-size:10.5px;margin-top:6px;">ZIP Codes (comma-separated)</label>' +
+            '<textarea class="sa-zone-zips" data-sa-idx="' + idx + '">' + esc((z.zips || []).join(', ')) + '</textarea>' +
+          '</div>';
+        }).join('');
+      }
+
+      function formatRoleLabel(role) {
+        return String(role || '').toLowerCase() === 'owner' ? 'Owner' : 'Tech';
+      }
+
+      function getActiveAccount() {
+        var u = state.currentUser;
+        if (u && u.name) {
+          var match = (state.accounts || []).find(function (a) { return a && (a.id === u.id || a.name === u.name); });
+          return {
+            id: u.id || (match ? match.id : ''),
+            name: u.name,
+            role: u.role || (match ? match.role : 'tech'),
+            phone: (match && match.phone) ? match.phone : (u.phone || '(512) 981-7147')
+          };
+        }
+        var owner = (state.accounts || []).find(function (a) { return a && a.role === 'owner' && a.active !== false; });
+        if (owner) return { id: owner.id, name: owner.name, role: owner.role, phone: owner.phone || '(512) 981-7147' };
+        return { id: 'acct-owner-1', name: 'Cam', role: 'owner', phone: '(512) 981-7147' };
+      }
+
+      function resolveStopTech(stop) {
+        if (stop && stop.techName) {
+          return {
+            name: stop.techName,
+            role: stop.techRole || 'tech',
+            phone: stop.techPhone || '(512) 981-7147',
+            updatedAt: stop.techUpdatedAt || ''
+          };
+        }
+        var active = getActiveAccount();
+        return {
+          name: active.name,
+          role: active.role,
+          phone: active.phone || '(512) 981-7147',
+          updatedAt: ''
+        };
+      }
+
+      function stampStopTech(stop, force) {
+        if (!stop) return;
+        var locked = Boolean(stop.techName && (stop.statusIndex >= 6 || stop.signatureData) && !force);
+        if (locked) return;
+        var active = getActiveAccount();
+        if (!active || !active.name) return;
+        stop.techName = active.name;
+        stop.techRole = active.role || 'tech';
+        stop.techPhone = active.phone || '(512) 981-7147';
+        stop.techUpdatedAt = todayISO() + ' · ' + nowLabel();
+      }
+
+      function getTodayDvirNote() {
+        var d = state.dvirLog;
+        if (!d || d.date !== todayISO()) return '';
+        var st = d.status === 'complete' ? 'Complete (6/6)' : 'Skipped';
+        return 'Pre-Trip DVIR: ' + st + ' — ' + (d.techName || 'Tech') + (d.timestamp ? ' (' + d.timestamp + ')' : '');
+      }
+
+      function updateRoTechBanner(stop) {
+        var el = document.getElementById('roTechLine');
+        if (!el) return;
+        var t = resolveStopTech(stop);
+        var jid = stop ? (stop.invoiceNum || stop.id) : 'Pending';
+        var dt = (stop && stop.signedAt) ? stop.signedAt : (todayISO() + ' · ' + nowLabel());
+        var dvirNote = getTodayDvirNote();
+        el.innerHTML = '<strong>Technician:</strong> ' + esc(t.name) + ' (' + esc(formatRoleLabel(t.role)) + ') · ' +
+          '<strong>Job:</strong> ' + esc(jid) + '<br>' +
+          '<strong>Date:</strong> ' + esc(dt) + ' · Plainview Automotive LLC · (512) 981-7147 · cstraley.pvautomotive@gmail.com' +
+          (dvirNote ? ('<br><span>' + esc(dvirNote) + '</span>') : '');
+      }
+
+      function completeWillCallPickupByStoreKey(storeKey) {
+        if (!storeKey) return;
+        var activeStops = [];
+        state.stops.forEach(function (st) {
+          var m = getWillCallStoreMeta(st.willCallStore);
+          if (m && m.storeKey === storeKey && !st.willCallPickedUp) {
+            st.willCallPickedUp = true;
+            if (state.isTech && !st.techName) stampStopTech(st, false);
+            if (st.statusIndex < 6 && st.approvalStatus !== 'Declined' && st.approvalStatus !== 'Cancelled') {
+              activeStops.push(st);
+            }
+          }
+        });
+        osrmFetchCacheKey = '';
+        activeOsrmRoute = null;
+        saveState();
+        renderAll();
+        var nextStop = activeStops.find(function (s) { return s.id === state.navStopId; }) || activeStops[0] || null;
+        if (nextStop) {
+          toast('Parts picked up — navigating to ' + nextStop.customerName);
+          openNavHud(nextStop.id);
+        } else {
+          toast('Parts picked up');
+        }
+      }
+
+      function getTodayDvirStatusLabel() {
+        var d = state.dvirLog;
+        if (!d || d.date !== todayISO()) return 'No pre-trip DVIR logged yet for today (' + todayISO() + ').';
+        if (d.status === 'complete') return 'DVIR completed today by ' + (d.techName || 'Tech') + ' at ' + (d.timestamp || '') + ' (6/6 passed).';
+        return 'DVIR skipped today by ' + (d.techName || 'Tech') + ' at ' + (d.timestamp || '') + '.';
+      }
+
+      function updateDvirCheckCounter() {
+        var checks = Array.prototype.slice.call(document.querySelectorAll('.dvir-chk'));
+        var done = checks.filter(function (c) { return c.checked; }).length;
+        var badge = document.getElementById('dvirCheckCount');
+        var btn = document.getElementById('btnDvirComplete');
+        if (badge) {
+          badge.textContent = done + ' / ' + checks.length + ' checked';
+          badge.className = 'badge ' + (done === checks.length ? 'badge-emerald' : 'badge-slate');
+        }
+        if (btn) btn.disabled = done < checks.length;
+      }
+
+      function openDvirModal() {
+        var active = getActiveAccount();
+        var sub = document.getElementById('dvirModalSub');
+        if (sub) sub.textContent = 'W 44th Ave Hub · ' + active.name + ' (' + formatRoleLabel(active.role) + ') · ' + todayISO();
+        var statusEl = document.getElementById('dvirTodayStatus');
+        if (statusEl) statusEl.textContent = getTodayDvirStatusLabel();
+
+        var activeStops = state.stops.filter(function (s) {
+          return s.statusIndex < 6 && s.approvalStatus !== 'Declined' && s.approvalStatus !== 'Cancelled';
+        });
+        var pendingCount = state.stops.filter(function (s) { return s.approvalStatus === 'Pending Review'; }).length;
+        var wcLegs = buildBundledRouteLegs();
+
+        var hub = HUB_COORDS['Wheat Ridge'] || { lat: 39.7795, lng: -105.1135 };
+        var curLat = hub.lat, curLng = hub.lng, totalMiles = 0;
+        wcLegs.forEach(function (leg) {
+          totalMiles += haversineMiles(curLat, curLng, leg.lat, leg.lng);
+          curLat = leg.lat; curLng = leg.lng;
+        });
+        activeStops.forEach(function (s) {
+          var c = (typeof s.lat === 'number' && typeof s.lng === 'number') ? { lat: s.lat, lng: s.lng } : (CITY_COORDS[s.city] || hub);
+          totalMiles += haversineMiles(curLat, curLng, c.lat, c.lng);
+          curLat = c.lat; curLng = c.lng;
+        });
+        var estMins = Math.round(totalMiles * 2.4);
+
+        var windows = activeStops.map(function (s) { return s.window || ''; }).filter(Boolean).sort();
+        document.getElementById('dvirKpiJobs').textContent = String(activeStops.length);
+        document.getElementById('dvirKpiPending').textContent = String(pendingCount);
+        document.getElementById('dvirKpiMiles').textContent = totalMiles.toFixed(1) + ' mi (~' + estMins + 'm)';
+        document.getElementById('dvirKpiEarliest').textContent = windows[0] || 'Open';
+
+        var wcEl = document.getElementById('dvirWillCallSummary');
+        if (wcLegs.length) {
+          wcEl.style.display = 'block';
+          wcEl.innerHTML = '<strong>Bundled Will-Call Pickups (' + wcLegs.length + '):</strong> ' +
+            wcLegs.map(function (l) { return esc(l.name) + ' (' + l.stopIds.length + ')'; }).join(' · ');
+        } else {
+          wcEl.style.display = 'block';
+          wcEl.textContent = 'No pending Will-Call pickups on the route.';
+        }
+
+        var prevEl = document.getElementById('dvirStopPreview');
+        if (activeStops.length) {
+          prevEl.innerHTML = activeStops.map(function (s, idx) {
+            return '<div style="font-size:12px; color:#E2E8F0; background:rgba(15,23,42,0.55); border:1px solid var(--border); border-radius:7px; padding:6px 9px; display:flex; justify-content:space-between; gap:8px;">' +
+              '<span><strong>' + (idx + 1) + '.</strong> ' + esc(s.customerName) + ' — ' + esc(s.city) + '</span>' +
+              '<span style="color:var(--text-muted); white-space:nowrap;">' + esc(s.window || s.date || '') + '</span>' +
+              '</div>';
+          }).join('');
+        } else {
+          prevEl.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">No active stops scheduled yet.</div>';
+        }
+
+        var savedChecks = (state.dvirLog && state.dvirLog.date === todayISO() && state.dvirLog.checks) ? state.dvirLog.checks : {};
+        document.querySelectorAll('.dvir-chk').forEach(function (chk) {
+          chk.checked = Boolean(savedChecks[chk.getAttribute('data-dvir-key')]);
+        });
+        document.getElementById('dvirSkipWarn').style.display = 'none';
+        updateDvirCheckCounter();
+        openModal('dvirModal');
+      }
+
+      function recordDvirAndClose(status) {
+        var active = getActiveAccount();
+        var checks = {};
+        document.querySelectorAll('.dvir-chk').forEach(function (chk) {
+          checks[chk.getAttribute('data-dvir-key')] = Boolean(chk.checked);
+        });
+        state.dvirLog = {
+          date: todayISO(),
+          status: status,
+          techName: active.name,
+          techRole: active.role,
+          timestamp: nowLabel(),
+          checks: checks
+        };
+        saveState();
+        renderAll();
+        closeModal('dvirModal');
+        if (status === 'complete') {
+          toast('Pre-Trip DVIR completed by ' + active.name + ' — route ready');
+        } else {
+          toast('Pre-Trip DVIR skipped — logged under ' + active.name);
+        }
+      }
+
       function openPrintRoModal(stop) {
         if (!stop || !stop.signatureData) return;
         var total = stopTotal(stop);
@@ -5862,7 +6558,9 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var html = '<div class="receipt-sheet">';
         html += '  <div class="receipt-head">';
         html += '    <div><div class="receipt-brand">PLAINVIEW</div><div class="receipt-brand-sub">AUTOMOTIVE LLC</div></div>';
-        html += '    <div class="receipt-meta">Cam — Plainview Automotive LLC<br>Wheat Ridge, CO (Mobile)<br>(512) 981-7147 · cstraley.pvautomotive@gmail.com</div>';
+        var roTech = resolveStopTech(stop);
+        var roDvir = getTodayDvirNote();
+        html += '    <div class="receipt-meta"><strong>Technician: ' + esc(roTech.name) + ' (' + esc(formatRoleLabel(roTech.role)) + ')</strong><br>Job ID: ' + esc(stop.invoiceNum || stop.id) + ' · Plainview Automotive LLC<br>(512) 981-7147 · cstraley.pvautomotive@gmail.com' + (roDvir ? '<br>' + esc(roDvir) : '') + '</div>';
         html += '  </div>';
         html += '  <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px; color:#2E6F99;">Signed Digital Repair Order · C.R.S. § 42-9-101</div>';
         html += '  <div class="receipt-grid">';
@@ -5925,12 +6623,14 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         html += '    <div class="receipt-meta"><strong>INVOICE #' + esc(stop.invoiceNum) + '</strong><br>Date: ' + esc(stop.date || todayISO()) + '<br><span class="pay-stamp ' + payCls + '" style="margin-top:4px;">' + esc(stop.paymentStatus) + '</span></div>';
         html += '  </div>';
         html += '  <div class="receipt-grid">';
-        html += '    <div class="receipt-box"><strong>Bill To:</strong> ' + esc(stop.customerName) + '<br><strong>Zone:</strong> ' + esc(stop.zone) + ' · ' + esc(stop.city) + '</div>';
+        var invTech = resolveStopTech(stop);
+        var invDvir = getTodayDvirNote();
+        html += '    <div class="receipt-box"><strong>Bill To:</strong> ' + esc(stop.customerName) + '<br><strong>Zone:</strong> ' + esc(stop.zone) + ' · ' + esc(stop.city) + '<br><strong>Technician:</strong> ' + esc(invTech.name) + ' (' + esc(formatRoleLabel(invTech.role)) + ')' + (invDvir ? '<br><span style="font-size:10px;color:#475569;">' + esc(invDvir) + '</span>' : '') + '</div>';
         html += '    <div class="receipt-box"><strong>Vehicle:</strong> ' + esc(stop.vehicle) + (stop.vin ? '<br><strong>VIN:</strong> ' + esc(stop.vin) : '') + '<br><strong>RO Approved:</strong> ' + esc(stop.signedAt || 'See RO') + '</div>';
         html += '  </div>';
         html += '  <table class="receipt-table"><thead><tr><th>Description</th><th>Type</th><th class="num">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>';
         html += '  <div class="receipt-disclosure"><strong>CO Motor Vehicle Repair Act (C.R.S. § 42-9-101) Invoice Notice:</strong> Labor is separated from customer-supplied/will-call parts. Zero parts markup and $0.00 sales tax charged while CO Sales Tax License is pending. Replaced parts return preference: <strong>' + (stop.returnParts ? 'Requested' : 'Declined') + '</strong>.</div>';
-        html += '  <div style="font-size:11px; color:#334155; text-align:center; padding-top:6px; border-top:1px solid #CBD5E1;"><strong>Cam — Plainview Automotive LLC</strong> · (512) 981-7147 · cstraley.pvautomotive@gmail.com</div>';
+        html += '  <div style="font-size:11px; color:#334155; text-align:center; padding-top:6px; border-top:1px solid #CBD5E1;"><strong>' + esc(invTech.name) + ' (' + esc(formatRoleLabel(invTech.role)) + ') — Plainview Automotive LLC</strong> · (512) 981-7147 · cstraley.pvautomotive@gmail.com</div>';
         html += '</div>';
 
         document.getElementById('printInvoiceBody').innerHTML = html;
@@ -6207,6 +6907,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (stop.signatureData) {
           roBadge.textContent = 'Signed & Locked';
           roBadge.className = 'badge badge-emerald';
+          updateRoTechBanner(stop);
           document.getElementById('sigPadSection').style.display = 'none';
           document.getElementById('sigSavedSection').style.display = 'block';
           document.getElementById('sigSavedTimestamp').textContent = stop.signedAt || '';
@@ -6216,6 +6917,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         } else {
           roBadge.textContent = 'Signature Pending';
           roBadge.className = 'badge badge-amber';
+          updateRoTechBanner(stop);
           document.getElementById('sigPadSection').style.display = 'block';
           document.getElementById('sigSavedSection').style.display = 'none';
           clearSigCanvas();
@@ -6417,6 +7119,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         }
         else if (act === 'optimize') optimizeRoute();
         else if (act === 'end-route') openEndRouteModal(false);
+        else if (act === 'dvir') openDvirModal();
         else if (act === 'settings') openSettingsTab('general');
         else if (act === 'admin-services') openSettingsTab('services');
         else if (act === 'admin-team') openSettingsTab('team');
@@ -6424,6 +7127,87 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         else if (act === 'onboarding') openModal('techOnboardingModal');
         else if (act === 'clear-data') openModal('resetModal');
         else if (act === 'lock') handleAuthButtonClick();
+      });
+
+      document.querySelectorAll('.dvir-chk').forEach(function (chk) {
+        chk.addEventListener('change', updateDvirCheckCounter);
+      });
+      ['bookCity', 'bookCrossStreet'].forEach(function (fid) {
+        var el = document.getElementById(fid);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          lastBookGeoCoords = null;
+          evaluateBookingServiceArea(true);
+        });
+        el.addEventListener('blur', function () {
+          var q = [document.getElementById('bookCrossStreet').value.trim(), document.getElementById('bookCity').value.trim()].filter(Boolean).join(', ');
+          if (!q) { applyServiceAreaUiToBook(null); return; }
+          evaluateBookingServiceArea(false);
+          if (typeof geocodeAddress === 'function') {
+            geocodeAddress(q).then(function (geo) {
+              if (geo && typeof geo.lat === 'number' && typeof geo.lng === 'number') {
+                lastBookGeoCoords = { lat: geo.lat, lng: geo.lng };
+                applyServiceAreaUiToBook(checkServiceArea(q, geo.lat, geo.lng));
+              }
+            }).catch(function () {});
+          }
+        });
+      });
+
+      var btnSaveSa = document.getElementById('btnSaveServiceArea');
+      if (btnSaveSa) {
+        btnSaveSa.addEventListener('click', function () {
+          var sa = ensureServiceArea();
+          var rVal = Number(document.getElementById('saMaxRadiusInput').value);
+          sa.maxRadiusMiles = (isFinite(rVal) && rVal > 0) ? rVal : 30;
+          var mVal = document.getElementById('saOutMsgInput').value.trim();
+          sa.outOfAreaMessage = mVal || defaultServiceArea().outOfAreaMessage;
+          var cards = document.querySelectorAll('#saZonesList .sa-admin-zone');
+          for (var i = 0; i < cards.length; i++) {
+            var idx = Number(cards[i].getAttribute('data-sa-idx'));
+            if (!sa.zones[idx]) continue;
+            var en = cards[i].querySelector('.sa-zone-enabled');
+            var fee = cards[i].querySelector('.sa-zone-fee');
+            var cTxt = cards[i].querySelector('.sa-zone-cities');
+            var zTxt = cards[i].querySelector('.sa-zone-zips');
+            sa.zones[idx].enabled = en ? Boolean(en.checked) : true;
+            var fNum = fee ? Number(fee.value) : 35;
+            sa.zones[idx].fee = (isFinite(fNum) && fNum >= 0) ? fNum : 35;
+            sa.zones[idx].cities = cTxt ? cTxt.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : [];
+            sa.zones[idx].zips = zTxt ? zTxt.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : [];
+          }
+          state.serviceArea = sa;
+          saveState();
+          evaluateBookingServiceArea(true);
+          toast('Service Area & Zones saved & synced');
+        });
+      }
+      var btnResetSa = document.getElementById('btnResetServiceArea');
+      if (btnResetSa) {
+        btnResetSa.addEventListener('click', function () {
+          state.serviceArea = defaultServiceArea();
+          saveState();
+          renderAdminServiceArea();
+          evaluateBookingServiceArea(true);
+          toast('Service Area reset to default zones');
+        });
+      }
+
+      document.getElementById('btnDvirComplete').addEventListener('click', function () {
+        recordDvirAndClose('complete');
+      });
+      document.getElementById('btnDvirSkip').addEventListener('click', function () {
+        document.getElementById('dvirSkipWarn').style.display = 'block';
+      });
+      document.getElementById('btnDvirGoBack').addEventListener('click', function () {
+        document.getElementById('dvirSkipWarn').style.display = 'none';
+      });
+      document.getElementById('btnDvirSkipAnyway').addEventListener('click', function () {
+        recordDvirAndClose('skipped');
+      });
+      document.getElementById('btnHudWcPickedUp').addEventListener('click', function () {
+        var sk = this.getAttribute('data-store-key');
+        if (sk) completeWillCallPickupByStoreKey(sk);
       });
 
       document.getElementById('techLoginForm').addEventListener('submit', function (e) {
@@ -6442,7 +7226,13 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
               flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
             }
             toast('Signed in as ' + acct.name + ' (' + (acct.role === 'owner' ? 'Owner' : 'Tech') + ')');
-            try { if (acct.role === 'owner' && !localStorage.getItem('pv_onboarded')) openModal('techOnboardingModal'); } catch (ignore) {}
+            try {
+              if (acct.role === 'owner' && !localStorage.getItem('pv_onboarded')) {
+                openModal('techOnboardingModal');
+              } else if (!state.dvirLog || state.dvirLog.date !== todayISO()) {
+                openDvirModal();
+              }
+            } catch (ignore) {}
           });
         } else {
           document.getElementById('techLoginErr').style.display = 'block';
@@ -6460,7 +7250,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           : 'In-app toasts active; opt in for browser notifications.';
       }
       function switchAdminTab(tabKey) {
-        var ownerOnlyTabs = ['services', 'team', 'hours', 'backup'];
+        var ownerOnlyTabs = ['services', 'team', 'hours', 'servicearea', 'backup'];
         if (!isOwner() && ownerOnlyTabs.indexOf(tabKey) !== -1) tabKey = 'general';
         state.activeAdminTab = tabKey;
         var btns = document.querySelectorAll('#adminTabsBar .admin-tab-btn');
@@ -6468,6 +7258,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var panes = document.querySelectorAll('#techSettingsModal .admin-pane');
         for (var j = 0; j < panes.length; j++) panes[j].classList.toggle('active', panes[j].id === 'adminPane-' + tabKey);
         if (tabKey === 'services') renderAdminServices();
+        if (tabKey === 'servicearea') renderAdminServiceArea();
         else if (tabKey === 'team') renderAdminAccounts();
         else if (tabKey === 'hours') renderAdminHours();
         else if (tabKey === 'customers') renderAdminCustomers();
@@ -7137,6 +7928,11 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           return;
         }
         var btn = e.target.closest('button[data-action]');
+        if (btn && btn.getAttribute('data-action') === 'wc-picked-up') {
+          var sk = btn.getAttribute('data-store-key');
+          completeWillCallPickupByStoreKey(sk);
+          return;
+        }
         if (!btn) {
           var card = e.target.closest('article[data-stop-card-id]');
           if (card && window.innerWidth >= 860 && state.isTech && !e.target.closest('a, input, select, label')) {
@@ -7236,6 +8032,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         stop.returnParts = document.getElementById('roReturnPartsCheck').checked;
         stop.signatureData = sigCanvas.toDataURL('image/png');
         stop.signedAt = todayISO() + ' · ' + nowLabel();
+        stampStopTech(stop, false);
         if (stop.statusIndex <= 4) {
           stop.statusIndex = 5;
           stop.timestamps[4] = stop.timestamps[4] || nowLabel();
@@ -7294,8 +8091,20 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
 
       document.getElementById('bookingForm').addEventListener('submit', function (e) {
         e.preventDefault();
+        var saCityVal = document.getElementById('bookCity').value.trim();
+        var saAddrVal = document.getElementById('bookCrossStreet').value.trim();
+        var saCheck = checkServiceArea([saAddrVal, saCityVal].filter(Boolean).join(', '), lastBookGeoCoords ? lastBookGeoCoords.lat : undefined, lastBookGeoCoords ? lastBookGeoCoords.lng : undefined);
+        applyServiceAreaUiToBook(saCheck);
+        if (!saCheck.allowed) {
+          toast('Outside current mobile service area — call or text (512) 981-7147');
+          return;
+        }
         var calc = computeBookingTotals();
         if (!calc.selectedServices.length) { toast('Select at least one service'); return; }
+        if (saCheck.zone) {
+          calc.zone = Object.assign({}, calc.zone, { label: saCheck.zone.label, zoneTag: saCheck.zone.name, fee: saCheck.zone.fee });
+          calc.total = calc.labor + calc.afterHoursAdd + calc.zone.fee + calc.rushAdd;
+        }
         var name = document.getElementById('bookName').value.trim();
         var phone = document.getElementById('bookPhone').value.trim();
         var city = document.getElementById('bookCity').value.trim();
@@ -7305,8 +8114,10 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         var date = document.getElementById('bookDate').value || todayISO();
         var win = document.getElementById('bookWindow').value;
         var notes = document.getElementById('bookNotes').value.trim();
-        var wcStore = document.getElementById('bookWillCallStore').value || NO_STORE_LABEL;
-        var wcConf = document.getElementById('bookWillCallConf').value.trim();
+        var needsWcEl = document.getElementById('bookNeedsWillCall');
+        var needsWc = !!(needsWcEl && needsWcEl.checked);
+        var wcStore = needsWc ? autoSelectBestWillCallStore({ city: city, area: area, zone: calc.zone.zoneTag }) : NO_STORE_LABEL;
+        var wcConf = '';
         if (!name || !phone || !city || !area || !vehicle) { toast('Fill in name, phone, city, full street address, and vehicle'); return; }
 
         var lineItems = calc.selectedServices.map(function (s) { return { desc: s.name, type: 'Labor', amount: s.rate }; });
@@ -7335,6 +8146,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           statusIndex: 0, timestamps: { 0: nowLabel() },
           approvalStatus: 'Pending', source: 'Online Booking', durationMins: estDuration,
           willCallStatus: wcStore !== NO_STORE_LABEL ? 'Staged Under Customer Name' : 'Not Needed',
+          needsWillCall: needsWc, willCallStoreManual: false,
           willCallStore: wcStore, willCallConf: wcConf,
           paymentStatus: 'Unpaid', paymentMethod: 'Unpaid', squareUrl: '', miles: 0, photos: [],
           tools: buildToolChecklistForServiceIds(state.booking.serviceIds),
@@ -7371,7 +8183,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         }
         this.reset();
         document.getElementById('bookDate').value = todayISO();
-        populateStoreSelect(document.getElementById('bookWillCallStore'), NO_STORE_LABEL);
+        if (document.getElementById('bookNeedsWillCall')) document.getElementById('bookNeedsWillCall').checked = false;
         state.booking = { serviceIds: ['diag'], zoneId: 'std', rush: false, afterHours: false };
         renderBookingControls();
         renderAll();
@@ -7414,6 +8226,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           assignedTechId: state.currentUser ? state.currentUser.id : '',
           assignedTechName: state.currentUser ? state.currentUser.name : '',
           willCallStatus: wcStore !== NO_STORE_LABEL ? 'Staged Under Customer Name' : 'Not Needed',
+          needsWillCall: (wcStore !== NO_STORE_LABEL), willCallStoreManual: (wcStore !== NO_STORE_LABEL),
           willCallStore: wcStore, willCallConf: wcConf,
           paymentStatus: 'Unpaid', paymentMethod: 'Unpaid', squareUrl: '', miles: 0, photos: [],
           tools: buildToolChecklistForServiceIds([svc.id]),
@@ -7456,7 +8269,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       // Init
       loadState();
       document.getElementById('bookDate').value = todayISO();
-      populateStoreSelect(document.getElementById('bookWillCallStore'), NO_STORE_LABEL);
+      /* public Book auto-assigns will-call store along route */
       populateStoreSelect(document.getElementById('qsWillCallStore'), NO_STORE_LABEL);
       populateQuickStopServices();
       renderBookingControls();
@@ -7482,7 +8295,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       switchTab(state.isTech ? 'dispatch' : 'home');
     })();
   </script>
-  <script>
+<script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
