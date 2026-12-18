@@ -1433,7 +1433,7 @@
         </div>
       </div>
       <div class="header-right">
-        <span class="sync-pill" id="syncStatusPill" style="display:none;" title="Sync status">LOCAL</span>
+        <span class="sync-pill" id="syncStatusPill" style="display:none;" title="Sync status">Local only · Backup recommended</span>
         <div class="header-status" id="headerStatusBadge">
           <span class="status-dot"></span>
           <span id="headerStatusText">Client View</span>
@@ -1732,7 +1732,8 @@
 
       <div id="trackerJobContent">
 
-      <div id="bookingConfirmBanner" style="display:none;" aria-live="polite"></div>
+      <div id="bookingConfirmBanner" style="display:none;" aria-live="polite">
+          <div id="bookingConfirmSyncNote" style="font-size:11.5px; color:#9CC4E0; margin-top:6px;"></div></div>
       <div id="trackerHeroContainer"></div>
       <div id="clientQcVerifiedContainer" style="display:none;"></div>
 
@@ -1901,8 +1902,9 @@
               <input type="text" id="bookCity" placeholder="e.g. Golden" required>
             </div>
             <div>
-              <label class="field-label" for="bookCrossStreet">Cross-Streets / Neighborhood</label>
-              <input type="text" id="bookCrossStreet" placeholder="Cross-streets or neighborhood (exact address confirmed by text)">
+              <label class="field-label" for="bookCrossStreet">Full Service Street Address</label>
+              <input type="text" id="bookCrossStreet" placeholder="e.g. 1234 Wadsworth Blvd, Wheat Ridge, CO 80033" required>
+              <div style="font-size:11px; color:var(--muted); margin-top:4px;">Private — never displayed publicly, only used so your tech can navigate to you.</div>
             </div>
           </div>
 
@@ -2062,11 +2064,22 @@
             <button type="button" class="btn btn-primary btn-xs" id="btnToggleCloudSync">Connect Live Sync</button>
             <button type="button" class="btn btn-secondary btn-xs" id="btnPushSyncNow">Push Now</button>
             <button type="button" class="btn btn-secondary btn-xs" id="btnPullSyncNow">Pull Now</button>
-            <button type="button" class="btn btn-ghost btn-xs" id="btnCopySqlSchema">Copy SQL</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="btnCopySqlSchema">Copy SQL Setup</button>
           </div>
-          <div class="sync-sql" id="supabaseSqlBlock">create table routes (room_id text primary key, payload jsonb, updated_at timestamptz default now());
-alter table routes enable row level security;
-create policy "anon_rw" on routes for all using (true) with check (true);</div>
+          <div style="font-size:11.5px; color:var(--muted); background:rgba(86,152,194,0.08); border:1px solid rgba(86,152,194,0.28); border-radius:4px; padding:8px 10px; margin-bottom:8px; line-height:1.45;">
+            <strong style="color:var(--text);">3-Step Free Setup (no coding):</strong><br>
+            1. Create a free project at <strong>supabase.com</strong> (no card required).<br>
+            2. Open <strong>SQL Editor &rarr; New query</strong>, paste the SQL below, and click <strong>Run</strong>.<br>
+            3. Paste your <strong>Project URL</strong> &amp; <strong>anon key</strong> (<em>Settings &rarr; API</em>) above and tap <strong>Connect Live Sync</strong>.<br>
+            <span style="color:#9CC4E0;">Privacy note: Public <strong>Book</strong> never displays other customers' names, phones, or addresses &mdash; only slot availability times.</span>
+          </div>
+          <div class="sync-sql" id="supabaseSqlBlock">create table if not exists plainview_sync (
+  room_id text primary key,
+  payload jsonb not null default '{}'::jsonb,
+  updated_at timestamptz default now()
+);
+alter table plainview_sync enable row level security;
+create policy "anon_rw_plainview" on plainview_sync for all using (true) with check (true);</div>
           <div style="border-top:1px solid var(--border); margin-top:10px; padding-top:10px;">
             <div style="font-size:11px; font-weight:700; color:var(--text); margin-bottom:6px;">Zero-Setup Fallback: Beam Route via Sync Code</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
@@ -2247,7 +2260,7 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
             </select>
           </div>
         </div>
-        <div style="margin-top:10px;"><label class="field-label" for="qsArea">Cross-Streets / Neighborhood</label><input type="text" id="qsArea" placeholder="e.g. W 44th Ave &amp; Wadsworth area" required></div>
+        <div style="margin-top:10px;"><label class="field-label" for="qsArea">Full Service Street Address</label><input type="text" id="qsArea" placeholder="e.g. 1234 Wadsworth Blvd, Wheat Ridge, CO 80033" required></div>
 
         <div class="vin-box">
           <label class="field-label" for="qsVinInput">Scan / Decode VIN (NHTSA vPIC API)</label>
@@ -2322,6 +2335,7 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         <button type="button" class="btn btn-ghost btn-xs" id="btnHudClose">Exit Nav</button>
       </div>
       <div class="hud-turn-headline" id="hudHeadline" style="font-size:15px;">Head toward Stop 1 — Wheat Ridge</div>
+      <div id="hudGeocodeWarn" style="display:none; font-size:11.5px; color:#F5C26B; background:rgba(217,142,35,0.12); border:1px solid rgba(217,142,35,0.35); border-radius:4px; padding:6px 9px; margin:6px 0;"></div>
       <div class="hud-turn-banner" id="hudTurnBanner">
         <div class="hud-turn-arrow" id="hudTurnArrow">↑</div>
         <div class="hud-turn-body">
@@ -2510,6 +2524,7 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
       <div class="tech-drawer-label">Actions</div>
       <div class="tech-drawer-group">
         <button type="button" class="tech-drawer-item emerald" data-drawer-act="new-job">+ New Job</button>
+        <button type="button" class="tech-drawer-item" data-drawer-act="sync-now">Sync Now</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="optimize">Optimize Route</button>
         <button type="button" class="tech-drawer-item" data-drawer-act="end-route">End Route</button>
       </div>
@@ -2934,10 +2949,10 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         autoRoute: true,
         alertsEnabled: false,
         gbpReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJSVPOOtpHdK0RL4r3hzRKs6g',
-        supabaseUrl: '',
-        supabaseKey: '',
+        supabaseUrl: 'https://foizvzxumgnkikxkzbcy.supabase.co',
+        supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZvaXp2enh1bWdua2lreGt6YmN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NDUyMjgsImV4cCI6MjExMzEyMTIyOH0.xVsMOD6IbFUSBokDAhcbqhG5i7jSc0bpP79VMSdQNn8',
         syncRoom: 'plainview-main',
-        cloudSyncEnabled: false,
+        cloudSyncEnabled: true,
         lastSyncedAt: null,
         activePrintInvoiceStopId: null,
         booking: { serviceIds: ['diag'], zoneId: 'std', rush: false, afterHours: false }
@@ -2957,6 +2972,11 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         if (!s.drivewaySlope) s.drivewaySlope = 'Flat / Level';
         if (!s.dvi || !Array.isArray(s.dvi.items)) s.dvi = defaultDvi();
         if (typeof s.miles !== 'number' || isNaN(s.miles)) s.miles = Number(s.miles) || 0;
+        if (typeof s.coordsVerified !== 'boolean') s.coordsVerified = false;
+        if (typeof s.normalizedAddress !== 'string') s.normalizedAddress = '';
+        if (typeof s.geocodeFailed !== 'boolean') s.geocodeFailed = false;
+        if (typeof s.lat === 'string' && s.lat !== '') s.lat = Number(s.lat);
+        if (typeof s.lng === 'string' && s.lng !== '') s.lng = Number(s.lng);
         if (!Array.isArray(s.photos)) s.photos = [];
         if (!s.timestamps) s.timestamps = {};
         if (!s.approvalStatus) s.approvalStatus = 'Scheduled';
@@ -3003,10 +3023,10 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
               if (typeof parsed.autoRoute === 'boolean') state.autoRoute = parsed.autoRoute;
               state.alertsEnabled = !!parsed.alertsEnabled;
               if (typeof parsed.gbpReviewUrl === 'string' && parsed.gbpReviewUrl.trim()) state.gbpReviewUrl = parsed.gbpReviewUrl.trim();
-              if (typeof parsed.supabaseUrl === 'string') state.supabaseUrl = parsed.supabaseUrl;
-              if (typeof parsed.supabaseKey === 'string') state.supabaseKey = parsed.supabaseKey;
+              state.supabaseUrl = (typeof parsed.supabaseUrl === 'string' && parsed.supabaseUrl.trim()) ? parsed.supabaseUrl.trim() : 'https://foizvzxumgnkikxkzbcy.supabase.co';
+              state.supabaseKey = (typeof parsed.supabaseKey === 'string' && parsed.supabaseKey.trim()) ? parsed.supabaseKey.trim() : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZvaXp2enh1bWdua2lreGt6YmN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NDUyMjgsImV4cCI6MjExMzEyMTIyOH0.xVsMOD6IbFUSBokDAhcbqhG5i7jSc0bpP79VMSdQNn8';
               if (typeof parsed.syncRoom === 'string' && parsed.syncRoom) state.syncRoom = parsed.syncRoom;
-              state.cloudSyncEnabled = !!parsed.cloudSyncEnabled;
+              state.cloudSyncEnabled = (typeof parsed.cloudSyncEnabled === 'boolean' && parsed.supabaseUrl && parsed.supabaseKey) ? parsed.cloudSyncEnabled : true;
               if (parsed.lastSyncedAt) state.lastSyncedAt = parsed.lastSyncedAt;
               state.showRouteLine = parsed.showRouteLine !== false;
               if (parsed.techPin) state.techPin = String(parsed.techPin);
@@ -3102,6 +3122,10 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         });
         return {
           stops: stopsCopy,
+          services: state.services,
+          accounts: state.accounts,
+          hours: state.hours,
+          blockedDates: state.blockedDates,
           autoRoute: state.autoRoute,
           gbpReviewUrl: state.gbpReviewUrl,
           selectedTrackerStopId: state.selectedTrackerStopId,
@@ -3111,9 +3135,14 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
       }
 
       function applyIncomingPayload(payload, sourceLabel) {
-        if (!payload || !Array.isArray(payload.stops) || !payload.stops.length) return;
+        if (!payload || typeof payload !== 'object') return;
+        if (!Array.isArray(payload.stops) && !Array.isArray(payload.services) && !Array.isArray(payload.accounts) && !payload.hours && !Array.isArray(payload.blockedDates)) return;
         applyingRemoteSync = true;
-        state.stops = payload.stops.map(normalizeStop);
+        if (Array.isArray(payload.stops)) state.stops = payload.stops.map(normalizeStop);
+        if (Array.isArray(payload.services) && payload.services.length) state.services = payload.services;
+        if (Array.isArray(payload.accounts) && payload.accounts.length) state.accounts = payload.accounts;
+        if (payload.hours && typeof payload.hours === 'object') state.hours = payload.hours;
+        if (Array.isArray(payload.blockedDates)) state.blockedDates = payload.blockedDates;
         if (typeof payload.autoRoute === 'boolean') state.autoRoute = payload.autoRoute;
         if (typeof payload.gbpReviewUrl === 'string') state.gbpReviewUrl = payload.gbpReviewUrl;
         if (payload.selectedTrackerStopId) state.selectedTrackerStopId = payload.selectedTrackerStopId;
@@ -3121,7 +3150,10 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         state.lastSyncedAt = nowLabel();
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            isTech: state.isTech, techPin: state.techPin, stops: state.stops,
+            isTech: state.isTech, techPin: state.techPin,
+            accounts: state.accounts, currentUser: state.currentUser,
+            services: state.services, hours: state.hours, blockedDates: state.blockedDates,
+            stops: state.stops,
             selectedTrackerStopId: state.selectedTrackerStopId, selectedMapStopId: state.selectedMapStopId,
             showRouteLine: state.showRouteLine, earningsIncludeActive: state.earningsIncludeActive,
             autoRoute: state.autoRoute, alertsEnabled: state.alertsEnabled, gbpReviewUrl: state.gbpReviewUrl,
@@ -3130,10 +3162,12 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
           }));
         } catch (e) { /* ignore */ }
         applyingRemoteSync = false;
+        renderBookingControls();
+        if (typeof renderAdminSettings === 'function') renderAdminSettings();
         updateSyncStatusUI();
         renderAll();
         if (sourceLabel === 'cloud') toast('Synced live from cloud');
-        else if (sourceLabel === 'code') toast('Route imported from Sync Code!');
+        else if (sourceLabel === 'code') toast('Full state imported from Sync Code!');
       }
 
       function updateSyncStatusUI() {
@@ -3142,7 +3176,7 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         var setText = document.getElementById('settingsLastSyncText');
         var toggleBtn = document.getElementById('btnToggleCloudSync');
         var isLive = state.cloudSyncEnabled && !!state.supabaseUrl && !!state.supabaseKey;
-        var label = isLive ? 'SYNCED · LIVE' : 'LOCAL';
+        var label = isLive ? 'Cloud Synced' : 'Local only · Backup recommended';
 
         if (hdrPill) {
           hdrPill.style.display = state.isTech ? 'inline-flex' : 'none';
@@ -3170,60 +3204,122 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         cloudPushTimer = setTimeout(pushToSupabase, 600);
       }
 
+      var PENDING_SYNC_QUEUE_KEY = 'pv_pending_sync_queue_v1';
+
+      function queuePendingSync(reason) {
+        try {
+          var q = JSON.parse(localStorage.getItem(PENDING_SYNC_QUEUE_KEY) || '[]');
+          if (!Array.isArray(q)) q = [];
+          q.push({ reason: String(reason || 'update'), queuedAt: new Date().toISOString() });
+          if (q.length > 20) q = q.slice(-20);
+          localStorage.setItem(PENDING_SYNC_QUEUE_KEY, JSON.stringify(q));
+        } catch (e) { /* ignore */ }
+      }
+
+      function clearPendingSyncQueue() {
+        try { localStorage.removeItem(PENDING_SYNC_QUEUE_KEY); } catch (e) { /* ignore */ }
+      }
+
+      function hasPendingSyncQueue() {
+        try {
+          var q = JSON.parse(localStorage.getItem(PENDING_SYNC_QUEUE_KEY) || '[]');
+          return Array.isArray(q) && q.length > 0;
+        } catch (e) { return false; }
+      }
+
+      function flushPendingSyncQueue() {
+        if (!hasPendingSyncQueue() || !state.cloudSyncEnabled || !state.supabaseUrl || !state.supabaseKey) {
+          return Promise.resolve(false);
+        }
+        return pushToSupabase(false).then(function (ok) {
+          if (ok) clearPendingSyncQueue();
+          return ok;
+        });
+      }
+
+      var supabasePkCol = 'room_id';
+
       function pushToSupabase(manual) {
         if (!state.supabaseUrl || !state.supabaseKey) {
           if (manual) toast('Enter Supabase URL & Anon Key first');
-          return;
+          return Promise.resolve(false);
         }
         var base = state.supabaseUrl.replace(/\/+$/, '');
-        var endpoint = base + '/rest/v1/routes';
-        var body = JSON.stringify({
-          room_id: state.syncRoom || 'plainview-main',
-          payload: getSyncPayload(true),
-          updated_at: new Date().toISOString()
-        });
-        fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': state.supabaseKey,
-            'Authorization': 'Bearer ' + state.supabaseKey,
-            'Prefer': 'resolution=merge-duplicates'
-          },
-          body: body
+        var endpoint = base + '/rest/v1/plainview_sync';
+        var roomVal = state.syncRoom || 'plainview-main';
+        function attempt(pkCol) {
+          var row = {
+            payload: getSyncPayload(true),
+            updated_at: new Date().toISOString()
+          };
+          row[pkCol] = roomVal;
+          return fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': state.supabaseKey,
+              'Authorization': 'Bearer ' + state.supabaseKey,
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify(row)
+          });
+        }
+        return attempt(supabasePkCol).then(function (r) {
+          if (r && r.status === 400 && supabasePkCol === 'room_id') {
+            supabasePkCol = 'id';
+            return attempt('id');
+          }
+          return r;
         }).then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
+          if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
           state.lastSyncedAt = nowLabel();
+          clearPendingSyncQueue();
           updateSyncStatusUI();
-          if (manual) toast('Pushed route to Supabase!');
+          if (manual) toast('Synced full state to Supabase!');
+          return true;
         }).catch(function () {
-          if (manual) toast('Cloud push blocked/failed — check Supabase URL, Key & RLS policy');
+          queuePendingSync('push-failed');
+          if (manual) toast('Cloud push failed — saved locally & queued to retry');
+          return false;
         });
       }
 
       function pullFromSupabase(manual) {
         if (!state.supabaseUrl || !state.supabaseKey) {
           if (manual) toast('Enter Supabase URL & Anon Key first');
-          return;
+          return Promise.resolve(false);
         }
         var base = state.supabaseUrl.replace(/\/+$/, '');
-        var endpoint = base + '/rest/v1/routes?room_id=eq.' + encodeURIComponent(state.syncRoom || 'plainview-main') + '&select=payload,updated_at';
-        fetch(endpoint, {
-          headers: {
-            'apikey': state.supabaseKey,
-            'Authorization': 'Bearer ' + state.supabaseKey
+        var roomVal = encodeURIComponent(state.syncRoom || 'plainview-main');
+        function attempt(pkCol) {
+          var endpoint = base + '/rest/v1/plainview_sync?' + pkCol + '=eq.' + roomVal + '&select=payload,updated_at';
+          return fetch(endpoint, {
+            headers: {
+              'apikey': state.supabaseKey,
+              'Authorization': 'Bearer ' + state.supabaseKey
+            }
+          });
+        }
+        return attempt(supabasePkCol).then(function (r) {
+          if (r && r.status === 400 && supabasePkCol === 'room_id') {
+            supabasePkCol = 'id';
+            return attempt('id');
           }
+          return r;
         }).then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
+          if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
           return r.json();
         }).then(function (rows) {
           if (rows && rows[0] && rows[0].payload) {
             applyIncomingPayload(rows[0].payload, manual ? 'cloud' : 'silent');
+            return true;
           } else if (manual) {
-            toast('No route saved in that room yet');
+            toast('No data saved in that room yet');
           }
+          return false;
         }).catch(function () {
           if (manual) toast('Cloud pull blocked/failed — check Supabase URL & Key');
+          return false;
         });
       }
 
@@ -3823,24 +3919,102 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         };
       }
 
+      function buildFullAddress(stop) {
+        if (!stop) return '';
+        var area = String(stop.area || '').trim();
+        var city = String(stop.city || '').trim();
+        if (!area) return city ? (city + ', CO') : '';
+        var low = area.toLowerCase();
+        var parts = [area];
+        if (city && low.indexOf(city.toLowerCase()) === -1) parts.push(city);
+        if (!/\bco\b|colorado/i.test(area)) parts.push('CO');
+        return parts.join(', ');
+      }
+
+      function geocodeAddress(addressStr) {
+        var query = String(addressStr || '').trim();
+        if (!query) return Promise.resolve(null);
+        var arcgisUrl = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&maxLocations=1&singleLine=' + encodeURIComponent(query);
+        return fetch(arcgisUrl).then(function (r) {
+          if (!r || !r.ok) throw new Error('arcgis-http');
+          return r.json();
+        }).then(function (data) {
+          var cand = data && Array.isArray(data.candidates) && data.candidates[0];
+          if (cand && cand.location && typeof cand.location.y === 'number' && typeof cand.location.x === 'number') {
+            return {
+              lat: cand.location.y,
+              lng: cand.location.x,
+              normalizedAddress: String(cand.address || query),
+              source: 'arcgis'
+            };
+          }
+          throw new Error('arcgis-empty');
+        }).catch(function () {
+          var nomUrl = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(query);
+          return fetch(nomUrl).then(function (r) {
+            if (!r || !r.ok) return null;
+            return r.json();
+          }).then(function (arr) {
+            var hit = Array.isArray(arr) && arr[0];
+            if (!hit) return null;
+            var lat = Number(hit.lat);
+            var lng = Number(hit.lon);
+            if (isNaN(lat) || isNaN(lng)) return null;
+            return {
+              lat: lat,
+              lng: lng,
+              normalizedAddress: String(hit.display_name || query),
+              source: 'nominatim'
+            };
+          }).catch(function () { return null; });
+        });
+      }
+
+      function ensureStopGeocoded(stop) {
+        if (!stop) return Promise.resolve(false);
+        var addr = buildFullAddress(stop);
+        if (!addr) {
+          stop.coordsVerified = false;
+          stop.geocodeFailed = true;
+          return Promise.resolve(false);
+        }
+        return geocodeAddress(addr).then(function (res) {
+          if (res && typeof res.lat === 'number' && typeof res.lng === 'number' && !isNaN(res.lat) && !isNaN(res.lng)) {
+            stop.lat = res.lat;
+            stop.lng = res.lng;
+            stop.coordsVerified = true;
+            stop.geocodeFailed = false;
+            stop.normalizedAddress = res.normalizedAddress || addr;
+            saveState();
+            return true;
+          }
+          stop.coordsVerified = false;
+          stop.geocodeFailed = true;
+          saveState();
+          return false;
+        });
+      }
+
       function getCoordsForStop(stop, offsetIdx) {
         var key = 'Wheat Ridge';
-        var c = (stop.city || '').toLowerCase();
+        var c = ((stop && stop.city) || '').toLowerCase();
         if (c.indexOf('arvada') !== -1) key = 'Arvada';
         else if (c.indexOf('lakewood') !== -1) key = 'Lakewood';
         else if (c.indexOf('golden') !== -1) key = 'Golden';
-        else if (c.indexOf('evergreen') !== -1 || (stop.zone || '').indexOf('C') !== -1) key = 'Evergreen';
+        else if (c.indexOf('evergreen') !== -1 || ((stop && stop.zone) || '').indexOf('C') !== -1) key = 'Evergreen';
+        if (stop && stop.coordsVerified === true && typeof stop.lat === 'number' && typeof stop.lng === 'number' && !isNaN(stop.lat) && !isNaN(stop.lng)) {
+          return { lat: stop.lat, lng: stop.lng, hub: key, verified: true };
+        }
         var base = HUB_COORDS[key];
-        // Tiny deterministic jitter if multiple stops share a city
         var jLat = ((offsetIdx % 3) - 1) * 0.008;
         var jLng = (((Math.floor(offsetIdx / 2)) % 3) - 1) * 0.010;
-        return { lat: base.lat + (offsetIdx > 0 ? jLat : 0), lng: base.lng + (offsetIdx > 0 ? jLng : 0), hub: key };
+        return { lat: base.lat + (offsetIdx > 0 ? jLat : 0), lng: base.lng + (offsetIdx > 0 ? jLng : 0), hub: key, verified: false };
       }
 
       function buildGoogleMapsMultiStopUrl() {
         if (!state.stops.length) return 'https://www.google.com/maps';
         var locs = state.stops.map(function (s) {
-          return encodeURIComponent(s.area + ', ' + s.city + ', CO');
+          return encodeURIComponent(buildFullAddress(s));
         });
         var origin = locs[0];
         var dest = locs[locs.length - 1];
@@ -4184,6 +4358,25 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         document.getElementById('navHud').classList.add('open');
         updateGpsButtons();
         renderHud();
+        if (!stop.coordsVerified) {
+          var warnEl = document.getElementById('hudGeocodeWarn');
+          if (warnEl) {
+            warnEl.style.display = 'block';
+            warnEl.textContent = 'Locating exact street address…';
+          }
+          ensureStopGeocoded(stop).then(function (ok) {
+            if (state.navStopId !== stop.id) return;
+            renderHud();
+            if (state.activeTab === 'map') renderTechMap();
+            if (!ok) {
+              var w = document.getElementById('hudGeocodeWarn');
+              if (w) {
+                w.style.display = 'block';
+                w.textContent = 'Address not located — verify street address or tap Google/Apple/Waze';
+              }
+            }
+          });
+        }
 
         var origin = getOriginLatLng();
         var dest = getCoordsForStop(stop, 0);
@@ -4288,12 +4481,31 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
           }).join('');
         }
 
-        // Exact lat/lng external turn-by-turn navigation handoff links
-        var llStr = dest.lat.toFixed(5) + ',' + dest.lng.toFixed(5);
-        document.getElementById('hudExtGoogle').href = 'https://www.google.com/maps/dir/?api=1&destination=' + llStr + '&travelmode=driving&dir_action=navigate';
-        document.getElementById('hudExtWaze').href = 'https://waze.com/ul?ll=' + llStr + '&navigate=yes';
-        document.getElementById('hudExtWaze').setAttribute('data-waze-ll', llStr);
-        document.getElementById('hudExtApple').href = 'https://maps.apple.com/?daddr=' + llStr + '&dirflg=d';
+        var warnEl = document.getElementById('hudGeocodeWarn');
+        if (warnEl) {
+          if (dest.verified) {
+            warnEl.style.display = 'none';
+            warnEl.textContent = '';
+          } else {
+            warnEl.style.display = 'block';
+            warnEl.textContent = 'Address not located — verify street address or tap Google/Apple/Waze';
+          }
+        }
+        // External turn-by-turn navigation handoff: exact lat/lng when verified, full encoded street address otherwise
+        var fullAddr = buildFullAddress(stop);
+        var encAddr = encodeURIComponent(fullAddr);
+        if (dest.verified) {
+          var llStr = dest.lat.toFixed(5) + ',' + dest.lng.toFixed(5);
+          document.getElementById('hudExtGoogle').href = 'https://www.google.com/maps/dir/?api=1&destination=' + llStr + '&travelmode=driving&dir_action=navigate';
+          document.getElementById('hudExtWaze').href = 'https://waze.com/ul?ll=' + llStr + '&navigate=yes';
+          document.getElementById('hudExtWaze').setAttribute('data-waze-ll', llStr);
+          document.getElementById('hudExtApple').href = 'https://maps.apple.com/?daddr=' + llStr + '&dirflg=d';
+        } else {
+          document.getElementById('hudExtGoogle').href = 'https://www.google.com/maps/dir/?api=1&destination=' + encAddr + '&travelmode=driving&dir_action=navigate';
+          document.getElementById('hudExtWaze').href = 'https://waze.com/ul?q=' + encAddr + '&navigate=yes';
+          document.getElementById('hudExtWaze').setAttribute('data-waze-ll', '');
+          document.getElementById('hudExtApple').href = 'https://maps.apple.com/?daddr=' + encAddr + '&dirflg=d';
+        }
 
         // Render HUD Map (Leaflet real road polyline or SVG fallback)
         var lDiv = document.getElementById('hudLeafletMap');
@@ -6194,6 +6406,14 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         else if (act === 'map') switchTab('map');
         else if (act === 'tracker') switchTab('tracker');
         else if (act === 'new-job') openModal('newStopModal');
+        else if (act === 'sync-now') {
+          if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
+            flushPendingSyncQueue().then(function () { return pullFromSupabase(true); });
+          } else {
+            openSettingsTab('general');
+            toast('Connect Supabase Cloud Sync in Settings to sync across devices');
+          }
+        }
         else if (act === 'optimize') optimizeRoute();
         else if (act === 'end-route') openEndRouteModal(false);
         else if (act === 'settings') openSettingsTab('general');
@@ -6217,6 +6437,9 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
           var roleLbl = acct.role === 'owner' ? 'Owner Console' : 'Tech Console';
           showTechviewSplash('Welcome, ' + acct.name + ' — ' + roleLbl + '…', 1050, function () {
             saveState(); renderAll(); switchTab('dispatch');
+            if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
+              flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
+            }
             toast('Signed in as ' + acct.name + ' (' + (acct.role === 'owner' ? 'Owner' : 'Tech') + ')');
             try { if (acct.role === 'owner' && !localStorage.getItem('pv_onboarded')) openModal('techOnboardingModal'); } catch (ignore) {}
           });
@@ -7075,7 +7298,7 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         var name = document.getElementById('bookName').value.trim();
         var phone = document.getElementById('bookPhone').value.trim();
         var city = document.getElementById('bookCity').value.trim();
-        var area = document.getElementById('bookCrossStreet').value.trim() || (city + ' area');
+        var area = document.getElementById('bookCrossStreet').value.trim();
         var vehicle = document.getElementById('bookVehicle').value.trim();
         var vin = document.getElementById('bookVinInput').value.trim().toUpperCase();
         var date = document.getElementById('bookDate').value || todayISO();
@@ -7083,7 +7306,7 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         var notes = document.getElementById('bookNotes').value.trim();
         var wcStore = document.getElementById('bookWillCallStore').value || NO_STORE_LABEL;
         var wcConf = document.getElementById('bookWillCallConf').value.trim();
-        if (!name || !phone || !city || !vehicle) { toast('Fill in name, phone, city, and vehicle'); return; }
+        if (!name || !phone || !city || !area || !vehicle) { toast('Fill in name, phone, city, full street address, and vehicle'); return; }
 
         var lineItems = calc.selectedServices.map(function (s) { return { desc: s.name, type: 'Labor', amount: s.rate }; });
         if (calc.afterHoursAdd > 0) lineItems.push({ desc: 'After-Hours Multiplier (1.35× labor)', type: 'Multiplier', amount: calc.afterHoursAdd });
@@ -7126,9 +7349,24 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
         var lkpInp = document.getElementById('trackerLookupInput');
         if (lkpInp) lkpInp.value = newInvNum;
         saveState();
+        var bookedStop = state.stops[state.stops.length - 1];
+        if (bookedStop) { ensureStopGeocoded(bookedStop).then(function () { if (state.activeTab === 'map') renderTechMap(); }); }
         broadcastLocalSync();
+        var confirmNoteEl = document.getElementById('bookingConfirmSyncNote');
         if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey && typeof pushToSupabase === 'function') {
-          pushToSupabase(false);
+          pushToSupabase(false).then(function (ok) {
+            if (!ok) {
+              queuePendingSync('booking-' + newInvNum);
+              toast('Request saved locally — tap Text Cam to confirm right away.');
+              if (confirmNoteEl) confirmNoteEl.textContent = 'Saved locally (offline/retry queued) — tap Text Cam below to confirm.';
+            } else {
+              toast('Request sent online — awaiting tech confirmation.');
+              if (confirmNoteEl) confirmNoteEl.textContent = "Synced online — Cam's Techview queue has your request.";
+            }
+          });
+        } else {
+          queuePendingSync('booking-' + newInvNum);
+          if (confirmNoteEl) confirmNoteEl.textContent = 'Saved on this device — tap Text Cam below to confirm your slot.';
         }
         this.reset();
         document.getElementById('bookDate').value = todayISO();
@@ -7184,7 +7422,9 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
           window: 'TBD / Walk-In', date: date, returnParts: false, signatureData: null, signedAt: null
         });
         if (state.autoRoute) autoSequencePendingStops();
-        saveState(); this.reset(); closeModal('newStopModal'); renderAll();
+        saveState();
+        var addedStop = state.stops[state.stops.length - 1];
+        if (addedStop) { ensureStopGeocoded(addedStop).then(function () { if (state.activeTab === 'map') renderTechMap(); }); } this.reset(); closeModal('newStopModal'); renderAll();
         toast('Walk-in stop added to route');
       });
 
@@ -7221,6 +7461,23 @@ create policy "anon_rw" on routes for all using (true) with check (true);</div>
       renderBookingControls();
       updateSyncStatusUI();
       startCloudPolling();
+      window.addEventListener('online', function () {
+        if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
+          flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
+        }
+      });
+      window.addEventListener('focus', function () {
+        if (state.isTech && state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
+          flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
+        }
+      });
+      if (typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible' && state.isTech && state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
+            flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
+          }
+        });
+      }
       switchTab(state.isTech ? 'dispatch' : 'home');
     })();
   </script>
