@@ -1,6 +1,6 @@
-const CACHE_NAME = 'plainview-auto-v1';
+const CACHE_NAME = 'plainview-auto-v2';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon.svg'];
-const API_HOSTS = ['router.project-osrm.org', 'api.open-meteo.com', 'vpic.nhtsa.dot.gov', 'supabase.co'];
+const API_HOSTS = ['router.project-osrm.org', 'api.open-meteo.com', 'vpic.nhtsa.dot.gov', 'supabase.co', 'geocode.arcgis.com', 'nominatim.openstreetmap.org'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -22,12 +22,30 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Never cache external APIs (Supabase, OSRM, geocoders, weather, VIN)
   if (API_HOSTS.some((h) => url.hostname.includes(h))) {
+    event.respondWith(fetch(req));
+    return;
+  }
+
+  // Network-first for HTML navigation & index.html so updates go live immediately
+  const accept = req.headers.get('accept') || '';
+  const isHtmlNav = req.mode === 'navigate' || accept.includes('text/html') || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  if (isHtmlNav) {
     event.respondWith(
-      fetch(req).catch(() => caches.match(req))
+      fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+        }
+        return res;
+      }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
     );
     return;
   }
+
+  // Stale-while-revalidate for static icons/manifest
   event.respondWith(
     caches.match(req).then((cached) => {
       const fetchPromise = fetch(req).then((res) => {

@@ -2074,7 +2074,7 @@
             <span style="color:#9CC4E0;">Privacy note: Public <strong>Book</strong> never displays other customers' names, phones, or addresses &mdash; only slot availability times.</span>
           </div>
           <div class="sync-sql" id="supabaseSqlBlock">create table if not exists plainview_sync (
-  room_id text primary key,
+  id text primary key,
   payload jsonb not null default '{}'::jsonb,
   updated_at timestamptz default now()
 );
@@ -3135,6 +3135,9 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       }
 
       function applyIncomingPayload(payload, sourceLabel) {
+        if (typeof payload === 'string') {
+          try { payload = JSON.parse(payload); } catch (e) { return; }
+        }
         if (!payload || typeof payload !== 'object') return;
         if (!Array.isArray(payload.stops) && !Array.isArray(payload.services) && !Array.isArray(payload.accounts) && !payload.hours && !Array.isArray(payload.blockedDates)) return;
         applyingRemoteSync = true;
@@ -3237,47 +3240,42 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         });
       }
 
-      var supabasePkCol = 'room_id';
-
       function pushToSupabase(manual) {
         if (!state.supabaseUrl || !state.supabaseKey) {
           if (manual) toast('Enter Supabase URL & Anon Key first');
           return Promise.resolve(false);
         }
         var base = state.supabaseUrl.replace(/\/+$/, '');
-        var endpoint = base + '/rest/v1/plainview_sync';
         var roomVal = state.syncRoom || 'plainview-main';
-        function attempt(pkCol) {
-          var row = {
-            payload: getSyncPayload(true),
-            updated_at: new Date().toISOString()
-          };
-          row[pkCol] = roomVal;
-          return fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': state.supabaseKey,
-              'Authorization': 'Bearer ' + state.supabaseKey,
-              'Prefer': 'resolution=merge-duplicates'
-            },
-            body: JSON.stringify(row)
-          });
-        }
-        return attempt(supabasePkCol).then(function (r) {
-          if (r && r.status === 400 && supabasePkCol === 'room_id') {
-            supabasePkCol = 'id';
-            return attempt('id');
-          }
-          return r;
+        var endpoint = base + '/rest/v1/plainview_sync?on_conflict=id';
+        var body = JSON.stringify({
+          id: roomVal,
+          payload: getSyncPayload(true),
+          updated_at: new Date().toISOString()
+        });
+        return fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': state.supabaseKey,
+            'Authorization': 'Bearer ' + state.supabaseKey,
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: body
         }).then(function (r) {
-          if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+          if (!r || !r.ok) {
+            return (r && r.text ? r.text() : Promise.resolve('')).then(function (errTxt) {
+              console.warn('[Plainview Sync] Push HTTP error', r && r.status, errTxt);
+              throw new Error('HTTP ' + (r && r.status));
+            });
+          }
           state.lastSyncedAt = nowLabel();
           clearPendingSyncQueue();
           updateSyncStatusUI();
           if (manual) toast('Synced full state to Supabase!');
           return true;
-        }).catch(function () {
+        }).catch(function (err) {
+          console.warn('[Plainview Sync] Push failed:', err);
           queuePendingSync('push-failed');
           if (manual) toast('Cloud push failed — saved locally & queued to retry');
           return false;
@@ -3291,33 +3289,36 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         }
         var base = state.supabaseUrl.replace(/\/+$/, '');
         var roomVal = encodeURIComponent(state.syncRoom || 'plainview-main');
-        function attempt(pkCol) {
-          var endpoint = base + '/rest/v1/plainview_sync?' + pkCol + '=eq.' + roomVal + '&select=payload,updated_at';
-          return fetch(endpoint, {
-            headers: {
-              'apikey': state.supabaseKey,
-              'Authorization': 'Bearer ' + state.supabaseKey
-            }
-          });
-        }
-        return attempt(supabasePkCol).then(function (r) {
-          if (r && r.status === 400 && supabasePkCol === 'room_id') {
-            supabasePkCol = 'id';
-            return attempt('id');
+        var endpoint = base + '/rest/v1/plainview_sync?id=eq.' + roomVal + '&select=id,payload,updated_at';
+        return fetch(endpoint, {
+          headers: {
+            'apikey': state.supabaseKey,
+            'Authorization': 'Bearer ' + state.supabaseKey
           }
-          return r;
         }).then(function (r) {
-          if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+          if (!r || !r.ok) {
+            return (r && r.text ? r.text() : Promise.resolve('')).then(function (errTxt) {
+              console.warn('[Plainview Sync] Pull HTTP error', r && r.status, errTxt);
+              throw new Error('HTTP ' + (r && r.status));
+            });
+          }
           return r.json();
         }).then(function (rows) {
           if (rows && rows[0] && rows[0].payload) {
-            applyIncomingPayload(rows[0].payload, manual ? 'cloud' : 'silent');
-            return true;
+            var incoming = rows[0].payload;
+            if (typeof incoming === 'string') {
+              try { incoming = JSON.parse(incoming); } catch (e) { incoming = null; }
+            }
+            if (incoming && typeof incoming === 'object') {
+              applyIncomingPayload(incoming, manual ? 'cloud' : 'silent');
+              return true;
+            }
           } else if (manual) {
             toast('No data saved in that room yet');
           }
           return false;
-        }).catch(function () {
+        }).catch(function (err) {
+          console.warn('[Plainview Sync] Pull failed:', err);
           if (manual) toast('Cloud pull blocked/failed — check Supabase URL & Key');
           return false;
         });
@@ -6075,7 +6076,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
               '    <button type="button" class="btn btn-primary btn-xs" id="btnCopyBookedJobId" data-job-id="' + esc(stop.invoiceNum || stop.id) + '" style="min-height:36px; padding:0 12px;">Copy Job ID</button>' +
               '  </div>' +
               '  <div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-              '    <a class="btn btn-emerald btn-xs" href="sms:+15129817147?body=' + smsBody + '" style="flex:1; min-height:38px;">Text Cam (Urgent)</a>' +
+              '    <a class="btn btn-emerald btn-xs" href="sms:+15129817147?body=' + smsBody + '" style="flex:1; min-height:38px;">Text Tech (Urgent)</a>' +
               '    <a class="btn btn-secondary btn-xs" href="tel:+15129817147" style="flex:1; min-height:38px;">Call (512) 981-7147</a>' +
               '  </div>' +
               '</div>';
@@ -7357,8 +7358,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           pushToSupabase(false).then(function (ok) {
             if (!ok) {
               queuePendingSync('booking-' + newInvNum);
-              toast('Request saved locally — tap Text Cam to confirm right away.');
-              if (confirmNoteEl) confirmNoteEl.textContent = 'Saved locally (offline/retry queued) — tap Text Cam below to confirm.';
+              toast('Request saved locally — tap Text Tech to confirm right away.');
+              if (confirmNoteEl) confirmNoteEl.textContent = 'Saved locally (offline/retry queued) — tap Text Tech below to confirm.';
             } else {
               toast('Request sent online — awaiting tech confirmation.');
               if (confirmNoteEl) confirmNoteEl.textContent = "Synced online — Cam's Techview queue has your request.";
@@ -7366,7 +7367,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           });
         } else {
           queuePendingSync('booking-' + newInvNum);
-          if (confirmNoteEl) confirmNoteEl.textContent = 'Saved on this device — tap Text Cam below to confirm your slot.';
+          if (confirmNoteEl) confirmNoteEl.textContent = 'Saved on this device — tap Text Tech below to confirm your slot.';
         }
         this.reset();
         document.getElementById('bookDate').value = todayISO();
