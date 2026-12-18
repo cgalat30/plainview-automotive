@@ -1140,7 +1140,11 @@
     .tech-drawer-title { font-size: 14px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; }
     .tech-drawer-sub { font-size: 11px; color: var(--accent); font-weight: 700; }
     .tech-drawer-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-        /* Service Area Zones & Out-of-Area Notice */
+        /* Multi-Driver Split Route Banner & Chip */
+    .split-route-banner { display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:linear-gradient(135deg, rgba(46,111,153,0.22), rgba(16,185,129,0.16)); border:1px solid rgba(86,152,194,0.65); border-radius:12px; padding:11px 14px; margin-bottom:12px; color:#F8FAFC; font-size:13px; box-shadow:0 8px 24px rgba(0,0,0,0.32); }
+    .split-route-banner strong { color:#FFFFFF; }
+    .driver-assign-chip { display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(86,152,194,0.18); border:1px solid rgba(86,152,194,0.45); color:#BAE6FD; margin-left:6px; }
+    /* Service Area Zones & Out-of-Area Notice */
     .sa-badge { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:999px; margin-top:7px; }
     .sa-badge.ok { background:rgba(16,185,129,0.14); color:#6EE7B7; border:1px solid rgba(16,185,129,0.45); }
     .sa-badge.blocked { background:rgba(245,158,11,0.14); color:#FDE68A; border:1px solid rgba(245,158,11,0.45); }
@@ -1670,7 +1674,7 @@
       </div>
 
       <div class="section-bar">
-        <div class="section-title">West Metro Soft-Launch Route</div>
+        <div class="section-title">Route Details</div>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <button type="button" class="auto-route-pill on" id="btnAutoRouteQueue">Auto-Route: ON</button>
           <button type="button" class="btn btn-amber btn-sm" id="btnOptimizeRouteQueue" style="min-height:36px;">Optimize Route</button>
@@ -1683,6 +1687,14 @@
         <button type="button" class="filter-chip" data-filter="pending" id="filterChipPending">Pending (0)</button>
         <button type="button" class="filter-chip" data-filter="active">Active</button>
         <button type="button" class="filter-chip" data-filter="done">Done</button>
+        <button type="button" class="filter-chip" data-filter="mine" id="filterChipMine">My Stops</button>
+      </div>
+      <div class="split-route-banner" id="splitRouteBanner" role="alert">
+        <div id="splitRouteBannerText"><strong>Another driver is available</strong></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-emerald btn-sm" id="btnSplitRouteYes">Split Route</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnSplitRouteNo">Keep Solo</button>
+        </div>
       </div>
       <div class="stop-list" id="dispatchList"></div>
 
@@ -3150,6 +3162,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         blockedDates: [],
         dvirLog: null,
         serviceArea: null,
+        activeDrivers: [],
         activeAdminTab: 'general',
         activeTab: 'home',
         stops: [],
@@ -3190,6 +3203,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (typeof s.techRole !== 'string') s.techRole = '';
         if (typeof s.techPhone !== 'string') s.techPhone = '';
         if (typeof s.techUpdatedAt !== 'string') s.techUpdatedAt = '';
+        if (typeof s.assignedTechId !== 'string') s.assignedTechId = '';
+        if (typeof s.assignedTechName !== 'string') s.assignedTechName = '';
         if (!s.paymentStatus) s.paymentStatus = 'Unpaid';
         if (!s.paymentMethod) s.paymentMethod = s.paymentStatus === 'Paid' ? 'Square Card' : (s.paymentStatus === 'Square Invoice Sent' ? 'Square Invoice' : 'Unpaid');
         if (typeof s.squareUrl !== 'string') s.squareUrl = '';
@@ -3248,6 +3263,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
               if (Array.isArray(parsed.blockedDates)) state.blockedDates = parsed.blockedDates;
               if (parsed.dvirLog && typeof parsed.dvirLog === 'object') state.dvirLog = parsed.dvirLog;
               if (parsed.serviceArea && typeof parsed.serviceArea === 'object' && Array.isArray(parsed.serviceArea.zones)) state.serviceArea = parsed.serviceArea;
+              if (Array.isArray(parsed.activeDrivers)) state.activeDrivers = getConfirmedOnlineDrivers(parsed.activeDrivers);
               state.earningsIncludeActive = !!parsed.earningsIncludeActive;
               if (typeof parsed.autoRoute === 'boolean') state.autoRoute = parsed.autoRoute;
               state.alertsEnabled = !!parsed.alertsEnabled;
@@ -3288,6 +3304,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
             blockedDates: state.blockedDates,
             dvirLog: state.dvirLog || null,
             serviceArea: state.serviceArea || defaultServiceArea(),
+            activeDrivers: getConfirmedOnlineDrivers(state.activeDrivers || []),
             stops: state.stops,
             selectedTrackerStopId: state.selectedTrackerStopId,
             selectedMapStopId: state.selectedMapStopId,
@@ -3359,6 +3376,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           blockedDates: state.blockedDates,
           dvirLog: state.dvirLog || null,
           serviceArea: state.serviceArea || defaultServiceArea(),
+          activeDrivers: getConfirmedOnlineDrivers(state.activeDrivers || []),
           autoRoute: state.autoRoute,
           gbpReviewUrl: state.gbpReviewUrl,
           selectedTrackerStopId: state.selectedTrackerStopId,
@@ -3381,11 +3399,13 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         if (Array.isArray(payload.blockedDates)) state.blockedDates = payload.blockedDates;
         if (payload.dvirLog && typeof payload.dvirLog === 'object') state.dvirLog = payload.dvirLog;
         if (payload.serviceArea && typeof payload.serviceArea === 'object' && Array.isArray(payload.serviceArea.zones)) state.serviceArea = payload.serviceArea;
+        if (Array.isArray(payload.activeDrivers)) state.activeDrivers = getConfirmedOnlineDrivers(payload.activeDrivers);
         if (typeof payload.autoRoute === 'boolean') state.autoRoute = payload.autoRoute;
         if (typeof payload.gbpReviewUrl === 'string') state.gbpReviewUrl = payload.gbpReviewUrl;
         if (payload.selectedTrackerStopId) state.selectedTrackerStopId = payload.selectedTrackerStopId;
         if (payload.selectedMapStopId) state.selectedMapStopId = payload.selectedMapStopId;
         state.lastSyncedAt = nowLabel();
+        if (typeof checkSplitRoutePrompt === 'function') { try { checkSplitRoutePrompt(); } catch (e) {} }
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             isTech: state.isTech, techPin: state.techPin,
@@ -5203,6 +5223,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         closeTechDrawer();
         if (state.isTech) {
           hideTechviewSplash();
+          unregisterActiveDriver();
+          setPwaLaunchMode('client');
           state.isTech = false;
           state.currentUser = null;
           state.activeTab = 'home';
@@ -5506,6 +5528,10 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           if (activeFilter === 'pending') return s.approvalStatus === 'Pending';
           if (activeFilter === 'active') return s.approvalStatus !== 'Pending' && s.approvalStatus !== 'Declined' && s.statusIndex < 6;
           if (activeFilter === 'done') return s.statusIndex >= 6 || s.approvalStatus === 'Declined';
+          if (activeFilter === 'mine') {
+            var me = getActiveAccount();
+            return (s.assignedTechId && s.assignedTechId === me.id) || (s.assignedTechName && s.assignedTechName === me.name);
+          }
           return s.approvalStatus !== 'Declined';
         });
         if (!visibleStops.length) {
@@ -5539,6 +5565,8 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           var isCurrentActive = stop.statusIndex >= 2 && stop.statusIndex < 6;
           var pct = Math.round(((stop.statusIndex + 1) / STATUSES.length) * 100);
           var fillCls = isComplete ? 'emerald' : (isAction ? 'amber' : '');
+          var activeDrvCount = getConfirmedOnlineDrivers(state.activeDrivers || []).length;
+          var assignChipHtml = (activeDrvCount > 1 && stop.assignedTechName) ? ('<span class="driver-assign-chip">Assigned: ' + esc(stop.assignedTechName) + '</span>') : '';
           var cardCls = 'stop-card' + (isComplete ? ' is-complete' : (isAction ? ' is-action' : (isCurrentActive ? ' is-active' : '')));
           var nextStatus = stop.statusIndex < 6 ? STATUSES[stop.statusIndex + 1] : null;
           var telDigits = stop.phone.replace(/\D/g, '');
@@ -5550,7 +5578,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           var focusCls = (stop.id === state.selectedMapStopId && state.isTech) ? ' is-map-focused' : '';
           html += '<article class="' + cardCls + focusCls + '" data-stop-card-id="' + esc(stop.id) + '">';
           html += '  <div class="stop-top">';
-          html += '    <div class="stop-meta-row">';
+          html += '    <div class="stop-meta-row">' + assignChipHtml;
           html += '      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">';
           html += '        <span class="stop-num">Stop ' + (idx + 1) + ' · ' + esc(stop.city) + ' (' + esc(stop.zone) + ')</span>';
           html += '        <span class="reorder-btns">';
@@ -6164,6 +6192,346 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       }
 
 
+
+
+
+      var DEFAULT_APP_TITLE = 'Plainview Automotive LLC — Mobile Auto Repair | West Metro & Denver';
+      var DEFAULT_APPLE_TITLE = 'Plainview';
+      var ORIGINAL_MANIFEST_HREF = '';
+
+      function getCleanBaseUrl() {
+        try {
+          return window.location.origin + window.location.pathname;
+        } catch (e) {
+          return './';
+        }
+      }
+
+      function isTechviewLaunchMode() {
+        try {
+          var sp = new URLSearchParams(window.location.search || '');
+          return sp.get('mode') === 'techview' || window.location.hash === '#techview';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setPwaLaunchMode(mode) {
+        var metaApple = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+        var manifestLink = document.querySelector('link[rel="manifest"]');
+        if (manifestLink && !ORIGINAL_MANIFEST_HREF) {
+          ORIGINAL_MANIFEST_HREF = manifestLink.getAttribute('href') || './manifest.json';
+        }
+        var baseUrl = getCleanBaseUrl();
+        if (mode === 'techview') {
+          try {
+            if (window.history && window.history.replaceState && /^https?:/.test(window.location.protocol)) {
+              window.history.replaceState(null, '', baseUrl + '?mode=techview');
+            }
+          } catch (e) {}
+          if (metaApple) metaApple.setAttribute('content', 'Techview');
+          document.title = 'Techview — Plainview Dispatch';
+          if (manifestLink) {
+            var tvStart = /^https?:/.test(window.location.protocol) ? (baseUrl + '?mode=techview') : './?mode=techview';
+            var tvManifest = {
+              name: 'Techview',
+              short_name: 'Techview',
+              start_url: tvStart,
+              scope: /^https?:/.test(window.location.protocol) ? baseUrl.replace(/[^/]*$/, '') : './',
+              display: 'standalone',
+              background_color: '#14191F',
+              theme_color: '#14191F',
+              orientation: 'any'
+            };
+            manifestLink.setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(tvManifest)));
+          }
+        } else {
+          try {
+            if (window.history && window.history.replaceState && /^https?:/.test(window.location.protocol)) {
+              window.history.replaceState(null, '', baseUrl);
+            }
+          } catch (e) {}
+          if (metaApple) metaApple.setAttribute('content', DEFAULT_APPLE_TITLE);
+          document.title = DEFAULT_APP_TITLE;
+          if (manifestLink) {
+            var restoreHref = /^https?:/.test(window.location.protocol) ? './manifest.json' : (ORIGINAL_MANIFEST_HREF || './manifest.json');
+            manifestLink.setAttribute('href', restoreHref);
+          }
+        }
+      }
+
+      function handleLaunchModeOnBoot() {
+        if (isTechviewLaunchMode()) {
+          if (state.isTech) {
+            setPwaLaunchMode('techview');
+            registerActiveDriver();
+            switchTab('dispatch');
+            return 'dispatch';
+          } else {
+            showTechviewSplash('Opening Techview…', 900, function () {
+              openModal('techLoginModal');
+            });
+            return 'login';
+          }
+        }
+        if (state.isTech) {
+          setPwaLaunchMode('techview');
+        }
+        return 'client';
+      }
+
+      var ACTIVE_DRIVER_WINDOW_MS = 3 * 60 * 1000;
+      var dismissedSplitDrivers = {};
+      var pendingSplitCandidate = null;
+      var pvBroadcast = null;
+      try {
+        if (typeof BroadcastChannel === 'function') {
+          pvBroadcast = new BroadcastChannel('plainview_sync_channel');
+          pvBroadcast.onmessage = function (ev) {
+            if (ev && ev.data && ev.data.type === 'drivers-updated' && Array.isArray(ev.data.activeDrivers)) {
+              state.activeDrivers = getConfirmedOnlineDrivers(ev.data.activeDrivers);
+              checkSplitRoutePrompt();
+              renderAll();
+            }
+          };
+        }
+      } catch (e) {}
+
+      function getDeviceId() {
+        try {
+          var existing = sessionStorage.getItem('pv_device_id');
+          if (existing) return existing;
+          var fresh = 'dev-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+          sessionStorage.setItem('pv_device_id', fresh);
+          return fresh;
+        } catch (e) {
+          if (!state._memDeviceId) state._memDeviceId = 'dev-' + Math.random().toString(36).slice(2, 10);
+          return state._memDeviceId;
+        }
+      }
+
+      function getConfirmedOnlineDrivers(list, nowTs) {
+        var now = (typeof nowTs === 'number' && isFinite(nowTs)) ? nowTs : Date.now();
+        return (Array.isArray(list) ? list : []).filter(function (d) {
+          if (!d || typeof d !== 'object' || !d.deviceId) return false;
+          var seen = Number(d.lastSeenAt || 0);
+          if (!seen || !isFinite(seen)) return false;
+          return (now - seen) <= ACTIVE_DRIVER_WINDOW_MS && (now - seen) >= -60000;
+        });
+      }
+
+      function getDriverLiveGps() {
+        if (state.liveGps && typeof state.liveGps.lat === 'number' && typeof state.liveGps.lng === 'number') {
+          return { lat: state.liveGps.lat, lng: state.liveGps.lng, gpsLive: true };
+        }
+        return { lat: null, lng: null, gpsLive: false };
+      }
+
+      function registerActiveDriver() {
+        if (!state.isTech) return;
+        var acct = getActiveAccount();
+        var devId = getDeviceId();
+        var now = Date.now();
+        var gps = getDriverLiveGps();
+        var list = getConfirmedOnlineDrivers(state.activeDrivers || [], now);
+        var existing = list.find(function (d) { return d.deviceId === devId; });
+        if (existing) {
+          existing.id = acct.id;
+          existing.name = acct.name;
+          existing.role = acct.role;
+          existing.lastSeenAt = now;
+          if (gps.gpsLive) { existing.lat = gps.lat; existing.lng = gps.lng; existing.gpsLive = true; }
+        } else {
+          list.push({
+            id: acct.id,
+            name: acct.name,
+            role: acct.role,
+            deviceId: devId,
+            loggedInAt: now,
+            lastSeenAt: now,
+            lat: gps.lat,
+            lng: gps.lng,
+            gpsLive: gps.gpsLive
+          });
+        }
+        state.activeDrivers = list;
+        if (pvBroadcast) { try { pvBroadcast.postMessage({ type: 'drivers-updated', activeDrivers: list }); } catch (e) {} }
+        saveState();
+        checkSplitRoutePrompt();
+      }
+
+      function unregisterActiveDriver() {
+        var devId = getDeviceId();
+        state.activeDrivers = getConfirmedOnlineDrivers(state.activeDrivers || []).filter(function (d) { return d.deviceId !== devId; });
+        pendingSplitCandidate = null;
+        var banner = document.getElementById('splitRouteBanner');
+        if (banner) banner.style.display = 'none';
+        if (pvBroadcast) { try { pvBroadcast.postMessage({ type: 'drivers-updated', activeDrivers: state.activeDrivers }); } catch (e) {} }
+      }
+
+      function getStopCoordsForRouting(stop) {
+        if (stop && typeof stop.lat === 'number' && typeof stop.lng === 'number' && isFinite(stop.lat) && isFinite(stop.lng)) {
+          return { lat: stop.lat, lng: stop.lng };
+        }
+        if (stop && stop.city && typeof CITY_COORDS === 'object' && CITY_COORDS[stop.city]) {
+          return { lat: CITY_COORDS[stop.city].lat, lng: CITY_COORDS[stop.city].lng };
+        }
+        return (typeof HUB_COORDS === 'object' && HUB_COORDS['Wheat Ridge'])
+          ? { lat: HUB_COORDS['Wheat Ridge'].lat, lng: HUB_COORDS['Wheat Ridge'].lng }
+          : { lat: 39.7795, lng: -105.1135 };
+      }
+
+      function getDriverAnchorCoords(driver, assignedStops) {
+        if (driver && typeof driver.lat === 'number' && typeof driver.lng === 'number' && isFinite(driver.lat) && isFinite(driver.lng)) {
+          return { lat: driver.lat, lng: driver.lng, source: 'gps' };
+        }
+        if (Array.isArray(assignedStops) && assignedStops.length) {
+          var sLat = 0, sLng = 0;
+          assignedStops.forEach(function (st) {
+            var c = getStopCoordsForRouting(st);
+            sLat += c.lat; sLng += c.lng;
+          });
+          return { lat: sLat / assignedStops.length, lng: sLng / assignedStops.length, source: 'route' };
+        }
+        var hub = (typeof HUB_COORDS === 'object' && HUB_COORDS['Wheat Ridge']) ? HUB_COORDS['Wheat Ridge'] : { lat: 39.7795, lng: -105.1135 };
+        return { lat: hub.lat, lng: hub.lng, source: 'hub' };
+      }
+
+      function pickBestDriverForStop(stop, drivers, assignedMap) {
+        var online = getConfirmedOnlineDrivers(drivers || state.activeDrivers || []);
+        if (!online.length) return null;
+        if (online.length === 1) return online[0];
+        var stopPt = getStopCoordsForRouting(stop);
+        var best = online[0];
+        var bestCost = Infinity;
+        var wc = (stop && stop.willCallStore && stop.willCallStore !== NO_STORE_LABEL && !stop.willCallPickedUp) ? stop.willCallStore : '';
+
+        online.forEach(function (drv) {
+          var drvStops = (assignedMap && assignedMap[drv.deviceId]) ? assignedMap[drv.deviceId] : [];
+          // Bonus if this driver already has a stop sharing the exact same will-call store
+          var sharesWc = wc && drvStops.some(function (st) { return st.willCallStore === wc && !st.willCallPickedUp; });
+          var anchor = getDriverAnchorCoords(drv, drvStops);
+          var distAnchor = haversineMiles(anchor.lat, anchor.lng, stopPt.lat, stopPt.lng);
+          var distExisting = 0;
+          if (drvStops.length) {
+            var minD = Infinity;
+            drvStops.forEach(function (st) {
+              var c = getStopCoordsForRouting(st);
+              var d = haversineMiles(c.lat, c.lng, stopPt.lat, stopPt.lng);
+              if (d < minD) minD = d;
+            });
+            distExisting = isFinite(minD) ? minD : 0;
+          }
+          var loadPenalty = drvStops.length * 1.5;
+          var wcBonus = sharesWc ? -4.0 : 0;
+          var cost = distAnchor + (distExisting * 0.5) + loadPenalty + wcBonus;
+          if (cost < bestCost) {
+            bestCost = cost;
+            best = drv;
+          }
+        });
+        return best;
+      }
+
+      function checkSplitRoutePrompt() {
+        var banner = document.getElementById('splitRouteBanner');
+        var textEl = document.getElementById('splitRouteBannerText');
+        if (!state.isTech) {
+          if (banner) banner.style.display = 'none';
+          return null;
+        }
+        var active = getConfirmedOnlineDrivers(state.activeDrivers || []).sort(function (a, b) {
+          return (Number(a.loggedInAt || 0) - Number(b.loggedInAt || 0)) || String(a.deviceId).localeCompare(String(b.deviceId));
+        });
+        state.activeDrivers = active;
+        if (active.length < 2) {
+          pendingSplitCandidate = null;
+          if (banner) banner.style.display = 'none';
+          return null;
+        }
+        var myDev = getDeviceId();
+        var original = active[0];
+        if (original.deviceId !== myDev) {
+          pendingSplitCandidate = null;
+          if (banner) banner.style.display = 'none';
+          return null;
+        }
+        var other = active.find(function (d) {
+          return d.deviceId !== myDev && !dismissedSplitDrivers[d.deviceId];
+        });
+        if (!other) {
+          pendingSplitCandidate = null;
+          if (banner) banner.style.display = 'none';
+          return null;
+        }
+        pendingSplitCandidate = { original: original, other: other };
+        var promptText = 'Another driver is available, split route with ' + other.name + '?';
+        if (textEl) textEl.innerHTML = '<strong>' + esc(promptText) + '</strong>';
+        if (banner) banner.style.display = 'flex';
+        return promptText;
+      }
+
+      function splitRouteSmart(driverA, driverB) {
+        var drivers = getConfirmedOnlineDrivers([driverA, driverB].filter(Boolean));
+        if (drivers.length < 2) {
+          toast('Both drivers must be confirmed online to split');
+          return null;
+        }
+        var eligible = state.stops.filter(function (s) {
+          return s.statusIndex < 6 && s.approvalStatus !== 'Declined' && s.approvalStatus !== 'Cancelled';
+        });
+        if (!eligible.length) {
+          toast('No active stops to split');
+          return { assignments: {} };
+        }
+        // Group stops sharing the same will-call store so they stay together
+        var clustersMap = {};
+        var clusters = [];
+        eligible.forEach(function (s) {
+          var wc = (s.willCallStore && s.willCallStore !== NO_STORE_LABEL && !s.willCallPickedUp) ? s.willCallStore : '';
+          var key = wc ? ('wc:' + wc) : ('stop:' + s.id);
+          if (!clustersMap[key]) {
+            clustersMap[key] = { key: key, stops: [] };
+            clusters.push(clustersMap[key]);
+          }
+          clustersMap[key].stops.push(s);
+        });
+        var assignedMap = {};
+        drivers.forEach(function (d) { assignedMap[d.deviceId] = []; });
+
+        clusters.forEach(function (cl) {
+          var chosen = pickBestDriverForStop(cl.stops[0], drivers, assignedMap);
+          cl.stops.forEach(function (st) {
+            st.assignedTechId = chosen.id || '';
+            st.assignedTechName = chosen.name || '';
+            assignedMap[chosen.deviceId].push(st);
+          });
+        });
+
+        dismissedSplitDrivers[driverB.deviceId] = true;
+        pendingSplitCandidate = null;
+        var banner = document.getElementById('splitRouteBanner');
+        if (banner) banner.style.display = 'none';
+        saveState();
+        if (pvBroadcast) { try { pvBroadcast.postMessage({ type: 'drivers-updated', activeDrivers: state.activeDrivers }); } catch (e) {} }
+        renderAll();
+        var parts = drivers.map(function (d) {
+          var list = assignedMap[d.deviceId] || [];
+          var label = list.length ? (list[0].city || 'route') : 'open';
+          return list.length + ' near ' + label + ' → ' + d.name;
+        });
+        toast('Split by location & route: ' + parts.join(', '));
+        return { assignedMap: assignedMap };
+      }
+
+      function dismissSplitRoutePrompt() {
+        if (pendingSplitCandidate && pendingSplitCandidate.other) {
+          dismissedSplitDrivers[pendingSplitCandidate.other.deviceId] = true;
+        }
+        pendingSplitCandidate = null;
+        var banner = document.getElementById('splitRouteBanner');
+        if (banner) banner.style.display = 'none';
+      }
 
       function defaultServiceArea() {
         return {
@@ -7193,6 +7561,25 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
         });
       }
 
+      var btnSplitYes = document.getElementById('btnSplitRouteYes');
+      if (btnSplitYes) {
+        btnSplitYes.addEventListener('click', function () {
+          if (pendingSplitCandidate) splitRouteSmart(pendingSplitCandidate.original, pendingSplitCandidate.other);
+        });
+      }
+      var btnSplitNo = document.getElementById('btnSplitRouteNo');
+      if (btnSplitNo) {
+        btnSplitNo.addEventListener('click', dismissSplitRoutePrompt);
+      }
+      setInterval(function () { if (state.isTech) registerActiveDriver(); }, 60000);
+      window.addEventListener('focus', function () { if (state.isTech) registerActiveDriver(); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && state.isTech) registerActiveDriver();
+      });
+      window.addEventListener('beforeunload', function () {
+        if (state.isTech) { try { unregisterActiveDriver(); } catch (e) {} }
+      });
+
       document.getElementById('btnDvirComplete').addEventListener('click', function () {
         recordDvirAndClose('complete');
       });
@@ -7221,7 +7608,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
           closeModal('techLoginModal');
           var roleLbl = acct.role === 'owner' ? 'Owner Console' : 'Tech Console';
           showTechviewSplash('Welcome, ' + acct.name + ' — ' + roleLbl + '…', 1050, function () {
-            saveState(); renderAll(); switchTab('dispatch');
+            setPwaLaunchMode('techview'); registerActiveDriver(); saveState(); renderAll(); switchTab('dispatch');
             if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
               flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
             }
@@ -8275,6 +8662,7 @@ create policy "anon_rw_plainview" on plainview_sync for all using (true) with ch
       renderBookingControls();
       updateSyncStatusUI();
       startCloudPolling();
+      handleLaunchModeOnBoot();
       window.addEventListener('online', function () {
         if (state.cloudSyncEnabled && state.supabaseUrl && state.supabaseKey) {
           flushPendingSyncQueue().then(function () { return pullFromSupabase(false); });
